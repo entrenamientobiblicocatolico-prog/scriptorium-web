@@ -23,16 +23,6 @@
       --line-strong: rgba(207, 164, 73, 0.55);
       --font-aptos: 'Aptos', 'Aptos Display', 'Aptos Narrow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-narrow: 'Aptos Narrow', 'Aptos', -apple-system, sans-serif;
-
-      /* Espacios reservados para artes futuros */
-      --arte-modulo-w: 729px;
-      --arte-modulo-h: 980px;
-      --arte-mapa-general-url: "";
-      --arte-mochila-url: "";
-      --arte-calendario-url: "";
-      --arte-tabernaculum-url: "";
-      --arte-ignis-url: "";
-      --logo-hyeronimus-mini-url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrZwl5CXYiHhyGxs13HEE4ZMzcs03KI355s_yImEzzXelWKsGT9Ae4ly4aIuq8QP8SEteTUs5OvHKErdzjN51VmRZMMh0166ziSDn8WcuRJxduiijudpq6eFACM084d2Kgyiy1_TECIxgt6NYDryitaCgfS0Hp5j6n7jTWzrdKXye50tNxC7yp-3IgezA/s320/Logo%20HYERONIMUS.png";
     }
 
     * {
@@ -167,6 +157,9 @@
       cursor: pointer;
       transition: background 0.2s, color 0.2s;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .btn-ghost-line:hover {
@@ -195,27 +188,6 @@
       transform: translateY(-1px);
     }
 
-    .btn-solid-crimson {
-      background: var(--crimson);
-      border: 1px solid #b31b1b;
-      color: var(--text-main);
-      padding: 9px 18px;
-      border-radius: 4px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-solid-crimson:hover {
-      background: #a40000;
-    }
-
-    /* Botón hamburguesa solo en móvil/pantalla estrecha */
     .menu-toggle {
       display: none;
       background: transparent;
@@ -984,7 +956,7 @@
   <!-- BANNER PRINCIPAL (1380 x 500 px) -->
   <section class="banner-section" id="top">
     <div class="banner-frame">
-      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3mqymQQGyEaWzprnmA0xdHWhA_z13jlCWA3gaYkUnp35gN33NSH_xagiTFH1dqO9rMmXqVAsHmwQHRKwCaLxIc3S6qtjC20AbvvaB1H1TUFkBjW0PhNDNLKerNMIzCSaMg5FEQHrX6Xe9y7BpGkpHRlGK1JatpFon8rV7rMf8IrwmyTH6-Q6sJuFlyFQ/w489-h177/bannerSCRIPTORIUM-1380%20%C3%97%20500%20px.png" alt="Banner Scriptorium 1380 x 500 px" />
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg7OvO5HBaF4cZkfJp3eGvhyHyt4c0gyZAsn_FhsNPXEZr5wsAMx7FNWB87oUp4WnHqll9qXeDcqpAJ5CLQGdWsg_kXTvXZgq0d9aUvWyXbLuXdGae1S-x1nZTa6NRqCdc6K_CJGg_MteQQVn_r-XwMuTvaVlRhufIZxrGvBuIeIRgHA5xzHBJRoJgT5NI/s1380/banner%20SCRIPTORIUM-1380%20%C3%97%20500%20px.png" alt="Banner Scriptorium 1380 x 500 px" />
       <div class="banner-scrim">
         <div>
           <div class="banner-greeting" id="saludo-alumno">Scriptorium · Sesión de prueba</div>
