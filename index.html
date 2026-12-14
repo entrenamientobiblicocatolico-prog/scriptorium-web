@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SCRIPTORIUM | Tabula y Mochila</title>
+  <title>SCRIPTORIUM | Campus Virtual · Biblia para Católicos</title>
   <link rel="icon" type="image/x-icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-BHnPECrwTFDPFUZyR4NQU-drgMbgj2BngypBjolxp_ebsXc1BHm90J4vLjNMFFamLUKyaurrmsnjeBDDZpiewc64ij-8yxHmfMTXL7FgVoPmQhB2ngWgPL8JN1SviGGSUdZV0FQIGNKg0nGyV-v-lcLCER3o08cQpqF6QzrY1btqD1QswTYBrGQZqxE/s1600/Logo%20-%20Biblia%20para%20catolicos%20%20(200%20x%20200%20px)%20(1).png" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
@@ -179,6 +179,110 @@
     .btn-solid-gold:hover {
       opacity: 0.94;
       transform: translateY(-1px);
+    }
+
+    /* ===== MENÚ DESPLEGABLE COMPACTO "MI CUENTA" (SIN FOTO, INICIALES NI EMOJIS) ===== */
+    .account-menu-wrap {
+      position: relative;
+    }
+
+    .account-trigger {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--gold-bright);
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+
+    .account-trigger:hover,
+    .account-trigger.open {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .account-caret {
+      font-size: 0.7rem;
+      opacity: 0.85;
+    }
+
+    .account-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 260px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      overflow: hidden;
+    }
+
+    .account-dropdown.open {
+      display: block;
+    }
+
+    .account-dropdown-head {
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+    }
+
+    .account-user-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .account-user-email {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .account-dropdown-sep {
+      height: 1px;
+      background: var(--line-subtle);
+    }
+
+    .account-dropdown-actions {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .account-item-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-radius: 4px;
+      padding: 9px 10px;
+      color: var(--text-soft);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .account-item-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--gold-bright);
+    }
+
+    .account-item-btn.danger:hover {
+      color: #f08080;
     }
 
     .menu-toggle {
@@ -447,6 +551,357 @@
       color: var(--text-main);
       font-weight: 500;
       line-height: 1.45;
+    }
+
+    /* ===== ADMINISTRAR CUENTA (4 SECCIONES LATERALES EN ESPAÑOL) ===== */
+    .cuenta-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .cuenta-sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: 6px;
+      padding: 20px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .cuenta-identidad {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .cuenta-identidad-nombre {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .cuenta-identidad-email {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .cuenta-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 10px 12px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      display: block;
+    }
+
+    .cuenta-nav-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+    }
+
+    .cuenta-nav-btn.active {
+      background: var(--bg-elevated);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .cuenta-main {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: 6px;
+      padding: 26px;
+    }
+
+    .cuenta-subpanel {
+      display: none;
+    }
+
+    .cuenta-subpanel.active {
+      display: block;
+    }
+
+    .cuenta-block-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cuenta-block-sub {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+      margin-bottom: 22px;
+    }
+
+    .cuenta-group-label {
+      font-family: var(--font-narrow);
+      font-size: 0.78rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin: 20px 0 10px;
+    }
+
+    .cuenta-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .cuenta-row {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line-subtle);
+      flex-wrap: wrap;
+    }
+
+    .cuenta-row:last-child {
+      border-bottom: 0;
+    }
+
+    .cuenta-row-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .cuenta-row-label {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .cuenta-row-help {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .cuenta-row-control {
+      flex: 0 0 290px;
+      max-width: 100%;
+    }
+
+    .cuenta-input {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--bg-void);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .cuenta-input:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .cuenta-input[readonly] {
+      color: var(--text-dim);
+      cursor: not-allowed;
+    }
+
+    .cuenta-status-msg {
+      font-size: 0.84rem;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    .cuenta-status-msg.ok {
+      color: #8fd19e;
+    }
+
+    .cuenta-status-msg.err {
+      color: #f08080;
+    }
+
+    .actividad-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    .compras-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .compra-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: 6px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge-activo {
+      font-family: var(--font-narrow);
+      font-size: 0.74rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      border: 1px solid var(--line-strong);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    /* ===== PANTALLA DE ACCESO / CIERRE DE SESIÓN (BANNER 800x240 + EMAIL/PIN + WA) ===== */
+    .auth-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1300;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 82% 22%, rgba(207, 164, 73, 0.08), transparent 44%),
+        radial-gradient(circle at 18% 78%, rgba(0, 30, 14, 0.72), transparent 52%);
+      overflow-y: auto;
+      padding: 28px 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-screen.open {
+      display: flex;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 24px 24px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .auth-banner-wrap {
+      width: 100%;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--line-subtle);
+      margin-bottom: 16px;
+      background: var(--bg-void);
+    }
+
+    .auth-banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .auth-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+      letter-spacing: 1.5px;
+    }
+
+    .auth-subtitle {
+      font-family: var(--font-narrow);
+      font-size: 0.85rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--gold-bright);
+      margin-top: 2px;
+      margin-bottom: 18px;
+    }
+
+    .auth-field {
+      margin-bottom: 14px;
+    }
+
+    .auth-field label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .auth-field input {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-void);
+      border: 1px solid var(--line-subtle);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+
+    .auth-field input:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+    }
+
+    .auth-error {
+      font-size: 0.82rem;
+      color: #f08080;
+      min-height: 18px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .auth-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .auth-footer-support {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-subtle);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    .auth-footer-support a {
+      color: var(--gold-bright);
+      font-weight: 600;
+      text-decoration: underline;
     }
 
     /* ===== TABULA (SALA DE ESTUDIO COMPLETA) ===== */
@@ -898,57 +1353,11 @@
       font-size: 0.84rem;
     }
 
-    /* ===== MODAL DE PERFIL / SIMULACIÓN REAL ===== */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1200;
-      background: rgba(0, 0, 0, 0.78);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 6px;
-      padding: 24px;
-      color: var(--text-main);
-    }
-
-    .field-row {
-      margin-bottom: 14px;
-    }
-
-    .field-row label {
-      display: block;
-      font-size: 0.84rem;
-      color: var(--text-soft);
-      margin-bottom: 6px;
-    }
-
-    .field-row input, .field-row select {
-      width: 100%;
-      padding: 10px 12px;
-      background: var(--bg-void);
-      border: 1px solid var(--line-subtle);
-      border-radius: 4px;
-      color: var(--text-main);
-      font-size: 0.94rem;
-    }
-
     /* ===== RESPONSIVIDAD MÓVIL ===== */
     @media (max-width: 900px) {
       .primary-two-grid,
-      .triad-grid {
+      .triad-grid,
+      .actividad-metrics-grid {
         grid-template-columns: 1fr;
       }
       .hyero-showcase {
@@ -965,14 +1374,19 @@
       .hyero-showcase-media img {
         max-width: 175px;
       }
-      .tabula-layout {
+      .tabula-layout,
+      .cuenta-layout {
         grid-template-columns: 1fr;
       }
-      .tabula-sidebar {
+      .tabula-sidebar,
+      .cuenta-sidebar {
         position: static;
       }
       .mochila-search-wrap {
         width: 100%;
+      }
+      .cuenta-row-control {
+        flex: 1 1 100%;
       }
     }
 
@@ -999,6 +1413,11 @@
       .nav-btn {
         text-align: left;
         padding: 10px 4px;
+      }
+      .account-dropdown {
+        position: static;
+        width: 100%;
+        margin-top: 8px;
       }
       .banner-section, .workspace {
         padding-left: 16px;
@@ -1036,7 +1455,26 @@
         <button type="button" class="nav-btn active" id="nav-inicio" onclick="irAVista('inicio')">Inicio</button>
         <button type="button" class="nav-btn" id="nav-tabula" onclick="irAVista('tabula')">Tabula</button>
         <button type="button" class="nav-btn" id="nav-mochila" onclick="irAVista('mochila')">Mochila</button>
-        <button type="button" class="btn-ghost-line" id="btn-perfil-top" onclick="abrirModalPerfil()">Mi cuenta</button>
+
+        <!-- DISPARADOR COMPACTO MI CUENTA + MENÚ DESPLEGABLE -->
+        <div class="account-menu-wrap" id="account-menu-wrap">
+          <button type="button" class="account-trigger" id="btn-perfil-top" onclick="toggleMenuCuenta(event)">
+            <span id="top-cuenta-label">Mi cuenta</span>
+            <span class="account-caret">▾</span>
+          </button>
+
+          <div class="account-dropdown" id="account-dropdown">
+            <div class="account-dropdown-head">
+              <div class="account-user-name" id="dropdown-user-name">Alumno Scriptorium</div>
+              <div class="account-user-email" id="dropdown-user-email">alumno@bibliaparacatolicos.com</div>
+            </div>
+            <div class="account-dropdown-sep"></div>
+            <div class="account-dropdown-actions">
+              <button type="button" class="account-item-btn" onclick="abrirAdministrarCuenta('datos')">Administrar cuenta</button>
+              <button type="button" class="account-item-btn danger" onclick="finalizarSesion()">Finalizar sesión</button>
+            </div>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -1054,9 +1492,7 @@
     <!-- 1. INICIO (CONSERVADO AL 100%) -->
     <section class="view-panel active" id="panel-inicio">
 
-      <!-- FILA 1: ENTRENAMIENTO + RUTAS DE ESTUDIO (MISMA ESTÉTICA OSCURA/DORADA) -->
       <div class="primary-two-grid">
-        <!-- Box ENTRENAMIENTO -->
         <div class="state-box" id="box-entrenamiento">
           <div class="state-box-top">
             <div>
@@ -1075,7 +1511,6 @@
           </div>
         </div>
 
-        <!-- Box RUTAS DE ESTUDIO -->
         <div class="state-box" id="box-rutas">
           <div class="state-box-top">
             <div>
@@ -1095,7 +1530,6 @@
         </div>
       </div>
 
-      <!-- FILA 2: HYERONIMUS PRO (FONDO BLANCO, ANCHO COMPLETO) -->
       <section class="hyero-showcase" aria-label="Hyeronimus PRO">
         <div class="hyero-showcase-media">
           <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhpqoz0_bU_Uj3IkipUVEBNB46bZ7aD7ScopW2g7F7wrJThh41P1TYdRgtQQ7Gy4aS6PKjYth85-JoT9AMGdqNoK76Ex4qfWjtIUMa4iivWqbCYYtMFPoVtdv2fL8hemLfZKvCj-lPMid6Tehtpgtt8-wBlS0nZdLwUjpe53q9uzKL8hjHRwAlz6utNoaI/s1600/logo-hyeronimusPRO.png" alt="Hyeronimus PRO" />
@@ -1110,23 +1544,19 @@
         </div>
       </section>
 
-      <!-- FILA 3: 3 BOXES LADO A LADO (MAPA, BITÁCORA, MOCHILA) -->
       <div class="triad-grid">
-        <!-- 1. MAPA -->
         <div class="triad-card">
           <img class="triad-icon" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3o4gRPEuHQJpEdz4AZYilOSCEhLtXnrrd_Eo1Pb0Mn6eqkkOYP8rjVt-anapAOLktqqMlpULLc-BB1uCLoB2anWPCJYzeaeNaDDTH9aZT_HpKCWiBmFgimbmUfZtooYvhrfm2Ddb6qOrX_4TemITQcO7nt6fKZubpz93wnEuFwwCPaT3xzatEK4ecm0M/s320/icon-mapa2.png" alt="Mapa" />
           <p class="triad-desc">Conoce las RUTAS de estudio biblico</p>
           <button type="button" class="btn-ghost-line" onclick="abrirDestinoScriptorium('mapa')">Abrir el mapa</button>
         </div>
 
-        <!-- 2. BITÁCORA -->
         <div class="triad-card">
           <img class="triad-icon" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhTqOz47cAynS0kXzaj9o5WPz8JvCXjdZCr2NHaNDih9MIbPSyiIblVcQcR43DCKTPO1WnmIMWUlQkDtFPKzrb4K0587P2dyLlWH6NBbh5wJaObO6JimBlEwv6G_3vnb8wFIB4xw9-XdH8lFyyNe10jPAS1ee4jXS1qI4iJzAmvMWrh7J28H8Fpbwx3f0/s320/icon-block2.png" alt="Bitácora" />
           <p class="triad-desc">Sesiones de ESTUDIO con los alumnos</p>
           <button type="button" class="btn-ghost-line" onclick="abrirDestinoScriptorium('bitacora')">Abrir la bitácora</button>
         </div>
 
-        <!-- 3. MOCHILA -->
         <div class="triad-card">
           <img class="triad-icon" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZNACTKWDxBvYUTf3JbUZ5kOc2RLI5GEw93Tcuqrbi2U_NR7yvW4pd_l6CCfP3Puc-FGoUfxUK9V5K6A386ZJtDFH433NoA6EzAcfkqmSku7m3AqE1jGEya9t4THbBBrqd9RtiBmZwnigAJpXa4JIxkC7uUNe67gUAYnLULxx0kocVfajg4aRNDXkAJDw/s320/icon-mochila2.png" alt="Mochila" />
           <p class="triad-desc">Encuentra RECURSOS para tu estudio</p>
@@ -1136,7 +1566,145 @@
 
     </section>
 
-    <!-- 2. TABULA (SALA DE ESTUDIO) -->
+    <!-- 2. ADMINISTRAR CUENTA (DATOS PERSONALES, ACTIVIDAD, COMPRAS, CERTIFICADOS) -->
+    <section class="view-panel" id="panel-cuenta">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Administrar cuenta</h2>
+          <span class="section-note">Sincronizado con tu registro en Scriptorium</span>
+        </div>
+        <button type="button" class="btn-ghost-line" onclick="irAVista('inicio')">Volver a Inicio</button>
+      </div>
+
+      <div class="cuenta-layout">
+        <aside class="cuenta-sidebar">
+          <div class="cuenta-identidad">
+            <div class="cuenta-identidad-nombre" id="sidebar-cuenta-nombre">Alumno Scriptorium</div>
+            <div class="cuenta-identidad-email" id="sidebar-cuenta-email">alumno@bibliaparacatolicos.com</div>
+          </div>
+
+          <div class="sidebar-group-title">Cuenta</div>
+          <button type="button" class="cuenta-nav-btn active" id="cnav-datos" onclick="cambiarSeccionCuenta('datos')">Datos personales</button>
+          <button type="button" class="cuenta-nav-btn" id="cnav-actividad" onclick="cambiarSeccionCuenta('actividad')">Actividad</button>
+          <button type="button" class="cuenta-nav-btn" id="cnav-compras" onclick="cambiarSeccionCuenta('compras')">Compras</button>
+          <button type="button" class="cuenta-nav-btn" id="cnav-certificados" onclick="cambiarSeccionCuenta('certificados')">Certificados</button>
+        </aside>
+
+        <div class="cuenta-main">
+
+          <!-- SECCIÓN 1: DATOS PERSONALES -->
+          <div class="cuenta-subpanel active" id="csub-datos">
+            <h3 class="cuenta-block-title">Datos personales</h3>
+            <p class="cuenta-block-sub">Tu nombre y los datos de acceso a tu cuenta en Scriptorium.</p>
+
+            <div class="cuenta-group-label">Perfil</div>
+            <div class="cuenta-card">
+              <div class="cuenta-row">
+                <div class="cuenta-row-info">
+                  <div class="cuenta-row-label">Nombre</div>
+                  <div class="cuenta-row-help">Aparece en tu área de estudio y futuros certificados.</div>
+                </div>
+                <div class="cuenta-row-control">
+                  <input type="text" id="cuenta-input-nombre" class="cuenta-input" placeholder="Tu nombre completo" />
+                </div>
+              </div>
+            </div>
+
+            <div class="cuenta-group-label">Login y seguridad</div>
+            <div class="cuenta-card">
+              <div class="cuenta-row">
+                <div class="cuenta-row-info">
+                  <div class="cuenta-row-label">Email</div>
+                  <div class="cuenta-row-help">Usado para ingresar. No puede modificarse desde aquí.</div>
+                </div>
+                <div class="cuenta-row-control">
+                  <input type="email" id="cuenta-input-email" class="cuenta-input" readonly />
+                </div>
+              </div>
+
+              <div class="cuenta-row">
+                <div class="cuenta-row-info">
+                  <div class="cuenta-row-label">PIN de acceso (4 dígitos)</div>
+                  <div class="cuenta-row-help">Opcional: escribe un nuevo PIN de 4 números si deseas cambiarlo.</div>
+                </div>
+                <div class="cuenta-row-control">
+                  <input type="password" id="cuenta-input-nuevo-pin" class="cuenta-input" maxlength="4" inputmode="numeric" placeholder="Nuevo PIN (4 dígitos)" />
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 18px; gap: 12px; flex-wrap: wrap;">
+              <div class="cuenta-status-msg" id="cuenta-status-msg" style="margin-top: 0;"></div>
+              <button type="button" class="btn-solid-gold" id="btn-guardar-perfil" onclick="guardarCambiosCuenta()">
+                Guardar cambios
+              </button>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 2: ACTIVIDAD -->
+          <div class="cuenta-subpanel" id="csub-actividad">
+            <h3 class="cuenta-block-title">Actividad</h3>
+            <p class="cuenta-block-sub">Resumen de tu último ingreso y experiencia acumulada en Scriptorium.</p>
+
+            <div class="actividad-metrics-grid">
+              <div class="metric-card">
+                <div class="state-tag">ÚLTIMO ACCESO</div>
+                <div class="metric-val" id="act-ultimo-acceso">—</div>
+              </div>
+              <div class="metric-card">
+                <div class="state-tag">XP ACUMULADOS</div>
+                <div class="metric-val" id="act-xp-acumulados">0 XP</div>
+              </div>
+            </div>
+
+            <div class="cuenta-card">
+              <div class="cuenta-row">
+                <div class="cuenta-row-info">
+                  <div class="cuenta-row-label">Última perícopa estudiada</div>
+                  <div class="cuenta-row-help">Identificador registrado en tu recorrido de estudio.</div>
+                </div>
+                <div class="cuenta-row-control" style="text-align: right;">
+                  <span class="section-note" id="act-ultima-pericopa">—</span>
+                </div>
+              </div>
+              <div class="cuenta-row">
+                <div class="cuenta-row-info">
+                  <div class="cuenta-row-label">Perícopas completadas</div>
+                  <div class="cuenta-row-help">Lecciones marcadas como concluidas en tu progreso.</div>
+                </div>
+                <div class="cuenta-row-control" style="text-align: right;">
+                  <span class="section-note" id="act-pericopas-completadas">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECCIÓN 3: COMPRAS -->
+          <div class="cuenta-subpanel" id="csub-compras">
+            <h3 class="cuenta-block-title">Compras</h3>
+            <p class="cuenta-block-sub">Entrenamientos y rutas de estudio habilitados en tu cuenta.</p>
+            <div class="compras-list" id="cuenta-compras-lista"></div>
+          </div>
+
+          <!-- SECCIÓN 4: CERTIFICADOS -->
+          <div class="cuenta-subpanel" id="csub-certificados">
+            <h3 class="cuenta-block-title">Certificados</h3>
+            <p class="cuenta-block-sub">Tus certificados de conclusión estarán disponibles aquí al finalizar cada programa.</p>
+            <div class="cuenta-card">
+              <div class="cuenta-row">
+                <div class="cuenta-row-info">
+                  <div class="cuenta-row-label">Sin certificados emitidos todavía</div>
+                  <div class="cuenta-row-help">Al concluir al 100% un entrenamiento o ruta de estudio, podrás descargar tu certificado desde este panel.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TABULA (SALA DE ESTUDIO) -->
     <section class="view-panel" id="panel-tabula">
       <div class="section-head">
         <div>
@@ -1214,7 +1782,7 @@
       </div>
     </section>
 
-    <!-- 3. MOCHILA (RECURSOS POR CATEGORÍA) -->
+    <!-- 4. MOCHILA (RECURSOS POR CATEGORÍA) -->
     <section class="view-panel" id="panel-mochila">
       <div class="section-head">
         <h2 class="section-title">La Mochila · Recursos de Estudio</h2>
@@ -1257,56 +1825,52 @@
     <div class="scriptorium-footer-line1">&copy; 2026 SCRIPTORIUM</div>
   </footer>
 
-  <!-- MODAL DE PERFIL / SIMULACIÓN REAL -->
-  <div class="modal-backdrop" id="modal-perfil" onclick="cerrarModalFondo(event)">
-    <div class="modal-panel">
-      <h3 style="font-size: 1.15rem; margin-bottom: 6px;">Mi cuenta · Simulador de perfil</h3>
-      <p class="section-note" style="margin-bottom: 16px;">
-        Prueba los 3 estados y el estadio b) mostrando la carátula del módulo en estudio (col. G Segundo_Video y col. F Ultima_Pericopa_ID).
-      </p>
-
-      <div class="field-row">
-        <label for="sim-cursos">Cursos comprados (separados por coma)</label>
-        <input type="text" id="sim-cursos" value="150_salmos, m10p" placeholder="Ej. 150_salmos, m10p" />
+  <!-- PANTALLA DE ACCESO / CIERRE DE SESIÓN (BANNER 800x240 + EMAIL + PIN + WHATSAPP) -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-banner-wrap">
+        <img
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgISmYji9jQJsv-_kqdDipjCSU_dS7rvydxEGI4wypY4MpWG0LgHHf6AKJrLiFdKxNTbwB2lsioieWehFcdFFagcOCct0QXzeq3SzL103copKnr_OPwh4vciH1cFCDQBDChBW4F5xfj6YzVMr4B_C4HT5bQZ8aKHq9lGbwzvxOzEVJ25hl_PKSj2eWilr0/s1600/banner-SCRIPTORIUM%20(800%20x%20240%20px).png"
+          alt="Scriptorium Campus Virtual"
+        />
       </div>
 
-      <div class="field-row">
-        <label for="sim-estado-ent">Estado Entrenamiento (col. G Segundo_Video)</label>
-        <select id="sim-estado-ent">
-          <option value="none">a) Todavía no estás entrenando</option>
-          <option value="active" selected>b) Sigue entrenando (muestra carátula de módulo)</option>
-          <option value="done">c) Entrenamiento concluido</option>
-        </select>
-      </div>
+      <h2 class="auth-title">Scriptorium</h2>
+      <div class="auth-subtitle">Campus Virtual</div>
 
-      <div class="field-row">
-        <label for="sim-modulo-ent">Módulo / curso de entrenamiento activo</label>
-        <input type="text" id="sim-modulo-ent" value="Módulo I · Método de los 10 Pasos" />
-      </div>
+      <form onsubmit="iniciarSesionFormulario(event)">
+        <div class="auth-field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="tu.correo@ejemplo.com" autocomplete="email" />
+        </div>
 
-      <div class="field-row">
-        <label for="sim-estado-rut">Estado Rutas de Estudio (col. F Ultima_Pericopa_ID)</label>
-        <select id="sim-estado-rut">
-          <option value="none">a) Todavía no estás en la ruta</option>
-          <option value="active" selected>b) Sigue en la ruta (muestra carátula de módulo)</option>
-          <option value="done">c) Ruta concluida</option>
-        </select>
-      </div>
+        <div class="auth-field">
+          <label for="login-pin">PIN de 4 dígitos</label>
+          <input type="password" id="login-pin" required maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="current-password" />
+        </div>
 
-      <div class="field-row">
-        <label for="sim-modulo-rut">Módulo de la ruta en estudio</label>
-        <input type="text" id="sim-modulo-rut" value="Libro I del Salterio (Salmos 1–41) · SAL_001_001" />
-      </div>
+        <div class="auth-error" id="auth-error-msg"></div>
 
-      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
-        <button type="button" class="btn-ghost-line" onclick="cerrarModalPerfil()">Cerrar</button>
-        <button type="button" class="btn-solid-gold" onclick="aplicarSimulacion()">Aplicar</button>
+        <div class="auth-actions">
+          <button type="submit" class="btn-solid-gold" id="btn-auth-entrar" style="width: 100%; padding: 11px;">
+            Entrar al Scriptorium
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-footer-support">
+        ¿Necesitas ayuda con tu acceso o PIN?
+        <a href="https://wa.me/51980259883?text=Hola%2C%20Prof.%20Ricardo%2C%20necesito%20ayuda%20con%20mi%20acceso%20o%20PIN%20al%20Scriptorium." target="_blank">
+          Hablar con soporte por WhatsApp
+        </a>
       </div>
     </div>
   </div>
 
   <script>
+    const GUARDIAN_API_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
     const URL_PAGINA_SCRIPTORIUM = "https://www.bibliaparacatolicos.com/p/scriptorium.html";
+    const STORAGE_SESION_KEY = "bpc_scriptorium_sesion_v1";
 
     const CARATULA_MODULO_ENTRENAMIENTO = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
     const CARATULA_MODULO_RUTA = "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
@@ -1418,7 +1982,16 @@
     ];
 
     const estadoPerfil = {
+      autenticado: true,
+      nombre: "Alumno Scriptorium",
+      email: "alumno@bibliaparacatolicos.com",
+      pin: "",
       cursosComprados: ["150_salmos", "m10p"],
+      ultimoAcceso: "",
+      ultimaPericopaId: "SAL_001_001",
+      segundoVideo: "",
+      pericopasCompletadas: "",
+      xpAcumulados: 0,
       estadoEntrenamiento: "active",
       moduloEntrenamiento: "Módulo I · Método de los 10 Pasos",
       caratulaEntrenamiento: CARATULA_MODULO_ENTRENAMIENTO,
@@ -1428,6 +2001,7 @@
     };
 
     let vistaActual = "inicio";
+    let seccionCuentaActual = "datos";
     let programaActualIdx = 0;
     let indiceClaseActual = 0;
     let pestanaTabulaActiva = "clase";
@@ -1435,6 +2009,337 @@
     let notasPorClase = {};
     let recursosGuardados = ["rec_libro_1"];
     let categoriaMochilaActiva = "Todos";
+
+    function cargarSesionLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESION_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data && data.email && data.pin) {
+          estadoPerfil.autenticado = true;
+          estadoPerfil.email = data.email;
+          estadoPerfil.pin = data.pin;
+          if (data.nombre) estadoPerfil.nombre = data.nombre;
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function guardarSesionLocal() {
+      try {
+        localStorage.setItem(STORAGE_SESION_KEY, JSON.stringify({
+          email: estadoPerfil.email,
+          pin: estadoPerfil.pin,
+          nombre: estadoPerfil.nombre
+        }));
+      } catch (e) {}
+    }
+
+    function limpiarSesionLocal() {
+      try {
+        localStorage.removeItem(STORAGE_SESION_KEY);
+      } catch (e) {}
+    }
+
+    function actualizarIdentidadCuentaUI() {
+      const nombre = estadoPerfil.nombre || "Alumno Scriptorium";
+      const email = estadoPerfil.email || "";
+
+      document.getElementById("dropdown-user-name").textContent = nombre;
+      document.getElementById("dropdown-user-email").textContent = email;
+      document.getElementById("sidebar-cuenta-nombre").textContent = nombre;
+      document.getElementById("sidebar-cuenta-email").textContent = email;
+
+      document.getElementById("cuenta-input-nombre").value = nombre;
+      document.getElementById("cuenta-input-email").value = email;
+      document.getElementById("cuenta-input-nuevo-pin").value = "";
+
+      document.getElementById("act-ultimo-acceso").textContent =
+        estadoPerfil.ultimoAcceso ? formatearFechaAcceso(estadoPerfil.ultimoAcceso) : "Sesión actual";
+      document.getElementById("act-xp-acumulados").textContent =
+        `${Number(estadoPerfil.xpAcumulados || 0)} XP`;
+      document.getElementById("act-ultima-pericopa").textContent =
+        estadoPerfil.ultimaPericopaId || "Ninguna registrada";
+      document.getElementById("act-pericopas-completadas").textContent =
+        estadoPerfil.pericopasCompletadas || "0 completadas";
+
+      renderizarComprasCuenta();
+    }
+
+    function formatearFechaAcceso(valor) {
+      const fecha = new Date(valor);
+      if (isNaN(fecha.getTime())) return String(valor);
+      return fecha.toLocaleString("es-ES", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function renderizarComprasCuenta() {
+      const cont = document.getElementById("cuenta-compras-lista");
+      if (!cont) return;
+      cont.innerHTML = "";
+
+      const lista = estadoPerfil.cursosComprados || [];
+      if (lista.length === 0) {
+        cont.innerHTML = `
+          <div class="cuenta-card">
+            <div class="cuenta-row">
+              <div class="cuenta-row-info">
+                <div class="cuenta-row-label">No hay cursos activos registrados</div>
+                <div class="cuenta-row-help">Cuando adquieras un entrenamiento o ruta de estudio, aparecerá aquí.</div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      lista.forEach(codigo => {
+        const div = document.createElement("div");
+        div.className = "compra-item";
+        div.innerHTML = `
+          <div>
+            <div class="cuenta-row-label">${formatearNombreCurso(codigo)}</div>
+            <div class="cuenta-row-help">Código de acceso: ${codigo}</div>
+          </div>
+          <span class="badge-activo">Activo</span>
+        `;
+        cont.appendChild(div);
+      });
+    }
+
+    function formatearNombreCurso(codigo) {
+      const c = String(codigo || "").trim().toLowerCase();
+      const mapa = {
+        "150_salmos": "Ruta de Estudio · Los 150 Salmos",
+        "salmos": "Ruta de Estudio · Los 150 Salmos",
+        "m10p": "Entrenamiento · Método de los 10 Pasos (M10P)",
+        "vicios_virtudes": "Entrenamiento · Vicios y Virtudes",
+        "historia_escritura": "Entrenamiento · Historia de la Escritura",
+        "prehistoria_yavista": "Ruta de Estudio · Prehistoria Yavista",
+        "prehistoria_sacerdotal": "Ruta de Estudio · Prehistoria Sacerdotal",
+        "proverbios": "Ruta de Estudio · Proverbios"
+      };
+      return mapa[c] || codigo;
+    }
+
+    async function sincronizarCuentaDesdeSheets() {
+      if (!estadoPerfil.email || !estadoPerfil.pin) return;
+      try {
+        const url = new URL(GUARDIAN_API_URL);
+        url.searchParams.set("accion", "mi_cuenta");
+        url.searchParams.set("email", estadoPerfil.email);
+        url.searchParams.set("pin", estadoPerfil.pin);
+
+        const resp = await fetch(url.toString(), { method: "GET" });
+        const data = await resp.json();
+        if (data && data.acceso) {
+          estadoPerfil.nombre = data.nombre || estadoPerfil.nombre;
+          estadoPerfil.cursosComprados = String(data.cursos || "")
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
+          estadoPerfil.ultimoAcceso = data.ultimo_acceso || "";
+          estadoPerfil.ultimaPericopaId = data.ultima_pericopa_id || "";
+          estadoPerfil.segundoVideo = data.segundo_video || "";
+          estadoPerfil.pericopasCompletadas = data.pericopas_completadas || "";
+          estadoPerfil.xpAcumulados = Number(data.xp_acumulados || 0);
+
+          estadoPerfil.estadoRutas = estadoPerfil.ultimaPericopaId ? "active" : "none";
+          estadoPerfil.moduloRuta = estadoPerfil.ultimaPericopaId
+            ? `Perícopa actual: ${estadoPerfil.ultimaPericopaId}`
+            : "";
+
+          guardarSesionLocal();
+          actualizarIdentidadCuentaUI();
+          actualizarBoxesEstado();
+        }
+      } catch (err) {
+        console.warn("No se pudo sincronizar Mi cuenta con el backend:", err);
+      }
+    }
+
+    async function guardarCambiosCuenta() {
+      const statusEl = document.getElementById("cuenta-status-msg");
+      const btn = document.getElementById("btn-guardar-perfil");
+      const nuevoNombre = document.getElementById("cuenta-input-nombre").value.trim();
+      const nuevoPin = document.getElementById("cuenta-input-nuevo-pin").value.trim();
+
+      statusEl.className = "cuenta-status-msg";
+      statusEl.textContent = "";
+
+      if (!nuevoNombre) {
+        statusEl.classList.add("err");
+        statusEl.textContent = "El nombre no puede quedar vacío.";
+        return;
+      }
+
+      if (nuevoPin && !/^\d{4}$/.test(nuevoPin)) {
+        statusEl.classList.add("err");
+        statusEl.textContent = "El nuevo PIN debe tener exactamente 4 dígitos numéricos.";
+        return;
+      }
+
+      if (!estadoPerfil.pin) {
+        estadoPerfil.nombre = nuevoNombre;
+        guardarSesionLocal();
+        actualizarIdentidadCuentaUI();
+        statusEl.classList.add("ok");
+        statusEl.textContent = "Nombre actualizado en vista local. Inicia sesión con tu PIN para sincronizar con Google Sheets.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        const url = new URL(GUARDIAN_API_URL);
+        url.searchParams.set("accion", "actualizar_perfil");
+        url.searchParams.set("email", estadoPerfil.email);
+        url.searchParams.set("pin", estadoPerfil.pin);
+        url.searchParams.set("nuevo_nombre", nuevoNombre);
+        if (nuevoPin) url.searchParams.set("nuevo_pin", nuevoPin);
+
+        const resp = await fetch(url.toString(), { method: "GET" });
+        const data = await resp.json();
+
+        if (data && data.ok) {
+          estadoPerfil.nombre = data.nombre || nuevoNombre;
+          if (nuevoPin) estadoPerfil.pin = nuevoPin;
+          guardarSesionLocal();
+          actualizarIdentidadCuentaUI();
+          statusEl.classList.add("ok");
+          statusEl.textContent = data.mensaje || "Cambios guardados en Google Sheets.";
+        } else {
+          statusEl.classList.add("err");
+          statusEl.textContent = (data && data.mensaje) || "No se pudieron guardar los cambios.";
+        }
+      } catch (err) {
+        statusEl.classList.add("err");
+        statusEl.textContent = "Error de conexión al guardar en Google Sheets.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Guardar cambios";
+      }
+    }
+
+    function toggleMenuCuenta(e) {
+      if (e) e.stopPropagation();
+      const dropdown = document.getElementById("account-dropdown");
+      const trigger = document.getElementById("btn-perfil-top");
+      const abierto = dropdown.classList.toggle("open");
+      trigger.classList.toggle("open", abierto);
+    }
+
+    function cerrarMenuCuenta() {
+      const dropdown = document.getElementById("account-dropdown");
+      const trigger = document.getElementById("btn-perfil-top");
+      if (dropdown) dropdown.classList.remove("open");
+      if (trigger) trigger.classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("account-menu-wrap");
+      if (wrap && !wrap.contains(e.target)) {
+        cerrarMenuCuenta();
+      }
+    });
+
+    function abrirAdministrarCuenta(seccion = "datos") {
+      cerrarMenuCuenta();
+      cambiarSeccionCuenta(seccion);
+      irAVista("cuenta");
+      if (estadoPerfil.pin) {
+        sincronizarCuentaDesdeSheets();
+      }
+    }
+
+    function cambiarSeccionCuenta(seccion) {
+      seccionCuentaActual = seccion;
+      document.querySelectorAll(".cuenta-nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".cuenta-subpanel").forEach(p => p.classList.remove("active"));
+
+      const btn = document.getElementById("cnav-" + seccion);
+      const panel = document.getElementById("csub-" + seccion);
+      if (btn) btn.classList.add("active");
+      if (panel) panel.classList.add("active");
+    }
+
+    function finalizarSesion() {
+      cerrarMenuCuenta();
+      document.getElementById("nav-links").classList.remove("open");
+      estadoPerfil.autenticado = false;
+      estadoPerfil.pin = "";
+      limpiarSesionLocal();
+
+      document.getElementById("login-email").value = estadoPerfil.email || "";
+      document.getElementById("login-pin").value = "";
+      document.getElementById("auth-error-msg").textContent = "";
+      document.getElementById("auth-screen").classList.add("open");
+    }
+
+    async function iniciarSesionFormulario(e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pin = document.getElementById("login-pin").value.trim();
+      const errEl = document.getElementById("auth-error-msg");
+      const btn = document.getElementById("btn-auth-entrar");
+
+      errEl.textContent = "";
+
+      if (!email || !/^\d{4}$/.test(pin)) {
+        errEl.textContent = "Ingresa tu email y un PIN válido de 4 dígitos.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verificando acceso...";
+
+      try {
+        const url = new URL(GUARDIAN_API_URL);
+        url.searchParams.set("accion", "mi_cuenta");
+        url.searchParams.set("email", email);
+        url.searchParams.set("pin", pin);
+
+        const resp = await fetch(url.toString(), { method: "GET" });
+        const data = await resp.json();
+
+        if (!data || !data.acceso) {
+          errEl.textContent = (data && data.mensaje) || "Correo o PIN incorrectos.";
+          return;
+        }
+
+        estadoPerfil.autenticado = true;
+        estadoPerfil.email = email;
+        estadoPerfil.pin = pin;
+        estadoPerfil.nombre = data.nombre || email.split("@")[0];
+        estadoPerfil.cursosComprados = String(data.cursos || "")
+          .split(",")
+          .map(s => s.trim())
+          .filter(Boolean);
+        estadoPerfil.ultimoAcceso = data.ultimo_acceso || new Date().toISOString();
+        estadoPerfil.ultimaPericopaId = data.ultima_pericopa_id || "";
+        estadoPerfil.segundoVideo = data.segundo_video || "";
+        estadoPerfil.pericopasCompletadas = data.pericopas_completadas || "";
+        estadoPerfil.xpAcumulados = Number(data.xp_acumulados || 0);
+
+        guardarSesionLocal();
+        actualizarIdentidadCuentaUI();
+        actualizarBoxesEstado();
+        document.getElementById("auth-screen").classList.remove("open");
+        irAVista("inicio");
+      } catch (err) {
+        errEl.textContent = "No se pudo conectar con el servidor de acceso. Intenta nuevamente.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar al Scriptorium";
+      }
+    }
 
     function toggleMenuMovil() {
       document.getElementById("nav-links").classList.toggle("open");
@@ -1455,6 +2360,7 @@
       document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("nav-links").classList.remove("open");
+      cerrarMenuCuenta();
 
       const panel = document.getElementById("panel-" + vista);
       if (panel) panel.classList.add("active");
@@ -1466,6 +2372,7 @@
 
       if (vista === "mochila") renderizarMochila();
       if (vista === "tabula") renderizarTabula();
+      if (vista === "cuenta") actualizarIdentidadCuentaUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1776,38 +2683,13 @@
       });
     }
 
-    function abrirModalPerfil() {
-      document.getElementById("sim-cursos").value = estadoPerfil.cursosComprados.join(", ");
-      document.getElementById("sim-estado-ent").value = estadoPerfil.estadoEntrenamiento;
-      document.getElementById("sim-modulo-ent").value = estadoPerfil.moduloEntrenamiento;
-      document.getElementById("sim-estado-rut").value = estadoPerfil.estadoRutas;
-      document.getElementById("sim-modulo-rut").value = estadoPerfil.moduloRuta;
-      document.getElementById("modal-perfil").classList.add("open");
-    }
-
-    function cerrarModalPerfil() {
-      document.getElementById("modal-perfil").classList.remove("open");
-    }
-
-    function cerrarModalFondo(e) {
-      if (e.target.id === "modal-perfil") cerrarModalPerfil();
-    }
-
-    function aplicarSimulacion() {
-      estadoPerfil.cursosComprados = document.getElementById("sim-cursos").value
-        .split(",")
-        .map(s => s.trim().toLowerCase())
-        .filter(Boolean);
-      estadoPerfil.estadoEntrenamiento = document.getElementById("sim-estado-ent").value;
-      estadoPerfil.moduloEntrenamiento = document.getElementById("sim-modulo-ent").value.trim();
-      estadoPerfil.estadoRutas = document.getElementById("sim-estado-rut").value;
-      estadoPerfil.moduloRuta = document.getElementById("sim-modulo-rut").value.trim();
-
-      actualizarBoxesEstado();
-      cerrarModalPerfil();
-    }
-
+    // Inicialización
+    const tieneSesionGuardada = cargarSesionLocal();
+    actualizarIdentidadCuentaUI();
     actualizarBoxesEstado();
+    if (tieneSesionGuardada) {
+      sincronizarCuentaDesdeSheets();
+    }
   </script>
 </body>
 </html>
