@@ -19,6 +19,7 @@
       --text-main: #f4f6f4;
       --text-soft: #c5d1ca;
       --text-dim: #8fa197;
+      --text-muted-helper: #74877d;
       --text-on-light: #0d2417;
       --text-on-light-soft: #294736;
       --line-subtle: rgba(207, 164, 73, 0.22);
@@ -181,7 +182,7 @@
       transform: translateY(-1px);
     }
 
-    /* ===== MENÚ DESPLEGABLE COMPACTO "MI CUENTA" (SIN FOTO, INICIALES NI EMOJIS) ===== */
+    /* ===== MENÚ DESPLEGABLE COMPACTO "MI CUENTA" ===== */
     .account-menu-wrap {
       position: relative;
     }
@@ -307,7 +308,7 @@
       background: var(--gold-bright);
     }
 
-    /* ===== BANNER PRINCIPAL SIN OSCURECIMIENTO NI TEXTOS ENCIMA ===== */
+    /* ===== BANNER PRINCIPAL ===== */
     .banner-section {
       max-width: 1320px;
       width: 100%;
@@ -375,7 +376,12 @@
       color: var(--text-dim);
     }
 
-    /* ===== INICIO (CONSERVADO AL 100%) ===== */
+    .helper-italic {
+      font-style: italic;
+      color: var(--text-muted-helper);
+    }
+
+    /* ===== INICIO ===== */
     .primary-two-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -553,7 +559,7 @@
       line-height: 1.45;
     }
 
-    /* ===== ADMINISTRAR CUENTA (4 SECCIONES LATERALES EN ESPAÑOL) ===== */
+    /* ===== ADMINISTRAR CUENTA ===== */
     .cuenta-layout {
       display: grid;
       grid-template-columns: 270px 1fr;
@@ -641,7 +647,8 @@
 
     .cuenta-block-sub {
       font-size: 0.88rem;
-      color: var(--text-dim);
+      color: var(--text-muted-helper);
+      font-style: italic;
       margin-top: 4px;
       margin-bottom: 22px;
     }
@@ -690,7 +697,8 @@
 
     .cuenta-row-help {
       font-size: 0.8rem;
-      color: var(--text-dim);
+      color: var(--text-muted-helper);
+      font-style: italic;
       margin-top: 2px;
     }
 
@@ -720,13 +728,18 @@
     }
 
     .cuenta-status-msg {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
+      font-style: italic;
       margin-top: 12px;
       min-height: 20px;
     }
 
     .cuenta-status-msg.ok {
       color: #8fd19e;
+    }
+
+    .cuenta-status-msg.warn {
+      color: var(--gold-bright);
     }
 
     .cuenta-status-msg.err {
@@ -784,7 +797,54 @@
       font-weight: 700;
     }
 
-    /* ===== PANTALLA DE ACCESO / CIERRE DE SESIÓN (BANNER 800x240 + EMAIL/PIN + WA) ===== */
+    /* ===== MODAL DE ADVERTENCIA DE CAMBIOS SIN GUARDAR ===== */
+    .unsaved-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1400;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .unsaved-modal-backdrop.open {
+      display: flex;
+    }
+
+    .unsaved-modal-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .unsaved-modal-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .unsaved-modal-text {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+
+    .unsaved-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ===== PANTALLA DE ACCESO / CIERRE DE SESIÓN ===== */
     .auth-screen {
       display: none;
       position: fixed;
@@ -830,18 +890,11 @@
       display: block;
     }
 
-    .auth-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      text-align: center;
-      color: var(--text-main);
-      letter-spacing: 1.5px;
-    }
-
     .auth-subtitle {
       font-family: var(--font-narrow);
-      font-size: 0.85rem;
-      letter-spacing: 1.2px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       text-align: center;
       color: var(--gold-bright);
@@ -876,7 +929,8 @@
     }
 
     .auth-error {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
+      font-style: italic;
       color: #f08080;
       min-height: 18px;
       margin-bottom: 10px;
@@ -895,16 +949,18 @@
       border-top: 1px solid var(--line-subtle);
       text-align: center;
       font-size: 0.82rem;
-      color: var(--text-dim);
+      color: var(--text-muted-helper);
+      font-style: italic;
     }
 
     .auth-footer-support a {
       color: var(--gold-bright);
       font-weight: 600;
+      font-style: normal;
       text-decoration: underline;
     }
 
-    /* ===== TABULA (SALA DE ESTUDIO COMPLETA) ===== */
+    /* ===== TABLERO (SALA DE ESTUDIO COMPLETA) ===== */
     .tabula-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -1167,7 +1223,7 @@
       border-top: 1px solid var(--line-subtle);
     }
 
-    /* ===== MOCHILA (RECURSOS POR CATEGORÍA + BÚSQUEDA + GUARDADOS) ===== */
+    /* ===== MOCHILA ===== */
     .mochila-controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1437,7 +1493,7 @@
   <!-- BARRA SUPERIOR -->
   <header class="top-bar">
     <div class="top-bar-inner">
-      <a href="#inicio" class="brand-mark" onclick="irAVista('inicio'); return false;">
+      <a href="#inicio" class="brand-mark" onclick="solicitarNavegacion('inicio'); return false;">
         <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-BHnPECrwTFDPFUZyR4NQU-drgMbgj2BngypBjolxp_ebsXc1BHm90J4vLjNMFFamLUKyaurrmsnjeBDDZpiewc64ij-8yxHmfMTXL7FgVoPmQhB2ngWgPL8JN1SviGGSUdZV0FQIGNKg0nGyV-v-lcLCER3o08cQpqF6QzrY1btqD1QswTYBrGQZqxE/s1600/Logo%20-%20Biblia%20para%20catolicos%20%20(200%20x%20200%20px)%20(1).png" alt="Biblia para Católicos" />
         <div class="brand-text">
           <span class="brand-name">SCRIPTORIUM</span>
@@ -1452,9 +1508,9 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
-        <button type="button" class="nav-btn active" id="nav-inicio" onclick="irAVista('inicio')">Inicio</button>
-        <button type="button" class="nav-btn" id="nav-tabula" onclick="irAVista('tabula')">Tabula</button>
-        <button type="button" class="nav-btn" id="nav-mochila" onclick="irAVista('mochila')">Mochila</button>
+        <button type="button" class="nav-btn active" id="nav-inicio" onclick="solicitarNavegacion('inicio')">Inicio</button>
+        <button type="button" class="nav-btn" id="nav-tablero" onclick="solicitarNavegacion('tablero')">Tablero</button>
+        <button type="button" class="nav-btn" id="nav-mochila" onclick="solicitarNavegacion('mochila')">Mochila</button>
 
         <!-- DISPARADOR COMPACTO MI CUENTA + MENÚ DESPLEGABLE -->
         <div class="account-menu-wrap" id="account-menu-wrap">
@@ -1471,7 +1527,7 @@
             <div class="account-dropdown-sep"></div>
             <div class="account-dropdown-actions">
               <button type="button" class="account-item-btn" onclick="abrirAdministrarCuenta('datos')">Administrar cuenta</button>
-              <button type="button" class="account-item-btn danger" onclick="finalizarSesion()">Finalizar sesión</button>
+              <button type="button" class="account-item-btn danger" onclick="solicitarFinalizarSesion()">Finalizar sesión</button>
             </div>
           </div>
         </div>
@@ -1479,7 +1535,7 @@
     </div>
   </header>
 
-  <!-- BANNER PRINCIPAL SIN OSCURECIMIENTO NI TEXTOS ENCIMA -->
+  <!-- BANNER PRINCIPAL -->
   <section class="banner-section" id="banner-top">
     <div class="banner-frame">
       <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvzF55ZbtEb1zHinFtEemTHZhiuIaVfTqPFUlRGr2EBhskOL4FZBTnJGklo932dsuz9Qz8d0r0XwUQP1phCgHrctcp0Sql75tUa6xSOJk9EZYpMQt8BiOlDnZ2iqMNZVVYILM5CoTzpcowpmpB2XXLWGJvAPRssph_Yw0lSIVTB3b5vPrxQKu54ufwHVE/s1600/banner%20-%20SCRIPTORIUM%20(1380%20x%20400%20px).png" alt="Banner Scriptorium" />
@@ -1489,7 +1545,7 @@
   <!-- ÁREA DE TRABAJO -->
   <main class="workspace">
 
-    <!-- 1. INICIO (CONSERVADO AL 100%) -->
+    <!-- 1. INICIO -->
     <section class="view-panel active" id="panel-inicio">
 
       <div class="primary-two-grid">
@@ -1566,14 +1622,14 @@
 
     </section>
 
-    <!-- 2. ADMINISTRAR CUENTA (DATOS PERSONALES, ACTIVIDAD, COMPRAS, CERTIFICADOS) -->
+    <!-- 2. ADMINISTRAR CUENTA -->
     <section class="view-panel" id="panel-cuenta">
       <div class="section-head">
         <div>
           <h2 class="section-title">Administrar cuenta</h2>
-          <span class="section-note">Sincronizado con tu registro en Scriptorium</span>
+          <span class="section-note helper-italic">Configuración de tu perfil, actividad y accesos</span>
         </div>
-        <button type="button" class="btn-ghost-line" onclick="irAVista('inicio')">Volver a Inicio</button>
+        <button type="button" class="btn-ghost-line" onclick="solicitarNavegacion('inicio')">Volver a Inicio</button>
       </div>
 
       <div class="cuenta-layout">
@@ -1584,10 +1640,10 @@
           </div>
 
           <div class="sidebar-group-title">Cuenta</div>
-          <button type="button" class="cuenta-nav-btn active" id="cnav-datos" onclick="cambiarSeccionCuenta('datos')">Datos personales</button>
-          <button type="button" class="cuenta-nav-btn" id="cnav-actividad" onclick="cambiarSeccionCuenta('actividad')">Actividad</button>
-          <button type="button" class="cuenta-nav-btn" id="cnav-compras" onclick="cambiarSeccionCuenta('compras')">Compras</button>
-          <button type="button" class="cuenta-nav-btn" id="cnav-certificados" onclick="cambiarSeccionCuenta('certificados')">Certificados</button>
+          <button type="button" class="cuenta-nav-btn active" id="cnav-datos" onclick="solicitarCambioSeccionCuenta('datos')">Datos personales</button>
+          <button type="button" class="cuenta-nav-btn" id="cnav-actividad" onclick="solicitarCambioSeccionCuenta('actividad')">Actividad</button>
+          <button type="button" class="cuenta-nav-btn" id="cnav-compras" onclick="solicitarCambioSeccionCuenta('compras')">Compras</button>
+          <button type="button" class="cuenta-nav-btn" id="cnav-certificados" onclick="solicitarCambioSeccionCuenta('certificados')">Certificados</button>
         </aside>
 
         <div class="cuenta-main">
@@ -1605,7 +1661,7 @@
                   <div class="cuenta-row-help">Aparece en tu área de estudio y futuros certificados.</div>
                 </div>
                 <div class="cuenta-row-control">
-                  <input type="text" id="cuenta-input-nombre" class="cuenta-input" placeholder="Tu nombre completo" />
+                  <input type="text" id="cuenta-input-nombre" class="cuenta-input" placeholder="Tu nombre completo" oninput="marcarCambiosPendientes()" />
                 </div>
               </div>
             </div>
@@ -1628,7 +1684,7 @@
                   <div class="cuenta-row-help">Opcional: escribe un nuevo PIN de 4 números si deseas cambiarlo.</div>
                 </div>
                 <div class="cuenta-row-control">
-                  <input type="password" id="cuenta-input-nuevo-pin" class="cuenta-input" maxlength="4" inputmode="numeric" placeholder="Nuevo PIN (4 dígitos)" />
+                  <input type="password" id="cuenta-input-nuevo-pin" class="cuenta-input" maxlength="4" inputmode="numeric" placeholder="Nuevo PIN (4 dígitos)" oninput="marcarCambiosPendientes()" />
                 </div>
               </div>
             </div>
@@ -1661,7 +1717,7 @@
               <div class="cuenta-row">
                 <div class="cuenta-row-info">
                   <div class="cuenta-row-label">Última perícopa estudiada</div>
-                  <div class="cuenta-row-help">Identificador registrado en tu recorrido de estudio.</div>
+                  <div class="cuenta-row-help">Pasaje en el que dejaste tu estudio más reciente.</div>
                 </div>
                 <div class="cuenta-row-control" style="text-align: right;">
                   <span class="section-note" id="act-ultima-pericopa">—</span>
@@ -1704,14 +1760,14 @@
       </div>
     </section>
 
-    <!-- 3. TABULA (SALA DE ESTUDIO) -->
-    <section class="view-panel" id="panel-tabula">
+    <!-- 3. TABLERO (ANTES TABULA) -->
+    <section class="view-panel" id="panel-tablero">
       <div class="section-head">
         <div>
-          <h2 class="section-title" id="tabula-titulo">Tabula · Sala de Estudio</h2>
+          <h2 class="section-title" id="tabula-titulo">Tablero · Sala de Estudio</h2>
           <span class="section-note" id="tabula-coords">Ruta de los 150 Salmos › Libro I › Pórtico del Salterio</span>
         </div>
-        <button type="button" class="btn-ghost-line" onclick="irAVista('inicio')">Volver a Inicio</button>
+        <button type="button" class="btn-ghost-line" onclick="solicitarNavegacion('inicio')">Volver a Inicio</button>
       </div>
 
       <div class="tabula-toolbar">
@@ -1737,7 +1793,7 @@
           </div>
 
           <h3 id="tabula-clase-titulo" style="font-size: 1.2rem;">Salmo 1, 1-6 — Los dos caminos del hombre</h3>
-          <p class="section-note" id="tabula-clase-id">ID_Pericopa: SAL_001_001</p>
+          <p class="section-note" id="tabula-clase-cita-sub">Pasaje: Sal 1</p>
 
           <div class="tabula-subtabs">
             <button type="button" class="subtab-btn active" id="subtab-clase" onclick="cambiarPestanaTabula('clase')">Clase y notas</button>
@@ -1757,12 +1813,12 @@
           <div id="tabula-vista-bitacora" style="display: none; margin-top: 16px;">
             <div class="md-box">
               <div class="state-tag">APUNTES DE ESTUDIO PARA ESTA LECCIÓN</div>
-              <p style="font-size: 0.85rem; color: var(--text-soft); margin-top: 4px;">
+              <p class="helper-italic" style="font-size: 0.85rem; margin-top: 4px;">
                 Anota aquí tus observaciones exegéticas, palabras clave o ecos de oración para esta perícopa.
               </p>
               <textarea id="tabula-nota-input" class="nota-area" placeholder="Escribe tus notas de esta clase..." oninput="guardarNotaClaseActual()"></textarea>
               <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 10px; flex-wrap: wrap;">
-                <span class="section-note" id="tabula-nota-estado">Guardado automático en este navegador</span>
+                <span class="section-note helper-italic" id="tabula-nota-estado">Guardado automático en este navegador</span>
                 <button type="button" class="btn-ghost-line" onclick="limpiarNotaClaseActual()">Limpiar nota</button>
               </div>
             </div>
@@ -1782,11 +1838,11 @@
       </div>
     </section>
 
-    <!-- 4. MOCHILA (RECURSOS POR CATEGORÍA) -->
+    <!-- 4. MOCHILA -->
     <section class="view-panel" id="panel-mochila">
       <div class="section-head">
         <h2 class="section-title">La Mochila · Recursos de Estudio</h2>
-        <span class="section-note" id="mochila-contador">Organizado por categorías (PDF, JPG, PNG, enlaces)</span>
+        <span class="section-note helper-italic" id="mochila-contador">Organizado por categorías</span>
       </div>
 
       <div class="mochila-controls-bar">
@@ -1825,7 +1881,22 @@
     <div class="scriptorium-footer-line1">&copy; 2026 SCRIPTORIUM</div>
   </footer>
 
-  <!-- PANTALLA DE ACCESO / CIERRE DE SESIÓN (BANNER 800x240 + EMAIL + PIN + WHATSAPP) -->
+  <!-- MODAL DE CONFIRMACIÓN POR CAMBIOS SIN GUARDAR -->
+  <div class="unsaved-modal-backdrop" id="unsaved-modal">
+    <div class="unsaved-modal-card">
+      <h3 class="unsaved-modal-title">Tienes cambios sin guardar</h3>
+      <p class="unsaved-modal-text">
+        Modificaste tus datos de perfil o acceso. ¿Deseas guardar los cambios antes de salir?
+      </p>
+      <div class="unsaved-modal-actions">
+        <button type="button" class="btn-ghost-line" onclick="cancelarAccionPendiente()">Cancelar</button>
+        <button type="button" class="btn-ghost-line" onclick="descartarYContinuarAccionPendiente()">Salir sin guardar</button>
+        <button type="button" class="btn-solid-gold" onclick="guardarYContinuarAccionPendiente()">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE ACCESO / CIERRE DE SESIÓN -->
   <div class="auth-screen" id="auth-screen">
     <div class="auth-card">
       <div class="auth-banner-wrap">
@@ -1835,8 +1906,7 @@
         />
       </div>
 
-      <h2 class="auth-title">Scriptorium</h2>
-      <div class="auth-subtitle">Campus Virtual</div>
+      <div class="auth-subtitle">CAMPUS VIRTUAL</div>
 
       <form onsubmit="iniciarSesionFormulario(event)">
         <div class="auth-field">
@@ -1936,11 +2006,12 @@
       {
         codigo: "150_salmos",
         nombre: "150 Salmos",
-        tituloSala: "Tabula · Los 150 Salmos en 150 días",
+        tituloSala: "Tablero · Los 150 Salmos en 150 días",
         moduloResumen: "Libro I del Salterio · Pórtico del Salterio",
         clases: [
           {
             id: "SAL_001_001",
+            citaDisplay: "Sal 1",
             cita: "Salmo 1, 1-6",
             titulo: "Los dos caminos del hombre",
             coords: "Ruta de los 150 Salmos › Libro I › Pórtico del Salterio",
@@ -1951,6 +2022,7 @@
           },
           {
             id: "SAL_002_001",
+            citaDisplay: "Sal 2",
             cita: "Salmo 2, 1-12",
             titulo: "El Señor establece a su Ungido",
             coords: "Ruta de los 150 Salmos › Libro I › Pórtico del Salterio",
@@ -1964,11 +2036,12 @@
       {
         codigo: "m10p",
         nombre: "Método 10 Pasos",
-        tituloSala: "Tabula · Método de los 10 Pasos (M10P)",
+        tituloSala: "Tablero · Método de los 10 Pasos (M10P)",
         moduloResumen: "Módulo I · Fundamentos del método exegético-orante",
         clases: [
           {
             id: "M10P_01_001",
+            citaDisplay: "M10P · Paso 1-2",
             cita: "Paso 1 y 2",
             titulo: "Delimitar la perícopa y observar el texto",
             coords: "Entrenamiento M10P › Módulo I › Observación literal",
@@ -1989,6 +2062,7 @@
       cursosComprados: ["150_salmos", "m10p"],
       ultimoAcceso: "",
       ultimaPericopaId: "SAL_001_001",
+      ultimaCitaDisplay: "Sal 1",
       segundoVideo: "",
       pericopasCompletadas: "",
       xpAcumulados: 0,
@@ -1996,7 +2070,7 @@
       moduloEntrenamiento: "Módulo I · Método de los 10 Pasos",
       caratulaEntrenamiento: CARATULA_MODULO_ENTRENAMIENTO,
       estadoRutas: "active",
-      moduloRuta: "Libro I del Salterio (Salmos 1–41) · SAL_001_001",
+      moduloRuta: "Libro I del Salterio (Salmos 1–41) · Sal 1",
       caratulaRuta: CARATULA_MODULO_RUTA
     };
 
@@ -2009,6 +2083,71 @@
     let notasPorClase = {};
     let recursosGuardados = ["rec_libro_1"];
     let categoriaMochilaActiva = "Todos";
+    let accionPendientePorCambios = null;
+
+    function tieneCambiosSinGuardar() {
+      if (vistaActual !== "cuenta" || seccionCuentaActual !== "datos") return false;
+      const inputNombre = document.getElementById("cuenta-input-nombre");
+      const inputPin = document.getElementById("cuenta-input-nuevo-pin");
+      if (!inputNombre || !inputPin) return false;
+
+      const nombreActual = inputNombre.value.trim();
+      const pinActual = inputPin.value.trim();
+      const nombreGuardado = (estadoPerfil.nombre || "").trim();
+
+      return nombreActual !== nombreGuardado || pinActual.length > 0;
+    }
+
+    function marcarCambiosPendientes() {
+      const statusEl = document.getElementById("cuenta-status-msg");
+      if (!statusEl) return;
+      if (tieneCambiosSinGuardar()) {
+        statusEl.className = "cuenta-status-msg warn";
+        statusEl.textContent = "Tienes cambios sin guardar.";
+      } else {
+        statusEl.className = "cuenta-status-msg";
+        statusEl.textContent = "";
+      }
+    }
+
+    function ejecutarOConfirmarConCambios(accionFn) {
+      if (tieneCambiosSinGuardar()) {
+        accionPendientePorCambios = accionFn;
+        document.getElementById("unsaved-modal").classList.add("open");
+      } else {
+        accionFn();
+      }
+    }
+
+    function cancelarAccionPendiente() {
+      accionPendientePorCambios = null;
+      document.getElementById("unsaved-modal").classList.remove("open");
+    }
+
+    function descartarYContinuarAccionPendiente() {
+      const fn = accionPendientePorCambios;
+      accionPendientePorCambios = null;
+      document.getElementById("unsaved-modal").classList.remove("open");
+      actualizarIdentidadCuentaUI();
+      if (typeof fn === "function") fn();
+    }
+
+    async function guardarYContinuarAccionPendiente() {
+      const fn = accionPendientePorCambios;
+      const guardadoOk = await guardarCambiosCuenta();
+      if (guardadoOk) {
+        accionPendientePorCambios = null;
+        document.getElementById("unsaved-modal").classList.remove("open");
+        if (typeof fn === "function") fn();
+      }
+    }
+
+    window.addEventListener("beforeunload", (e) => {
+      if (tieneCambiosSinGuardar()) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
 
     function cargarSesionLocal() {
       try {
@@ -2042,6 +2181,17 @@
       } catch (e) {}
     }
 
+    function obtenerCitaAmigable(pericopaId, citaDisplayDirecta = "") {
+      if (citaDisplayDirecta && String(citaDisplayDirecta).trim()) {
+        return String(citaDisplayDirecta).trim();
+      }
+      for (const prog of PROGRAMAS_TABULA) {
+        const hallada = prog.clases.find(c => c.id === pericopaId);
+        if (hallada && hallada.citaDisplay) return hallada.citaDisplay;
+      }
+      return "";
+    }
+
     function actualizarIdentidadCuentaUI() {
       const nombre = estadoPerfil.nombre || "Alumno Scriptorium";
       const email = estadoPerfil.email || "";
@@ -2055,12 +2205,20 @@
       document.getElementById("cuenta-input-email").value = email;
       document.getElementById("cuenta-input-nuevo-pin").value = "";
 
+      const statusEl = document.getElementById("cuenta-status-msg");
+      if (statusEl) {
+        statusEl.className = "cuenta-status-msg";
+        statusEl.textContent = "";
+      }
+
       document.getElementById("act-ultimo-acceso").textContent =
         estadoPerfil.ultimoAcceso ? formatearFechaAcceso(estadoPerfil.ultimoAcceso) : "Sesión actual";
       document.getElementById("act-xp-acumulados").textContent =
         `${Number(estadoPerfil.xpAcumulados || 0)} XP`;
+
+      const citaVisible = obtenerCitaAmigable(estadoPerfil.ultimaPericopaId, estadoPerfil.ultimaCitaDisplay);
       document.getElementById("act-ultima-pericopa").textContent =
-        estadoPerfil.ultimaPericopaId || "Ninguna registrada";
+        citaVisible || "Sin registro reciente";
       document.getElementById("act-pericopas-completadas").textContent =
         estadoPerfil.pericopasCompletadas || "0 completadas";
 
@@ -2091,7 +2249,7 @@
             <div class="cuenta-row">
               <div class="cuenta-row-info">
                 <div class="cuenta-row-label">No hay cursos activos registrados</div>
-                <div class="cuenta-row-help">Cuando adquieras un entrenamiento o ruta de estudio, aparecerá aquí.</div>
+                <div class="cuenta-row-help">Cuando habilites un entrenamiento o ruta de estudio, aparecerá aquí.</div>
               </div>
             </div>
           </div>
@@ -2105,7 +2263,6 @@
         div.innerHTML = `
           <div>
             <div class="cuenta-row-label">${formatearNombreCurso(codigo)}</div>
-            <div class="cuenta-row-help">Código de acceso: ${codigo}</div>
           </div>
           <span class="badge-activo">Activo</span>
         `;
@@ -2125,7 +2282,7 @@
         "prehistoria_sacerdotal": "Ruta de Estudio · Prehistoria Sacerdotal",
         "proverbios": "Ruta de Estudio · Proverbios"
       };
-      return mapa[c] || codigo;
+      return mapa[c] || "Programa de Estudio";
     }
 
     async function sincronizarCuentaDesdeSheets() {
@@ -2146,21 +2303,21 @@
             .filter(Boolean);
           estadoPerfil.ultimoAcceso = data.ultimo_acceso || "";
           estadoPerfil.ultimaPericopaId = data.ultima_pericopa_id || "";
+          estadoPerfil.ultimaCitaDisplay = data.cita_display || data.ultima_cita_display || "";
           estadoPerfil.segundoVideo = data.segundo_video || "";
           estadoPerfil.pericopasCompletadas = data.pericopas_completadas || "";
           estadoPerfil.xpAcumulados = Number(data.xp_acumulados || 0);
 
-          estadoPerfil.estadoRutas = estadoPerfil.ultimaPericopaId ? "active" : "none";
-          estadoPerfil.moduloRuta = estadoPerfil.ultimaPericopaId
-            ? `Perícopa actual: ${estadoPerfil.ultimaPericopaId}`
-            : "";
+          const citaActual = obtenerCitaAmigable(estadoPerfil.ultimaPericopaId, estadoPerfil.ultimaCitaDisplay);
+          estadoPerfil.estadoRutas = citaActual ? "active" : "none";
+          estadoPerfil.moduloRuta = citaActual ? `Pasaje actual: ${citaActual}` : "";
 
           guardarSesionLocal();
           actualizarIdentidadCuentaUI();
           actualizarBoxesEstado();
         }
       } catch (err) {
-        console.warn("No se pudo sincronizar Mi cuenta con el backend:", err);
+        console.warn("No se pudo actualizar la información de cuenta:", err);
       }
     }
 
@@ -2175,14 +2332,14 @@
 
       if (!nuevoNombre) {
         statusEl.classList.add("err");
-        statusEl.textContent = "El nombre no puede quedar vacío.";
-        return;
+        statusEl.textContent = "Escribe tu nombre antes de guardar.";
+        return false;
       }
 
       if (nuevoPin && !/^\d{4}$/.test(nuevoPin)) {
         statusEl.classList.add("err");
-        statusEl.textContent = "El nuevo PIN debe tener exactamente 4 dígitos numéricos.";
-        return;
+        statusEl.textContent = "El PIN debe tener exactamente 4 números.";
+        return false;
       }
 
       if (!estadoPerfil.pin) {
@@ -2190,8 +2347,8 @@
         guardarSesionLocal();
         actualizarIdentidadCuentaUI();
         statusEl.classList.add("ok");
-        statusEl.textContent = "Nombre actualizado en vista local. Inicia sesión con tu PIN para sincronizar con Google Sheets.";
-        return;
+        statusEl.textContent = "Cambios guardados en esta sesión.";
+        return true;
       }
 
       btn.disabled = true;
@@ -2214,14 +2371,19 @@
           guardarSesionLocal();
           actualizarIdentidadCuentaUI();
           statusEl.classList.add("ok");
-          statusEl.textContent = data.mensaje || "Cambios guardados en Google Sheets.";
+          statusEl.textContent = nuevoPin
+            ? "Tu nombre y tu nuevo PIN se han guardado correctamente."
+            : "Tu nombre se ha guardado correctamente.";
+          return true;
         } else {
           statusEl.classList.add("err");
-          statusEl.textContent = (data && data.mensaje) || "No se pudieron guardar los cambios.";
+          statusEl.textContent = "No fue posible guardar tus cambios en este momento. Inténtalo de nuevo.";
+          return false;
         }
       } catch (err) {
         statusEl.classList.add("err");
-        statusEl.textContent = "Error de conexión al guardar en Google Sheets.";
+        statusEl.textContent = "No hay conexión en este momento para guardar tus cambios.";
+        return false;
       } finally {
         btn.disabled = false;
         btn.textContent = "Guardar cambios";
@@ -2252,11 +2414,20 @@
 
     function abrirAdministrarCuenta(seccion = "datos") {
       cerrarMenuCuenta();
-      cambiarSeccionCuenta(seccion);
-      irAVista("cuenta");
-      if (estadoPerfil.pin) {
-        sincronizarCuentaDesdeSheets();
-      }
+      ejecutarOConfirmarConCambios(() => {
+        cambiarSeccionCuenta(seccion);
+        irAVista("cuenta", true);
+        if (estadoPerfil.pin) {
+          sincronizarCuentaDesdeSheets();
+        }
+      });
+    }
+
+    function solicitarCambioSeccionCuenta(seccion) {
+      if (seccion === seccionCuentaActual) return;
+      ejecutarOConfirmarConCambios(() => {
+        cambiarSeccionCuenta(seccion);
+      });
     }
 
     function cambiarSeccionCuenta(seccion) {
@@ -2268,6 +2439,13 @@
       const panel = document.getElementById("csub-" + seccion);
       if (btn) btn.classList.add("active");
       if (panel) panel.classList.add("active");
+    }
+
+    function solicitarFinalizarSesion() {
+      cerrarMenuCuenta();
+      ejecutarOConfirmarConCambios(() => {
+        finalizarSesion();
+      });
     }
 
     function finalizarSesion() {
@@ -2293,7 +2471,7 @@
       errEl.textContent = "";
 
       if (!email || !/^\d{4}$/.test(pin)) {
-        errEl.textContent = "Ingresa tu email y un PIN válido de 4 dígitos.";
+        errEl.textContent = "Ingresa tu correo electrónico y un PIN de 4 números.";
         return;
       }
 
@@ -2310,7 +2488,7 @@
         const data = await resp.json();
 
         if (!data || !data.acceso) {
-          errEl.textContent = (data && data.mensaje) || "Correo o PIN incorrectos.";
+          errEl.textContent = "No pudimos validar tu correo o PIN. Revísalos o escríbenos por WhatsApp.";
           return;
         }
 
@@ -2324,6 +2502,7 @@
           .filter(Boolean);
         estadoPerfil.ultimoAcceso = data.ultimo_acceso || new Date().toISOString();
         estadoPerfil.ultimaPericopaId = data.ultima_pericopa_id || "";
+        estadoPerfil.ultimaCitaDisplay = data.cita_display || data.ultima_cita_display || "";
         estadoPerfil.segundoVideo = data.segundo_video || "";
         estadoPerfil.pericopasCompletadas = data.pericopas_completadas || "";
         estadoPerfil.xpAcumulados = Number(data.xp_acumulados || 0);
@@ -2332,9 +2511,9 @@
         actualizarIdentidadCuentaUI();
         actualizarBoxesEstado();
         document.getElementById("auth-screen").classList.remove("open");
-        irAVista("inicio");
+        irAVista("inicio", true);
       } catch (err) {
-        errEl.textContent = "No se pudo conectar con el servidor de acceso. Intenta nuevamente.";
+        errEl.textContent = "No pudimos conectarnos en este momento. Intenta de nuevo en unos instantes.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Entrar al Scriptorium";
@@ -2355,7 +2534,18 @@
       }
     }
 
-    function irAVista(vista) {
+    function solicitarNavegacion(vista) {
+      ejecutarOConfirmarConCambios(() => {
+        irAVista(vista, true);
+      });
+    }
+
+    function irAVista(vista, omitirChequeo = false) {
+      if (!omitirChequeo && tieneCambiosSinGuardar()) {
+        ejecutarOConfirmarConCambios(() => irAVista(vista, true));
+        return;
+      }
+
       vistaActual = vista;
       document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -2371,7 +2561,7 @@
       actualizarBannerSegunVista(vista);
 
       if (vista === "mochila") renderizarMochila();
-      if (vista === "tabula") renderizarTabula();
+      if (vista === "tablero") renderizarTablero();
       if (vista === "cuenta") actualizarIdentidadCuentaUI();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2380,7 +2570,7 @@
       if (seccion === "mapa") {
         programaActualIdx = 0;
         indiceClaseActual = 0;
-        irAVista("tabula");
+        irAVista("tablero");
         return;
       }
       if (seccion === "mochila") {
@@ -2451,7 +2641,7 @@
         const idxM10p = PROGRAMAS_TABULA.findIndex(p => p.codigo === "m10p");
         programaActualIdx = idxM10p >= 0 ? idxM10p : 0;
         indiceClaseActual = 0;
-        irAVista("tabula");
+        irAVista("tablero");
       } else {
         irAVista("mochila");
       }
@@ -2462,7 +2652,7 @@
         const idxSalmos = PROGRAMAS_TABULA.findIndex(p => p.codigo === "150_salmos");
         programaActualIdx = idxSalmos >= 0 ? idxSalmos : 0;
         indiceClaseActual = 0;
-        irAVista("tabula");
+        irAVista("tablero");
       } else {
         irAVista("mochila");
       }
@@ -2481,7 +2671,7 @@
         btn.onclick = () => {
           programaActualIdx = idx;
           indiceClaseActual = 0;
-          renderizarTabula();
+          renderizarTablero();
         };
         wrap.appendChild(btn);
       });
@@ -2533,7 +2723,7 @@
       document.getElementById("tabula-nota-estado").textContent = "Nota eliminada";
     }
 
-    function renderizarTabula() {
+    function renderizarTablero() {
       const prog = PROGRAMAS_TABULA[programaActualIdx] || PROGRAMAS_TABULA[0];
       renderizarPillsProgramasTabula();
 
@@ -2554,15 +2744,18 @@
         `;
         btn.onclick = () => {
           indiceClaseActual = idx;
-          renderizarTabula();
+          renderizarTablero();
         };
         lista.appendChild(btn);
       });
 
       const clase = obtenerClaseActual();
+      estadoPerfil.ultimaPericopaId = clase.id;
+      estadoPerfil.ultimaCitaDisplay = clase.citaDisplay || clase.cita;
+
       document.getElementById("tabula-coords").textContent = clase.coords;
       document.getElementById("tabula-clase-titulo").textContent = `${clase.cita} — ${clase.titulo}`;
-      document.getElementById("tabula-clase-id").textContent = `ID_Pericopa: ${clase.id}`;
+      document.getElementById("tabula-clase-cita-sub").textContent = `Pasaje: ${clase.citaDisplay || clase.cita}`;
       document.getElementById("tabula-video-stage").innerHTML =
         `<iframe src="https://www.youtube.com/embed/${clase.videoId}" allowfullscreen></iframe>`;
       document.getElementById("tabula-md-box").innerHTML =
@@ -2579,7 +2772,7 @@
       const nuevo = indiceClaseActual + delta;
       if (nuevo >= 0 && nuevo < prog.clases.length) {
         indiceClaseActual = nuevo;
-        renderizarTabula();
+        renderizarTablero();
       }
     }
 
@@ -2587,7 +2780,7 @@
       const clase = obtenerClaseActual();
       avancesPorClase[clase.id] = pct;
       actualizarAvanceTabula();
-      renderizarTabula();
+      renderizarTablero();
     }
 
     function actualizarAvanceTabula() {
@@ -2674,7 +2867,7 @@
           </div>
           <div class="recurso-actions">
             <span class="recurso-curso-tag">${rec.programa}</span>
-            <a href="${rec.url}" class="btn-ghost-line" onclick="if(this.getAttribute('href').startsWith('#')){alert('Conecta aquí el enlace real desde Google Sheets para: ${rec.titulo}'); return false;}">
+            <a href="${rec.url}" class="btn-ghost-line" onclick="if(this.getAttribute('href').startsWith('#')){alert('Recurso disponible próximamente: ${rec.titulo}'); return false;}">
               Abrir recurso (${rec.formato})
             </a>
           </div>
