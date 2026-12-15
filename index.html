@@ -345,41 +345,41 @@
       display: block;
     }
 
-    /* FRANJA BLANCA HYERONIMUS PRO + FOTO ENCAJADA SIN CORTES */
+    /* FRANJA BLANCA HYERONIMUS PRO + IMAGEN HORIZONTAL CON MARGENES ELEGANTES */
     .hyeronimus-strip {
       background: #ffffff;
       color: #0b1610;
       border-radius: 10px;
-      padding: 20px 22px;
+      padding: 22px 24px;
       margin-bottom: 22px;
       display: grid;
-      grid-template-columns: 150px 1fr 205px;
-      gap: 20px;
+      grid-template-columns: 148px 1fr 272px;
+      gap: 22px;
       align-items: center;
     }
 
     .hyeronimus-logo {
       width: 100%;
-      max-width: 145px;
+      max-width: 144px;
       height: auto;
       display: block;
       margin: 0 auto;
     }
 
     .hyeronimus-copy p {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: #1a2920;
     }
 
     .hyeronimus-photo-frame {
       width: 100%;
-      height: 136px;
+      aspect-ratio: 16 / 9;
+      padding: 8px;
       border-radius: 8px;
-      background: #f4f6f5;
-      border: 1px solid rgba(11, 22, 16, 0.12);
-      padding: 6px;
+      background: #f6f7f6;
+      border: 1px solid rgba(11, 22, 16, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -387,16 +387,14 @@
     }
 
     .hyeronimus-photo-frame img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       border-radius: 5px;
       display: block;
     }
 
-    /* TRIADA INFERIOR EXACTA COMO EN CODIGO ANTERIOR */
+    /* TRIADA INFERIOR CON LOGOS ORIGINALES */
     .triad-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -413,13 +411,19 @@
     }
 
     .triad-icon {
-      width: 26px;
-      height: 26px;
-      color: var(--gold-bright);
+      width: 34px;
+      height: 34px;
       margin: 0 auto 10px;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .triad-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .triad-card h3 {
@@ -932,7 +936,7 @@
         grid-template-columns: 1fr;
       }
 
-      .hyeronimus-photo-frame { height: 175px; }
+      .hyeronimus-photo-frame { max-width: 340px; margin: 0 auto; }
       .lesson-sidebar { position: static; }
     }
   </style>
@@ -1055,7 +1059,7 @@
         </div>
         <div class="hyeronimus-photo-frame">
           <img
-            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHblfuAUNaa5GIyVlBBce5ErWAUFV7uyOpZ5ckDZ3UkAo4FwnC6olUAVpYpIsWbhNRLbjgllWj6bdE-IvuSf_R62hX1kIqcZcmsvgAuChWnJmr-xgo5QbMSBoFqJPfdLdHYY58i2lJG_Fv-9kO1SpWvfffQFQGCRCtP032LA7F2SRK1iaxRiTuEqo6ICs/s1600/foto-mujer%20estudiando%20biblia.jpeg"
+            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjNExFPP6ereJoqfzHBWcleZt2mIvAueOvigTIjbAaeLYnKcZ3xc91D44sgtY0iXeHEMxwXTVxGp7uIAZbJik3bycRsZRXr1MPRZHOFtb_T3XQoiDz6ZjWIDFVsXkNBVxypRX3J2yF-QIxeoIhV_7vDF-zD2WIW8cqNb62wOmf-8uDC9M23kQxf97dosfM/w640-h360/foto-mujer%20estudiando%20biblia-horiz.jpeg"
             alt="Estudio de la Biblia"
           />
         </div>
@@ -1064,11 +1068,10 @@
       <div class="triad-grid">
         <div class="triad-card">
           <div class="triad-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-              <line x1="8" y1="2" x2="8" y2="18" />
-              <line x1="16" y1="6" x2="16" y2="22" />
-            </svg>
+            <img
+              src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3o4gRPEuHQJpEdz4AZYilOSCEhLtXnrrd_Eo1Pb0Mn6eqkkOYP8rjVt-anapAOLktqqMlpULLc-BB1uCLoB2anWPCJYzeaeNaDDTH9aZT_HpKCWiBmFgimbmUfZtooYvhrfm2Ddb6qOrX_4TemITQcO7nt6fKZubpz93wnEuFwwCPaT3xzatEK4ecm0M/s320/icon-mapa2.png"
+              alt=""
+            />
           </div>
           <h3>Conoce las RUTAS de estudio bíblico</h3>
           <p>Explora los itinerarios y etapas para recorrer la Escritura con continuidad.</p>
@@ -1077,12 +1080,10 @@
 
         <div class="triad-card">
           <div class="triad-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="8" y1="13" x2="16" y2="13" />
-              <line x1="8" y1="17" x2="13" y2="17" />
-            </svg>
+            <img
+              src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhTqOz47cAynS0kXzaj9o5WPz8JvCXjdZCr2NHaNDih9MIbPSyiIblVcQcR43DCKTPO1WnmIMWUlQkDtFPKzrb4K0587P2dyLlWH6NBbh5wJaObO6JimBlEwv6G_3vnb8wFIB4xw9-XdH8lFyyNe10jPAS1ee4jXS1qI4iJzAmvMWrh7J28H8Fpbwx3f0/s320/icon-block2.png"
+              alt=""
+            />
           </div>
           <h3>Sesiones de ESTUDIO con los alumnos</h3>
           <p>Sigue tu avance, puntos XP y recorridos formativos en el Scriptorium.</p>
@@ -1091,11 +1092,10 @@
 
         <div class="triad-card">
           <div class="triad-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="4" y="7" width="16" height="14" rx="2" />
-              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-            </svg>
+            <img
+              src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZNACTKWDxBvYUTf3JbUZ5kOc2RLI5GEw93Tcuqrbi2U_NR7yvW4pd_l6CCfP3Puc-FGoUfxUK9V5K6A386ZJtDFH433NoA6EzAcfkqmSku7m3AqE1jGEya9t4THbBBrqd9RtiBmZwnigAJpXa4JIxkC7uUNe67gUAYnLULxx0kocVfajg4aRNDXkAJDw/s320/icon-mochila2.png"
+              alt=""
+            />
           </div>
           <h3>Encuentra RECURSOS para tu estudio</h3>
           <p>Accede a los materiales, guías y documentos disponibles en tu Mochila.</p>
