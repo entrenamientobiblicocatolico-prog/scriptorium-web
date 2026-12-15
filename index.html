@@ -3119,10 +3119,9 @@ function simularAvanceTabula(pct) {
         ? `Completaste una ruta y ganaste ${xpGanados} XP!`
         : `Terminaste un módulo y ganaste ${xpGanados} XP!`;
 
-      const mensajeCompartir = datos.curso_completado
-        ? `Completé una ruta de estudio y gané ${xpGanados} XP (${distincion}). Conoce Scriptorium aquí: ${URL_SCRIPTORIUM_PRESENTACION}`
-        : `Terminé un módulo de estudio y gané ${xpGanados} XP (${distincion}). Conoce Scriptorium aquí: ${URL_SCRIPTORIUM_PRESENTACION}`;
-
+const mensajeCompartir =
+  "Estoy feliz por estudiar la Biblia y quiero compartir la alegría de haber terminado más un módulo en la plataforma Scriptorium, del teólogo Ricardo Braz. Conoce Scriptorium aquí: https://www.bibliaparacatolicos.com/scriptorium";
+      
       document.getElementById("scr-fin-nivel").textContent = nivelTexto;
       document.getElementById("scr-fin-frase").textContent = frasePrincipal;
       document.getElementById("scr-fin-distincion").textContent = distincion;
