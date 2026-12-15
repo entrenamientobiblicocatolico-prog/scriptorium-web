@@ -1409,6 +1409,159 @@
       font-size: 0.84rem;
     }
 
+    /* ===== MODAL DE PREMIACIÓN FINAL — SCRIPTORIUM ===== */
+    .scr-fin-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 7, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+      font-family: var(--font-aptos);
+    }
+
+    .scr-fin-backdrop.open {
+      display: flex;
+    }
+
+    .scr-fin-wrapper {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scr-fin-nivel-fuera {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3dca8;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .scr-fin-card {
+      position: relative;
+      width: 100%;
+      background: #0b1610;
+      border: 1px solid #967029;
+      border-radius: 8px;
+      padding: 28px 24px 24px;
+      color: #f4f6f4;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .scr-fin-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      background: transparent;
+      border: none;
+      color: #c5d1ca;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .scr-fin-close:hover {
+      color: #cfa449;
+    }
+
+    .scr-fin-media {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .scr-fin-gif {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .scr-fin-frase {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #f4f6f4;
+      margin: 0 0 10px;
+      line-height: 1.35;
+    }
+
+    .scr-fin-distincion {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #cfa449;
+      line-height: 1.25;
+      margin: 0 0 20px;
+    }
+
+    .scr-fin-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #050b07;
+      border: 1px solid rgba(207, 164, 73, 0.35);
+      border-radius: 6px;
+      color: #f4f6f4;
+      font-family: inherit;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      resize: none;
+      margin-bottom: 14px;
+    }
+
+    .scr-fin-botones {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .scr-fin-btn-oro {
+      background: #cfa449;
+      color: #050b07;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .scr-fin-btn-oro:hover {
+      background: #dfb863;
+    }
+
+    .scr-fin-btn-borde {
+      background: transparent;
+      color: #f4f6f4;
+      border: 1px solid rgba(207, 164, 73, 0.55);
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .scr-fin-btn-borde:hover {
+      background: rgba(207, 164, 73, 0.12);
+    }
+
+    .scr-fin-aviso {
+      display: block;
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 0.82rem;
+      color: #cfa449;
+    }
+
     /* ===== RESPONSIVIDAD MÓVIL ===== */
     @media (max-width: 900px) {
       .primary-two-grid,
@@ -1486,6 +1639,12 @@
         font-size: 0.72rem;
       }
     }
+
+    @media (max-width: 480px) {
+      .scr-fin-nivel-fuera { font-size: 1.2rem; }
+      .scr-fin-distincion { font-size: 1.3rem; }
+      .scr-fin-card { padding: 24px 16px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -1512,7 +1671,6 @@
         <button type="button" class="nav-btn" id="nav-tablero" onclick="solicitarNavegacion('tablero')">Tablero</button>
         <button type="button" class="nav-btn" id="nav-mochila" onclick="solicitarNavegacion('mochila')">Mochila</button>
 
-        <!-- DISPARADOR COMPACTO MI CUENTA + MENÚ DESPLEGABLE -->
         <div class="account-menu-wrap" id="account-menu-wrap">
           <button type="button" class="account-trigger" id="btn-perfil-top" onclick="toggleMenuCuenta(event)">
             <span id="top-cuenta-label">Mi cuenta</span>
@@ -1934,6 +2092,45 @@
           Hablar con soporte por WhatsApp
         </a>
       </div>
+    </div>
+  </div>
+
+  <!-- PREMIACIÓN FINAL — SCRIPTORIUM (NIVEL FUERA DE LA CAJA + GIF MEDALLA) -->
+  <div id="modal-premiacion" class="scr-fin-backdrop" role="dialog" aria-modal="true" aria-labelledby="scr-fin-frase">
+    <div class="scr-fin-wrapper">
+
+      <!-- Nivel actual en letras grandes, FUERA de la caja -->
+      <div class="scr-fin-nivel-fuera" id="scr-fin-nivel">CAMINANTE APRENDIZ</div>
+
+      <div class="scr-fin-card">
+        <button type="button" class="scr-fin-close" id="btn-cerrar-premiacion" aria-label="Cerrar">×</button>
+
+        <!-- Animación de medalla desde Blogger -->
+        <div class="scr-fin-media">
+          <img
+            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgC9syGbqYhgn-FblmAfqxfLwBougna0jgglmuJavRB6LZ2olZ3L6jyz8ap7TD7Zbzh2LplZnIaRo12uupGbFNmN8t173MeZQOQWpyPrzMi5HaVzHgTv_INodmUwsuBT-wS6c1t3qXpil9zN-YO7RKWlfrw6J9u-U_8BYn2rfNqUrc7l_3KFGauA-ct7Ok/s1600/gif-medalla.gif"
+            alt="Medalla de reconocimiento"
+            class="scr-fin-gif"
+          />
+        </div>
+
+        <!-- Frase principal sin nombre del módulo -->
+        <h2 class="scr-fin-frase" id="scr-fin-frase">Terminaste un módulo y ganaste 50 XP!</h2>
+
+        <!-- Nombre de la distinción en letras grandes, sin prefijo -->
+        <div class="scr-fin-distincion" id="scr-fin-distincion">Trofeo "Salterio de David"</div>
+
+        <!-- Bloque de compartir -->
+        <div class="scr-fin-compartir">
+          <textarea id="scr-fin-texto" class="scr-fin-textarea" rows="3" readonly></textarea>
+          <div class="scr-fin-botones">
+            <button type="button" class="scr-fin-btn-oro" id="btn-copiar-redes">Copiar texto para redes</button>
+            <button type="button" class="scr-fin-btn-borde" id="btn-continuar-estudio">Continuar</button>
+          </div>
+          <span class="scr-fin-aviso" id="scr-fin-aviso" aria-live="polite"></span>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -2884,5 +3081,76 @@
       sincronizarCuentaDesdeSheets();
     }
   </script>
+
+  <script>
+  (function() {
+    const URL_SCRIPTORIUM_PRESENTACION = "https://www.bibliaparacatolicos.com/scriptorium";
+
+    function obtenerNivel(xp) {
+      const puntos = Number(xp || 0);
+      if (puntos >= 1000) return "Veterano de la Travesía";
+      if (puntos >= 500) return "Guía del Sendero";
+      if (puntos >= 200) return "Explorador de la Palabra";
+      return "Caminante Aprendiz";
+    }
+
+    window.abrirPremiacionScriptorium = function(datos = {}) {
+      const xpGanados = Number(datos.xp_ganados != null ? datos.xp_ganados : 50);
+      const xpAcumulados = Number(datos.xp_acumulados != null ? datos.xp_acumulados : xpGanados);
+      const nivelTexto = obtenerNivel(xpAcumulados);
+      const distincion = (datos.premio_simbolico || 'Trofeo "Salterio de David"').trim();
+
+      const frasePrincipal = datos.curso_completado
+        ? `Completaste una ruta y ganaste ${xpGanados} XP!`
+        : `Terminaste un módulo y ganaste ${xpGanados} XP!`;
+
+      const mensajeCompartir = datos.curso_completado
+        ? `Completé una ruta de estudio y gané ${xpGanados} XP (${distincion}). Conoce Scriptorium aquí: ${URL_SCRIPTORIUM_PRESENTACION}`
+        : `Terminé un módulo de estudio y gané ${xpGanados} XP (${distincion}). Conoce Scriptorium aquí: ${URL_SCRIPTORIUM_PRESENTACION}`;
+
+      document.getElementById("scr-fin-nivel").textContent = nivelTexto;
+      document.getElementById("scr-fin-frase").textContent = frasePrincipal;
+      document.getElementById("scr-fin-distincion").textContent = distincion;
+      document.getElementById("scr-fin-texto").value = mensajeCompartir;
+      document.getElementById("scr-fin-aviso").textContent = "";
+      document.getElementById("modal-premiacion").classList.add("open");
+    };
+
+    window.probarPremiacionDemo = function() {
+      window.abrirPremiacionScriptorium({
+        xp_ganados: 50,
+        xp_acumulados: 50,
+        premio_simbolico: 'Trofeo "Salterio de David"',
+        curso_completado: false
+      });
+    };
+
+    function cerrarModal() {
+      document.getElementById("modal-premiacion").classList.remove("open");
+    }
+
+    document.getElementById("btn-cerrar-premiacion").addEventListener("click", cerrarModal);
+    document.getElementById("btn-continuar-estudio").addEventListener("click", cerrarModal);
+
+    document.getElementById("btn-copiar-redes").addEventListener("click", function() {
+      const campo = document.getElementById("scr-fin-texto");
+      const aviso = document.getElementById("scr-fin-aviso");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(campo.value).then(() => {
+          aviso.textContent = "Texto copiado.";
+        }).catch(() => {
+          campo.select();
+          document.execCommand("copy");
+          aviso.textContent = "Texto copiado.";
+        });
+      } else {
+        campo.select();
+        document.execCommand("copy");
+        aviso.textContent = "Texto copiado.";
+      }
+    });
+  })();
+  </script>
+
 </body>
 </html>
