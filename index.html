@@ -2973,12 +2973,27 @@
       }
     }
 
-    function simularAvanceTabula(pct) {
-      const clase = obtenerClaseActual();
-      avancesPorClase[clase.id] = pct;
-      actualizarAvanceTabula();
-      renderizarTablero();
+function simularAvanceTabula(pct) {
+  const clase = obtenerClaseActual();
+  avancesPorClase[clase.id] = pct;
+  actualizarAvanceTabula();
+  renderizarTablero();
+
+  if (pct >= 100) {
+    const xpGanados = 50;
+    estadoPerfil.xpAcumulados = Number(estadoPerfil.xpAcumulados || 0) + xpGanados;
+    actualizarIdentidadCuentaUI();
+
+    if (typeof window.abrirPremiacionScriptorium === "function") {
+      window.abrirPremiacionScriptorium({
+        xp_ganados: xpGanados,
+        xp_acumulados: estadoPerfil.xpAcumulados,
+        premio_simbolico: 'Trofeo "Salterio de David"',
+        curso_completado: false
+      });
     }
+  }
+}
 
     function actualizarAvanceTabula() {
       const clase = obtenerClaseActual();
