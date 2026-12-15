@@ -35,7 +35,6 @@
     a { color: var(--gold-bright); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* TOPBAR */
     .topbar {
       position: sticky;
       top: 0;
@@ -56,12 +55,7 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
 
     .brand-mark {
       width: 36px;
@@ -132,12 +126,10 @@
       font-weight: 700;
     }
 
-    /* MAIN CONTAINER */
     .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 64px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* HERO BANNER */
     .hero-banner {
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
@@ -161,7 +153,6 @@
     .hero-caption h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; }
     .hero-caption p { margin: 0; font-size: 14px; color: var(--text-muted); }
 
-    /* BUTTONS */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -203,7 +194,6 @@
 
     .btn-hyeronimus:hover { background: rgba(150, 112, 41, 0.16); }
 
-    /* INICIO GRID */
     .split-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -241,7 +231,6 @@
     .box-title { margin: 0 0 8px; font-size: 19px; }
     .box-desc { margin: 0 0 16px; font-size: 14px; color: var(--text-muted); }
 
-    /* HYERONIMUS PRO STRIP */
     .hyeronimus-strip {
       background: #ffffff;
       color: #0b1610;
@@ -257,7 +246,6 @@
     .hyeronimus-strip img { width: 100%; max-width: 170px; height: auto; display: block; margin: 0 auto; }
     .hyeronimus-strip p { margin: 0; font-size: 15px; color: #1a2920; }
 
-    /* SECONDARY ACCESS TRIAD */
     .triad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
     .triad-card {
@@ -270,7 +258,6 @@
     .triad-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold-bright); }
     .triad-card p { margin: 0 0 14px; font-size: 13px; color: var(--text-muted); }
 
-    /* TABLERO BANNER (1380 x 200 px) */
     .tablero-banner {
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
@@ -298,7 +285,25 @@
 
     .section-head h2 { margin: 0; font-size: 20px; }
 
-    /* COURSE CARATULAS GRID (236 x 304 px) */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--bg-deep);
+      color: var(--gold-bright);
+      border-color: var(--border-strong);
+    }
+
     .courses-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
@@ -373,7 +378,6 @@
       transition: width 0.3s ease;
     }
 
-    /* CURSO HOME */
     .curso-hero {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -421,7 +425,6 @@
     .mochila-item h4 { margin: 0 0 4px; font-size: 15px; }
     .mochila-item p { margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
 
-    /* DAG / LEARNING PATH */
     .dag-canvas {
       position: relative;
       border: 1px solid var(--border-subtle);
@@ -473,7 +476,6 @@
       background: rgba(0, 0, 0, 0.25);
     }
 
-    /* CLASE / SALA DE ESTUDIO */
     .lesson-layout { display: grid; grid-template-columns: 290px 1fr; gap: 22px; align-items: start; }
 
     .lesson-sidebar {
@@ -607,19 +609,18 @@
       min-height: 18px;
     }
 
-    /* MI CUENTA */
     .account-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 22px;
-      max-width: 680px;
+      max-width: 720px;
     }
 
     .field-row { margin-bottom: 14px; }
     .field-row label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
 
-    .field-row input {
+    .field-row input, .field-row textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 6px;
@@ -630,7 +631,32 @@
       font-size: 14px;
     }
 
-    /* MODAL PREMIACION (SOLO AL CONCLUIR MODULO) */
+    .webhook-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(150, 112, 41, 0.16);
+      border: 1px solid var(--border-strong);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .json-box {
+      background: #040806;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #d7e2db;
+      white-space: pre-wrap;
+      margin-top: 14px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -741,6 +767,7 @@
         <button type="button" class="nav-btn active" data-nav="inicio" onclick="navegarA('inicio')">Inicio</button>
         <button type="button" class="nav-btn" data-nav="tablero" onclick="navegarA('tablero')">Tablero</button>
         <button type="button" class="nav-btn" data-nav="mochila" onclick="navegarA('mochila')">Mochila</button>
+        <button type="button" class="nav-btn" data-nav="inscripcion" onclick="navegarA('inscripcion')">Inscripción</button>
       </nav>
 
       <button type="button" class="account-pill" onclick="navegarA('cuenta')">
@@ -763,22 +790,25 @@
             <h1>Bienvenido al Scriptorium</h1>
             <p>Estudio bíblico católico con método, orden y fidelidad a la Iglesia.</p>
           </div>
-          <button type="button" class="btn btn-gold" onclick="navegarA('tablero')">Ir al Tablero</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" onclick="recargarCatalogoDesdeSheets(true)">Actualizar desde Sheets</button>
+            <button type="button" class="btn btn-gold" onclick="navegarA('tablero')">Ir al Tablero</button>
+          </div>
         </div>
       </div>
 
       <div class="split-grid">
         <div class="box-dark" id="box-entrenamiento">
           <div class="box-label">Entrenamiento</div>
-          <h2 class="box-title" id="entrenamiento-estado-titulo">Todavía no estás entrenando</h2>
-          <p class="box-desc" id="entrenamiento-estado-desc">Conoce los cursos de entrenamiento disponibles para fortalecer tu método y formación bíblica.</p>
+          <h2 class="box-title" id="entrenamiento-estado-titulo">Cargando desde Google Sheets...</h2>
+          <p class="box-desc" id="entrenamiento-estado-desc">Consultando los cursos de entrenamiento en Catalogo.</p>
           <button type="button" class="btn btn-gold" onclick="navegarA('tablero')">Ver Entrenamientos</button>
         </div>
 
         <div class="box-light-inverted" id="box-rutas">
           <div class="box-label">Rutas de estudio</div>
-          <h2 class="box-title" id="rutas-estado-titulo">Todavía no estás en la ruta</h2>
-          <p class="box-desc" id="rutas-estado-desc">Explora las rutas bíblicas y etapas para recorrer la Escritura con continuidad.</p>
+          <h2 class="box-title" id="rutas-estado-titulo">Cargando desde Google Sheets...</h2>
+          <p class="box-desc" id="rutas-estado-desc">Consultando las rutas bíblicas y etapas en Catalogo.</p>
           <button type="button" class="btn btn-outline" style="color:#09130d;border-color:#09130d;" onclick="navegarA('tablero')">Ver Rutas de Estudio</button>
         </div>
       </div>
@@ -802,23 +832,23 @@
       <div class="triad-grid">
         <div class="triad-card">
           <h3>Mochila</h3>
-          <p>Documentos, guías y recursos vinculados a tus programas activos.</p>
+          <p>Documentos, guías y recursos vinculados a tus programas activos en Sheets.</p>
           <button type="button" class="btn btn-outline" onclick="navegarA('mochila')">Abrir Mochila</button>
         </div>
         <div class="triad-card">
           <h3>Tablero</h3>
-          <p>Tus cursos y rutas adquiridos, con acceso a la portada, el recorrido y las clases.</p>
+          <p>Cursos y rutas leídos directamente desde Google Sheets (Catalogo).</p>
           <button type="button" class="btn btn-outline" onclick="navegarA('tablero')">Abrir Tablero</button>
         </div>
         <div class="triad-card">
-          <h3>Mi cuenta</h3>
-          <p>Datos de perfil, XP acumulado y programas habilitados.</p>
-          <button type="button" class="btn btn-outline" onclick="navegarA('cuenta')">Abrir Mi cuenta</button>
+          <h3>Inscripción</h3>
+          <p>Panel webhook para registrar o actualizar un alumno en Google Sheets (Leads → Alumnos).</p>
+          <button type="button" class="btn btn-outline" onclick="navegarA('inscripcion')">Abrir Panel</button>
         </div>
       </div>
     </section>
 
-    <!-- VISTA 2: TABLERO (DASHBOARD DE CURSOS / RUTAS COMPRADOS) -->
+    <!-- VISTA 2: TABLERO (100% DESDE SHEETS) -->
     <section id="view-tablero" class="view">
       <div class="tablero-banner">
         <img
@@ -829,9 +859,19 @@
 
       <div class="section-head">
         <div>
-          <h2>Mis Cursos y Rutas</h2>
-          <p style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">Selecciona un programa para abrir su página inicial, su mochila y su recorrido.</p>
+          <h2>Mis Cursos y Rutas (desde Google Sheets)</h2>
+          <p id="tablero-estado-sync" style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">
+            Sincronizando con Catalogo en Google Sheets...
+          </p>
         </div>
+        <button type="button" class="btn btn-outline" onclick="recargarCatalogoDesdeSheets(true)">Refrescar Sheets</button>
+      </div>
+
+      <div class="filter-bar" id="tablero-filtros">
+        <button type="button" class="filter-btn active" data-filter="todos" onclick="filtrarTablero('todos')">Todos</button>
+        <button type="button" class="filter-btn" data-filter="ENTRENAMIENTO" onclick="filtrarTablero('ENTRENAMIENTO')">Entrenamientos</button>
+        <button type="button" class="filter-btn" data-filter="RUTA_BIBLICA" onclick="filtrarTablero('RUTA_BIBLICA')">Rutas bíblicas</button>
+        <button type="button" class="filter-btn" data-filter="MISION" onclick="filtrarTablero('MISION')">Misión</button>
       </div>
 
       <div id="tablero-cursos-grid" class="courses-grid"></div>
@@ -878,14 +918,62 @@
     <section id="view-mochila" class="view">
       <div class="section-head">
         <div>
-          <h2>Mochila</h2>
-          <p style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">Recursos activos vinculados a tus programas.</p>
+          <h2>Mochila (desde Google Sheets)</h2>
+          <p style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">Recursos activos leídos desde Recursos_Mochila.</p>
         </div>
       </div>
       <div id="mochila-general-lista" class="mochila-list"></div>
     </section>
 
-    <!-- VISTA 7: MI CUENTA -->
+    <!-- VISTA 7: PANEL DE INSCRIPCION (WEBHOOK -> GUARDIAN-BPC -> PORTERO -> SHEETS ALUMNOS) -->
+    <section id="view-inscripcion" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Panel de Inscripción (Webhook)</h2>
+          <p style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">
+            Envía un POST al webhook (guardian-bpc → Portero-Scriptorium) para inscribir o actualizar un alumno en Google Sheets (Leads → Alumnos).
+          </p>
+        </div>
+      </div>
+
+      <div class="account-card">
+        <div class="webhook-badge">Endpoint POST: guardian-bpc (accion: inscribir_alumno)</div>
+
+        <div class="field-row">
+          <label for="ins-nombre">Nombre del alumno</label>
+          <input type="text" id="ins-nombre" value="Brazuca" placeholder="Ej. Brazuca" />
+        </div>
+
+        <div class="field-row">
+          <label for="ins-email">Correo electrónico (Email)</label>
+          <input type="email" id="ins-email" value="brazucafla@gmail.com" placeholder="correo@ejemplo.com" />
+        </div>
+
+        <div class="field-row">
+          <label for="ins-pin">PIN de acceso (4 dígitos numéricos)</label>
+          <input type="text" id="ins-pin" maxlength="4" value="1234" placeholder="1234" />
+        </div>
+
+        <div class="field-row">
+          <label for="ins-cursos">Programas habilitados (Cursos_Comprados — usa "todos" o códigos separados por coma)</label>
+          <input type="text" id="ins-cursos" value="todos" placeholder="todos" />
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+          <button type="button" class="btn btn-gold" id="btn-enviar-inscripcion" onclick="enviarInscripcionWebhook()">
+            Inscribir en Google Sheets
+          </button>
+          <button type="button" class="btn btn-outline" onclick="usarAlumnoEnSesionDesdeInscripcion()">
+            Activar este alumno en la sesión actual
+          </button>
+        </div>
+
+        <div class="status-note" id="ins-estado-msg"></div>
+        <div class="json-box" id="ins-respuesta-json" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 8: MI CUENTA -->
     <section id="view-cuenta" class="view">
       <div class="section-head">
         <h2>Mi cuenta</h2>
@@ -900,19 +988,23 @@
           <input type="email" id="input-correo-alumno" placeholder="correo@ejemplo.com" />
         </div>
         <div class="field-row">
+          <label for="input-pin-alumno">PIN (4 dígitos)</label>
+          <input type="text" id="input-pin-alumno" maxlength="4" placeholder="1234" />
+        </div>
+        <div class="field-row">
           <label for="input-cursos-habilitados">Programas habilitados (usa "todos" o códigos separados por coma)</label>
           <input type="text" id="input-cursos-habilitados" placeholder="todos" />
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;">
           <button type="button" class="btn btn-gold" onclick="guardarCuentaLocal()">Guardar datos</button>
-          <button type="button" class="btn btn-outline" onclick="reiniciarPruebaBrazuca()">Reiniciar prueba de Brazuca</button>
+          <button type="button" class="btn btn-outline" onclick="reiniciarPruebaBrazuca()">Reiniciar sesión local</button>
           <span style="font-size:14px;color:var(--gold-bright);font-weight:700;" id="cuenta-xp-resumen">XP acumulado: 0</span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL DE PREMIACION (SOLO AL CONCLUIR UN MODULO) -->
+  <!-- MODAL DE PREMIACION (SOLO AL CONCLUIR MODULO) -->
   <div id="modal-premiacion" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-premio-titulo">
     <div class="modal-shell">
       <div class="modal-level-outside" id="modal-nivel-fuera">Módulo concluido</div>
@@ -933,157 +1025,55 @@
 
   <script>
     // =========================================================================
-    // CONFIGURACION Y MARCADORES (TODO_URL)
+    // ENDPOINTS OFICIALES (CLOUDFLARE WORKER GUARDIAN-BPC -> PORTERO-SCRIPTORIUM)
     // =========================================================================
+    const URL_WORKER_GUARDIAN = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
     const URL_HYERONIMUS_PRO = "https://hyeronimus.bibliaparacatolicos.com";
     const URL_SCRIPTORIUM_PRESENTACION = "https://www.bibliaparacatolicos.com/scriptorium";
-    const URL_WORKER_GUARDIAN = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev";
 
     // TODO_URL: Pegar aquí la URL de tu GIF animado de medalla cuando lo tengas listo
     const URL_GIF_MEDALLA = "/* TODO_URL_GIF_MEDALLA */";
 
-    // Marcador temporal: carátula de Salmos usada para visualizar mientras se completan las artes definitivas
+    // Carátula temporal mientras se suben las artes individuales por programa
     const CARATULA_TEMPORAL_SALMOS =
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
 
     const FONDO_RUTA_SALMOS =
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirLGcX02KXR4XcVsxRIzutRYsHTnebt2xUJ2IY-mNTfsvnTzpBReJGrm42kHMy6JE0pgZwN3BvlJw8Bs3LKPy-ENegM2RNT8Y7ylbXVrBPmSxuGNTFeVxwmBod9Jpi0cnWZrzTr1fPTf-oeK-4Lh4OqppKdZjMmYQgOhwQ2ccxbN17kkKz6ttExc_W99w/s320/fondo-rutaSalmos%20(700%20x%201120%20px).png";
 
-    const ARTE_SLOTS = {
-      bannerCursoDefault: "/* TODO_URL_BANNER_CURSO */",
-      arteModuloDefault729x980: "/* TODO_URL_ARTE_MODULO_729x980 */"
+    // =========================================================================
+    // CATALOGO EN MEMORIA (VACIO HASTA LEER GOOGLE SHEETS)
+    // =========================================================================
+    let CATALOGO_SHEETS = {
+      cargando: true,
+      error: "",
+      programas: [],
+      recursosMochila: []
     };
 
     // =========================================================================
-    // DATOS INICIALES (SINCRONIZABLES CON SHEETS: Config_Rutas_Mochila,
-    // Cursos_Entrenamiento, pestañas bíblicas y Recursos_Mochila)
+    // ESTADO DE SESION DEL ALUMNO
     // =========================================================================
-    const CATALOGO_DATA = {
-      programas: [
-        {
-          codigoRuta: "m10p",
-          tipoRuta: "ENTRENAMIENTO",
-          tituloOficial: "Cómo el católico estudia la Biblia. El Método de los 10 Pasos",
-          subtituloDescripcion: "Entrénate en la interpretación de la Biblia con rigor y fidelidad eclesial.",
-          caratulaUrl: CARATULA_TEMPORAL_SALMOS,
-          bannerUrl: ARTE_SLOTS.bannerCursoDefault,
-          fondoDagUrl: "",
-          modulos: [
-            {
-              nombre: "Módulo 1: Introducción",
-              orden: 10,
-              arteModuloUrl: ARTE_SLOTS.arteModuloDefault729x980,
-              temas: [
-                {
-                  nombre: "Bienvenida",
-                  orden: 10,
-                  clases: [
-                    {
-                      idClase: "M10P_M01_010",
-                      titulo: "Video de Bienvenida",
-                      citaDisplay: "",
-                      hyeronimusPro: "Activo",
-                      plataformaVideo: "panda",
-                      idEmbedVideo: "fb56466b-4b51-4a7d-9f1a-000000000001",
-                      texto: "Recibe la bienvenida al entrenamiento del Método de los 10 Pasos.",
-                      xp: 20
-                    },
-                    {
-                      idClase: "M10P_M01_020",
-                      titulo: "Carta de Bienvenida y Guía",
-                      citaDisplay: "",
-                      hyeronimusPro: "Activo",
-                      plataformaVideo: "",
-                      idEmbedVideo: "",
-                      texto: "Revisa los pasos iniciales para aprovechar las sesiones y materiales del curso.",
-                      xp: 20
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          codigoRuta: "salmos",
-          tipoRuta: "RUTA_BIBLICA",
-          tituloOficial: "Los 150 Salmos en 150 días",
-          subtituloDescripcion: "Aprende a rezar todo el Salterio siguiendo la Ruta de Sabiduría Bíblica.",
-          caratulaUrl: CARATULA_TEMPORAL_SALMOS,
-          bannerUrl: ARTE_SLOTS.bannerCursoDefault,
-          fondoDagUrl: FONDO_RUTA_SALMOS,
-          modulos: [
-            {
-              nombre: "Módulo 1: Salterio — Libro I",
-              orden: 10,
-              arteModuloUrl: ARTE_SLOTS.arteModuloDefault729x980,
-              temas: [
-                {
-                  nombre: "Pórtico del Salterio",
-                  orden: 10,
-                  clases: [
-                    {
-                      idClase: "SAL_001_001",
-                      titulo: "Los dos caminos del hombre",
-                      citaDisplay: "Sal 1",
-                      hyeronimusPro: "",
-                      plataformaVideo: "youtube",
-                      idEmbedVideo: "AvBDxvl1rQU",
-                      texto: "Meditación inicial sobre el justo y el impío en el umbral del Salterio.",
-                      xp: 20
-                    },
-                    {
-                      idClase: "SAL_002_001",
-                      titulo: "El Señor establece a su Ungido",
-                      citaDisplay: "Sal 2",
-                      hyeronimusPro: "",
-                      plataformaVideo: "youtube",
-                      idEmbedVideo: "",
-                      texto: "Lectura del Salmo mesiánico y real.",
-                      xp: 20
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      recursosMochila: [
-        {
-          idRecurso: "REC_MAG_001",
-          titulo: "Dei Verbum — Constitución dogmática",
-          categoria: "Documentos de la Iglesia",
-          subcategoria: "Concilio Vaticano II",
-          programasVinculados: ["todos", "m10p"],
-          descripcion: "Texto completo de la Constitución dogmática del Concilio Vaticano II.",
-          urlDestino: "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19651118_dei-verbum_sp.html",
-          estado: "Activo"
-        }
-      ]
-    };
+    const STORAGE_KEY = "scriptorium_sheets_session_v1";
 
-    // =========================================================================
-    // ESTADO DEL ALUMNO (INICIALIZADO CON BRAZUCA: Cursos_Comprados = "todos")
-    // =========================================================================
-    const STORAGE_KEY = "scriptorium_brazuca_test_v1";
-
-    function crearEstadoInicialBrazuca() {
+    function crearEstadoInicial() {
       return {
         nombre: "Brazuca",
         correo: "brazucafla@gmail.com",
+        pin: "1234",
         cursosComprados: ["todos"],
+        filtroTablero: "todos",
         xpAcumulados: 0,
         clasesCompletadas: {},
         avancePorClase: {},
         modulosPremiados: {},
-        cursoActualId: "m10p",
+        cursoActualId: "",
         temaActualKey: "",
         claseActualId: ""
       };
     }
 
-    let estadoApp = crearEstadoInicialBrazuca();
+    let estadoApp = crearEstadoInicial();
 
     function cargarEstado() {
       try {
@@ -1091,7 +1081,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           estadoApp = {
-            ...crearEstadoInicialBrazuca(),
+            ...crearEstadoInicial(),
             ...parsed,
             cursosComprados: Array.isArray(parsed.cursosComprados) && parsed.cursosComprados.length > 0
               ? parsed.cursosComprados
@@ -1102,7 +1092,7 @@
           };
         }
       } catch (e) {
-        estadoApp = crearEstadoInicialBrazuca();
+        estadoApp = crearEstadoInicial();
       }
       refrescarCabeceraCuenta();
     }
@@ -1115,7 +1105,7 @@
     }
 
     function reiniciarPruebaBrazuca() {
-      estadoApp = crearEstadoInicialBrazuca();
+      estadoApp = crearEstadoInicial();
       guardarEstado();
       renderInicioEstados();
       renderTablero();
@@ -1123,7 +1113,7 @@
     }
 
     function refrescarCabeceraCuenta() {
-      document.getElementById("top-nombre-alumno").textContent = estadoApp.nombre || "Brazuca";
+      document.getElementById("top-nombre-alumno").textContent = estadoApp.nombre || "Alumno";
       document.getElementById("top-xp-alumno").textContent = `${Number(estadoApp.xpAcumulados || 0)} XP`;
       const resumenXp = document.getElementById("cuenta-xp-resumen");
       if (resumenXp) {
@@ -1131,36 +1121,159 @@
       }
     }
 
-    async function cargarCatalogoDesdeBackendSiExiste() {
-      if (!URL_WORKER_GUARDIAN) return;
+    // =========================================================================
+    // CARGA REAL DEL CATALOGO DESDE GOOGLE SHEETS (SIN DATOS INVENTADOS)
+    // =========================================================================
+    async function recargarCatalogoDesdeSheets(forzarRender = false) {
+      CATALOGO_SHEETS.cargando = true;
+      CATALOGO_SHEETS.error = "";
+      if (forzarRender) {
+        renderInicioEstados();
+        renderTablero();
+      }
+
       try {
-        const res = await fetch(`${URL_WORKER_GUARDIAN}?accion=catalogo_scriptorium`, { method: "GET" });
+        const res = await fetch(`${URL_WORKER_GUARDIAN}?accion=catalogo_completo`, {
+          method: "GET"
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.mensaje) || "Respuesta no válida desde Portero-Scriptorium.");
+        }
+
+        CATALOGO_SHEETS.cargando = false;
+        CATALOGO_SHEETS.error = "";
+        CATALOGO_SHEETS.programas = Array.isArray(data.programas) ? data.programas : [];
+        CATALOGO_SHEETS.recursosMochila = Array.isArray(data.recursosMochila) ? data.recursosMochila : [];
+
+        if (!estadoApp.cursoActualId && CATALOGO_SHEETS.programas.length > 0) {
+          estadoApp.cursoActualId = CATALOGO_SHEETS.programas[0].codigoRuta;
+          guardarEstado();
+        }
+      } catch (err) {
+        CATALOGO_SHEETS.cargando = false;
+        CATALOGO_SHEETS.error =
+          `No se pudo leer el catálogo desde Sheets (${err.message}). Asegúrate de haber publicado la nueva versión de Portero-Scriptorium con accion=catalogo_completo.`;
+      }
+
+      renderInicioEstados();
+      renderTablero();
+      if (document.getElementById("view-mochila").classList.contains("active")) {
+        renderMochilaGeneral();
+      }
+      if (document.getElementById("view-curso-home").classList.contains("active")) {
+        renderCursoHome(estadoApp.cursoActualId);
+      }
+      if (document.getElementById("view-dag").classList.contains("active")) {
+        renderDag(estadoApp.cursoActualId);
+      }
+    }
+
+    async function cargarResumenPericopaSiHaceFalta(clase) {
+      if (!clase || clase.texto || !clase.idResumenMd) return;
+      try {
+        const res = await fetch(
+          `${URL_WORKER_GUARDIAN}?accion=resumen&id_pericopa=${encodeURIComponent(clase.idClase)}`
+        );
         if (!res.ok) return;
         const data = await res.json();
-        if (data && data.ok && Array.isArray(data.programas) && data.programas.length > 0) {
-          CATALOGO_DATA.programas = data.programas;
+        if (data && data.ok && data.resumen_md) {
+          clase.texto = data.resumen_md;
         }
-        if (data && data.ok && Array.isArray(data.recursosMochila)) {
-          CATALOGO_DATA.recursosMochila = data.recursosMochila;
-        }
-      } catch (err) {}
+      } catch (e) {}
     }
 
     async function sincronizarAvanceConSheets(payload) {
-      if (!URL_WORKER_GUARDIAN) return;
       try {
         await fetch(URL_WORKER_GUARDIAN, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            accion: "registrar_avance_scriptorium",
+            accion: "registrar_avance",
             email: estadoApp.correo,
-            nombre: estadoApp.nombre,
-            xp_acumulados: estadoApp.xpAcumulados,
+            pin: estadoApp.pin,
             ...payload
           })
         });
       } catch (err) {}
+    }
+
+    // =========================================================================
+    // PANEL DE INSCRIPCION (WEBHOOK POST -> GUARDIAN-BPC -> PORTERO -> ALUMNOS)
+    // =========================================================================
+    async function enviarInscripcionWebhook() {
+      const nombre = document.getElementById("ins-nombre").value.trim();
+      const email = document.getElementById("ins-email").value.trim().toLowerCase();
+      const pin = document.getElementById("ins-pin").value.trim();
+      const cursos = document.getElementById("ins-cursos").value.trim() || "todos";
+      const msgEl = document.getElementById("ins-estado-msg");
+      const jsonBox = document.getElementById("ins-respuesta-json");
+      const btn = document.getElementById("btn-enviar-inscripcion");
+
+      if (!nombre || !email) {
+        msgEl.textContent = "Completa al menos el nombre y el correo electrónico.";
+        return;
+      }
+
+      btn.disabled = true;
+      msgEl.textContent = "Enviando inscripción al webhook (guardian-bpc → Portero-Scriptorium)...";
+      jsonBox.style.display = "none";
+
+      try {
+        const res = await fetch(URL_WORKER_GUARDIAN, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            accion: "inscribir_alumno",
+            nombre: nombre,
+            email: email,
+            pin: pin,
+            cursos: cursos
+          })
+        });
+
+        const data = await res.json();
+        jsonBox.style.display = "block";
+        jsonBox.textContent = JSON.stringify(data, null, 2);
+
+        if (data && data.ok) {
+          msgEl.textContent = `${data.mensaje} (${data.operacion === "creado" ? "Fila nueva creada" : "Fila actualizada"}).`;
+          if (data.alumno && data.alumno.pin) {
+            document.getElementById("ins-pin").value = data.alumno.pin;
+          }
+        } else {
+          msgEl.textContent = (data && data.mensaje) || "No se pudo completar la inscripción.";
+        }
+      } catch (err) {
+        msgEl.textContent = `Error al conectar con el webhook: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function usarAlumnoEnSesionDesdeInscripcion() {
+      const nombre = document.getElementById("ins-nombre").value.trim() || "Brazuca";
+      const email = document.getElementById("ins-email").value.trim().toLowerCase();
+      const pin = document.getElementById("ins-pin").value.trim() || "1234";
+      const cursosRaw = document.getElementById("ins-cursos").value.trim() || "todos";
+
+      estadoApp.nombre = nombre;
+      estadoApp.correo = email;
+      estadoApp.pin = pin;
+      estadoApp.cursosComprados = cursosRaw
+        .split(",")
+        .map((c) => c.trim().toLowerCase())
+        .filter(Boolean);
+      if (estadoApp.cursosComprados.length === 0) estadoApp.cursosComprados = ["todos"];
+
+      guardarEstado();
+      renderInicioEstados();
+      renderTablero();
+      document.getElementById("ins-estado-msg").textContent =
+        `Sesión activa cambiada a ${nombre} (${email}). Ya puedes ver sus cursos en el Tablero.`;
     }
 
     // =========================================================================
@@ -1199,15 +1312,16 @@
     }
 
     // =========================================================================
-    // ACCESO A PROGRAMAS ("todos" HABILITA TODOS)
+    // FILTRADO DE PROGRAMAS REALES DEL SHEETS
     // =========================================================================
     function obtenerProgramasComprados() {
+      const programas = CATALOGO_SHEETS.programas || [];
       const lista = (estadoApp.cursosComprados || []).map((c) => String(c).trim().toLowerCase());
       if (lista.includes("todos")) {
-        return CATALOGO_DATA.programas;
+        return programas;
       }
       const permitidos = new Set(lista);
-      return CATALOGO_DATA.programas.filter((p) => permitidos.has(String(p.codigoRuta).toLowerCase()));
+      return programas.filter((p) => permitidos.has(String(p.codigoRuta).toLowerCase()));
     }
 
     function calcularPorcentajePrograma(programa) {
@@ -1223,60 +1337,111 @@
     }
 
     function renderInicioEstados() {
+      const entTitulo = document.getElementById("entrenamiento-estado-titulo");
+      const entDesc = document.getElementById("entrenamiento-estado-desc");
+      const rutaTitulo = document.getElementById("rutas-estado-titulo");
+      const rutaDesc = document.getElementById("rutas-estado-desc");
+
+      if (CATALOGO_SHEETS.cargando) {
+        entTitulo.textContent = "Leyendo entrenamientos desde Sheets...";
+        entDesc.textContent = "Conectando con Catalogo → Cursos_Entrenamiento.";
+        rutaTitulo.textContent = "Leyendo rutas desde Sheets...";
+        rutaDesc.textContent = "Conectando con Catalogo → Pestañas bíblicas.";
+        return;
+      }
+
+      if (CATALOGO_SHEETS.error) {
+        entTitulo.textContent = "Sin conexión con el Catálogo";
+        entDesc.textContent = CATALOGO_SHEETS.error;
+        rutaTitulo.textContent = "Revisa la implementación del Portero";
+        rutaDesc.textContent = "Publica la nueva versión de Portero-Scriptorium y pulsa Actualizar desde Sheets.";
+        return;
+      }
+
       const comprados = obtenerProgramasComprados();
       const entrenamientos = comprados.filter((p) => String(p.tipoRuta).toUpperCase() === "ENTRENAMIENTO");
       const rutas = comprados.filter((p) => String(p.tipoRuta).toUpperCase() !== "ENTRENAMIENTO");
 
-      const entTitulo = document.getElementById("entrenamiento-estado-titulo");
-      const entDesc = document.getElementById("entrenamiento-estado-desc");
       if (entrenamientos.length === 0) {
         entTitulo.textContent = "Todavía no estás entrenando";
-        entDesc.textContent = "Aún no tienes un curso de entrenamiento activo. Revisa las opciones disponibles en el Tablero.";
+        entDesc.textContent = "No hay cursos de entrenamiento activos en Sheets para este alumno.";
       } else {
         const actual = entrenamientos[0];
         const pct = calcularPorcentajePrograma(actual);
         entTitulo.textContent = pct >= 100 ? "Entrenamiento concluido" : "Sigue entrenando";
-        entDesc.textContent = `${actual.tituloOficial} (${pct}% completado).`;
+        entDesc.textContent = `${actual.tituloOficial} (${pct}% completado · ${entrenamientos.length} curso(s) en Sheets).`;
       }
 
-      const rutaTitulo = document.getElementById("rutas-estado-titulo");
-      const rutaDesc = document.getElementById("rutas-estado-desc");
       if (rutas.length === 0) {
         rutaTitulo.textContent = "Todavía no estás en la ruta";
-        rutaDesc.textContent = "Aún no tienes una ruta o etapa activa. Explora las rutas disponibles en el Tablero.";
+        rutaDesc.textContent = "No hay rutas bíblicas activas en Sheets para este alumno.";
       } else {
         const actualRuta = rutas[0];
         const pctRuta = calcularPorcentajePrograma(actualRuta);
         rutaTitulo.textContent = pctRuta >= 100 ? "Ruta concluida" : "Sigue en la ruta";
-        rutaDesc.textContent = `${actualRuta.tituloOficial} (${pctRuta}% completado).`;
+        rutaDesc.textContent = `${actualRuta.tituloOficial} (${pctRuta}% completado · ${rutas.length} ruta(s) en Sheets).`;
       }
     }
 
     // =========================================================================
-    // TABLERO
+    // TABLERO (100% DESDE SHEETS)
     // =========================================================================
-    function renderTablero() {
-      const grid = document.getElementById("tablero-cursos-grid");
-      const comprados = obtenerProgramasComprados();
+    function filtrarTablero(tipo) {
+      estadoApp.filtroTablero = tipo || "todos";
+      guardarEstado();
+      renderTablero();
+    }
 
-      if (comprados.length === 0) {
-        grid.innerHTML = `<div class="empty-note">No hay cursos o rutas habilitados en tu perfil actual.</div>`;
+    function renderTablero() {
+      const filtro = estadoApp.filtroTablero || "todos";
+      document.querySelectorAll("#tablero-filtros .filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filtro);
+      });
+
+      const grid = document.getElementById("tablero-cursos-grid");
+      const estadoSync = document.getElementById("tablero-estado-sync");
+
+      if (CATALOGO_SHEETS.cargando) {
+        estadoSync.textContent = "Leyendo cursos y rutas directamente desde Google Sheets...";
+        grid.innerHTML = `<div class="empty-note">Cargando catálogo real desde Sheets...</div>`;
         return;
       }
 
-      grid.innerHTML = comprados
+      if (CATALOGO_SHEETS.error) {
+        estadoSync.textContent = "Error al leer desde Sheets.";
+        grid.innerHTML = `<div class="empty-note">${escapeHtml(CATALOGO_SHEETS.error)}</div>`;
+        return;
+      }
+
+      const todosComprados = obtenerProgramasComprados();
+      estadoSync.textContent = `${todosComprados.length} programa(s) real(es) cargado(s) desde Google Sheets.`;
+
+      const filtrados = todosComprados.filter((prog) => {
+        if (filtro === "todos") return true;
+        return String(prog.tipoRuta).toUpperCase() === filtro;
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<div class="empty-note">No hay programas en esta categoría dentro de tu hoja Catalogo para el usuario actual.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados
         .map((prog) => {
           const pct = calcularPorcentajePrograma(prog);
-          const caratula = prog.caratulaUrl || CARATULA_TEMPORAL_SALMOS;
+          const totalClases = (prog.modulos || []).reduce(
+            (acc, m) => acc + (m.temas || []).reduce((a2, t) => a2 + (t.clases || []).length, 0),
+            0
+          );
           return `
             <article class="course-card">
               <div class="caratula-box">
-                <img src="${caratula}" alt="${escapeHtml(prog.tituloOficial)}" />
+                <img src="${CARATULA_TEMPORAL_SALMOS}" alt="${escapeHtml(prog.tituloOficial)}" />
               </div>
               <div class="course-card-body">
-                <div class="course-type">${escapeHtml(prog.tipoRuta)}</div>
+                <div class="course-type">${escapeHtml(prog.tipoRuta)} · ${totalClases} clase(s)</div>
                 <h3 class="course-card-title">${escapeHtml(prog.tituloOficial)}</h3>
-                <p class="course-card-sub">${escapeHtml(prog.subtituloDescripcion || "")}</p>
+                <p class="course-card-sub">${escapeHtml(prog.subtituloDescripcion || "Programa cargado desde Google Sheets.")}</p>
                 <div class="progress-row">
                   <span>Avance</span>
                   <strong>${pct}%</strong>
@@ -1298,16 +1463,17 @@
     // PAGINA INICIAL DEL CURSO / RUTA
     // =========================================================================
     function obtenerProgramaPorCodigo(codigo) {
+      const programas = CATALOGO_SHEETS.programas || [];
       return (
-        CATALOGO_DATA.programas.find(
-          (p) => String(p.codigoRuta).toLowerCase() === String(codigo || "").toLowerCase()
-        ) || CATALOGO_DATA.programas[0]
+        programas.find((p) => String(p.codigoRuta).toLowerCase() === String(codigo || "").toLowerCase()) ||
+        programas[0] ||
+        null
       );
     }
 
     function obtenerRecursosDeCurso(codigoRuta) {
       const cod = String(codigoRuta || "").toLowerCase();
-      return (CATALOGO_DATA.recursosMochila || []).filter((r) => {
+      return (CATALOGO_SHEETS.recursosMochila || []).filter((r) => {
         if (String(r.estado || "Activo").toLowerCase() !== "activo") return false;
         const vinculados = (r.programasVinculados || []).map((v) => String(v).trim().toLowerCase());
         return vinculados.includes("todos") || vinculados.includes(cod);
@@ -1315,42 +1481,60 @@
     }
 
     function renderCursoHome(codigoRuta) {
+      const cont = document.getElementById("curso-home-content");
       const prog = obtenerProgramaPorCodigo(codigoRuta);
-      if (!prog) return;
+      if (!prog) {
+        cont.innerHTML = `<div class="empty-note">Aún no se ha cargado ningún programa desde Google Sheets.</div>`;
+        return;
+      }
 
       const pct = calcularPorcentajePrograma(prog);
-      const caratula = prog.caratulaUrl || CARATULA_TEMPORAL_SALMOS;
       const recursosCurso = obtenerRecursosDeCurso(prog.codigoRuta);
 
-      const modulosHtml = (prog.modulos || [])
-        .map(
-          (mod) => `
-          <div class="modulo-block">
-            <h4>${escapeHtml(mod.nombre)}</h4>
-            <div class="tema-chip-list">
-              ${(mod.temas || [])
-                .map(
-                  (tema) => `
-                  <button
-                    type="button"
-                    class="tema-chip"
-                    onclick="navegarA('dag', { codigoRuta: '${escapeAttr(prog.codigoRuta)}' })"
-                  >
-                    ${escapeHtml(tema.nombre)}
-                  </button>
-                `
-                )
-                .join("")}
-            </div>
-          </div>
-        `
-        )
-        .join("");
+      const modulosHtml =
+        (prog.modulos || []).length === 0
+          ? `<div class="empty-note">Este programa figura en Config_Rutas_Mochila, pero aún no tiene filas activas cargadas en la hoja.</div>`
+          : (prog.modulos || [])
+              .map(
+                (mod) => `
+              <div class="modulo-block">
+                <h4>${escapeHtml(mod.nombre)}</h4>
+                <div class="tema-chip-list">
+                  ${(mod.temas || [])
+                    .map(
+                      (tema) => `
+                      <button
+                        type="button"
+                        class="tema-chip"
+                        onclick="navegarA('dag', { codigoRuta: '${escapeAttr(prog.codigoRuta)}' })"
+                      >
+                        ${escapeHtml(tema.nombre)} (${(tema.clases || []).length})
+                      </button>
+                    `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `
+              )
+              .join("");
 
       const mochilaHtml =
-        recursosCurso.length === 0
-          ? `<div class="empty-note">No hay recursos registrados en la Mochila de este programa por ahora.</div>`
-          : recursosCurso
+        recursosCurso.length === 0 && !prog.urlMochilaDrive
+          ? `<div class="empty-note">No hay recursos registrados en Recursos_Mochila para este programa.</div>`
+          : `
+            ${
+              prog.urlMochilaDrive
+                ? `
+                <div class="mochila-item">
+                  <div style="font-size:11px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.08em;">Carpeta del Programa</div>
+                  <h4>Mochila en Google Drive</h4>
+                  <p>Acceso directo a los materiales del programa configurados en Config_Rutas_Mochila.</p>
+                  <a class="btn btn-outline" href="${escapeAttr(prog.urlMochilaDrive)}" target="_blank" rel="noopener noreferrer">Abrir carpeta</a>
+                </div>`
+                : ""
+            }
+            ${recursosCurso
               .map(
                 (rec) => `
               <div class="mochila-item">
@@ -1367,12 +1551,13 @@
               </div>
             `
               )
-              .join("");
+              .join("")}
+          `;
 
-      document.getElementById("curso-home-content").innerHTML = `
+      cont.innerHTML = `
         <div class="curso-hero">
           <div class="caratula-box">
-            <img src="${caratula}" alt="${escapeHtml(prog.tituloOficial)}" />
+            <img src="${CARATULA_TEMPORAL_SALMOS}" alt="${escapeHtml(prog.tituloOficial)}" />
           </div>
           <div>
             <div class="course-type" style="margin-bottom:6px;">${escapeHtml(prog.tipoRuta)}</div>
@@ -1395,7 +1580,7 @@
 
         <div class="curso-grid-2">
           <div>
-            <h3 style="margin:0 0 12px;">Programa del curso</h3>
+            <h3 style="margin:0 0 12px;">Programa del curso (desde Sheets)</h3>
             <div class="programa-list">${modulosHtml}</div>
           </div>
           <div>
@@ -1411,18 +1596,21 @@
     // =========================================================================
     function renderDag(codigoRuta) {
       const prog = obtenerProgramaPorCodigo(codigoRuta);
-      if (!prog) return;
+      const canvas = document.getElementById("dag-contenedor");
+      if (!prog) {
+        canvas.innerHTML = `<div class="empty-note">Programa no encontrado en el catálogo de Sheets.</div>`;
+        return;
+      }
 
       document.getElementById("dag-titulo-curso").textContent = prog.tituloOficial;
       document.getElementById("dag-subtitulo-curso").textContent =
-        "Recorrido por módulos y temas. Selecciona un tema habilitado para abrir sus clases.";
+        "Recorrido real cargado desde Google Sheets. Selecciona un tema habilitado para abrir sus clases.";
 
       const backBtn = document.getElementById("dag-back-curso-btn");
       backBtn.onclick = () => navegarA("curso-home", { codigoRuta: prog.codigoRuta });
 
-      const canvas = document.getElementById("dag-contenedor");
-      if (prog.fondoDagUrl) {
-        canvas.style.setProperty("--dag-bg-url", `url("${prog.fondoDagUrl}")`);
+      if (String(prog.codigoRuta).toLowerCase().includes("salmo")) {
+        canvas.style.setProperty("--dag-bg-url", `url("${FONDO_RUTA_SALMOS}")`);
       } else {
         canvas.style.removeProperty("--dag-bg-url");
       }
@@ -1448,14 +1636,12 @@
               const habilitado = indiceGlobal === 0 || anteriorCompletado;
 
               const primeraClaseId = (tema.clases && tema.clases[0] && tema.clases[0].idClase) || "";
-              const arteLabel =
-                mod.arteModuloUrl && !String(mod.arteModuloUrl).startsWith("/* TODO_URL")
-                  ? `<img src="${escapeAttr(mod.arteModuloUrl)}" alt="${escapeAttr(mod.nombre)}" style="max-height:100%;max-width:100%;object-fit:contain;" />`
-                  : `Arte de módulo (729 × 980 px)<br/>${escapeHtml(mod.nombre)}`;
 
               return `
                 <div class="dag-node ${habilitado ? "" : "locked"}">
-                  <div class="module-art-slot">${arteLabel}</div>
+                  <div class="module-art-slot">
+                    Arte de módulo (729 × 980 px)<br/>${escapeHtml(mod.nombre)}
+                  </div>
                   <div style="font-size:11px;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.08em;">
                     Tema
                   </div>
@@ -1487,7 +1673,7 @@
         })
         .join("");
 
-      canvas.innerHTML = htmlModulos || `<div class="empty-note">Este programa aún no tiene módulos configurados.</div>`;
+      canvas.innerHTML = htmlModulos || `<div class="empty-note">Este programa aún no tiene filas activas en Google Sheets.</div>`;
     }
 
     // =========================================================================
@@ -1495,6 +1681,7 @@
     // =========================================================================
     function localizarContextoClase(codigoRuta, temaNombre, idClase) {
       const prog = obtenerProgramaPorCodigo(codigoRuta || estadoApp.cursoActualId);
+      if (!prog) return null;
       for (const mod of prog.modulos || []) {
         for (const tema of mod.temas || []) {
           if (!temaNombre || tema.nombre === temaNombre) {
@@ -1510,14 +1697,14 @@
       return null;
     }
 
-    function renderClase(codigoRuta, temaNombre, idClase, mensajeEstado = "") {
+    async function renderClase(codigoRuta, temaNombre, idClase, mensajeEstado = "") {
       const ctx = localizarContextoClase(codigoRuta, temaNombre, idClase);
       const visor = document.getElementById("clase-visor-principal");
       const listaSidebar = document.getElementById("sidebar-lista-clases");
       const temaTituloSidebar = document.getElementById("sidebar-tema-titulo");
 
       if (!ctx || !ctx.clase) {
-        visor.innerHTML = `<div class="empty-note">No se encontró una clase activa para mostrar.</div>`;
+        visor.innerHTML = `<div class="empty-note">No se encontró una clase activa en Sheets para este tema.</div>`;
         return;
       }
 
@@ -1526,6 +1713,10 @@
       estadoApp.temaActualKey = tema.nombre;
       estadoApp.claseActualId = clase.idClase;
       guardarEstado();
+
+      if (!clase.texto && clase.idResumenMd) {
+        await cargarResumenPericopaSiHaceFalta(clase);
+      }
 
       document.getElementById("sidebar-volver-portada").onclick = () =>
         navegarA("curso-home", { codigoRuta: prog.codigoRuta });
@@ -1582,9 +1773,7 @@
       }
 
       const esEntrenamiento = String(prog.tipoRuta).toUpperCase() === "ENTRENAMIENTO";
-      const mostrarHyeronimus = esEntrenamiento
-        ? String(clase.hyeronimusPro || "").trim().toLowerCase() === "activo"
-        : Boolean(String(clase.citaDisplay || "").trim());
+      const mostrarHyeronimus = esEntrenamiento || Boolean(String(clase.citaDisplay || "").trim());
 
       const hyeronimusHtml = mostrarHyeronimus
         ? `
@@ -1689,12 +1878,6 @@
       const actual = Number(estadoApp.avancePorClase[idClase] || 0);
       estadoApp.avancePorClase[idClase] = Math.max(actual, 85);
       guardarEstado();
-      sincronizarAvanceConSheets({
-        codigo_ruta: codigoRuta,
-        id_clase: idClase,
-        porcentaje: estadoApp.avancePorClase[idClase],
-        concluida: false
-      });
       renderClase(codigoRuta, temaNombre, idClase, "Avance registrado al 85%.");
     }
 
@@ -1719,14 +1902,11 @@
       guardarEstado();
 
       sincronizarAvanceConSheets({
-        codigo_ruta: codigoRuta,
-        modulo: ctx.mod.nombre,
-        id_clase: idClase,
-        porcentaje: 100,
-        concluida: true
+        id_curso: codigoRuta,
+        id_item: idClase,
+        xp_clase: xpGanados
       });
 
-      // Verificar si TODAS las clases del módulo están concluidas
       const clasesModulo = obtenerClasesDeModulo(ctx.prog, ctx.mod);
       const moduloCompletado =
         clasesModulo.length > 0 &&
@@ -1761,7 +1941,7 @@
       const verTodos = listaCursos.includes("todos");
       const codigosActivos = new Set(["todos", ...listaCursos]);
 
-      const items = (CATALOGO_DATA.recursosMochila || []).filter((r) => {
+      const items = (CATALOGO_SHEETS.recursosMochila || []).filter((r) => {
         if (String(r.estado || "Activo").toLowerCase() !== "activo") return false;
         if (verTodos) return true;
         const vinculados = (r.programasVinculados || []).map((v) => String(v).trim().toLowerCase());
@@ -1769,7 +1949,7 @@
       });
 
       if (items.length === 0) {
-        cont.innerHTML = `<div class="empty-note">No hay recursos disponibles en la Mochila para tus programas actuales.</div>`;
+        cont.innerHTML = `<div class="empty-note">No hay recursos cargados en Recursos_Mochila para los programas actuales.</div>`;
         return;
       }
 
@@ -1796,6 +1976,7 @@
     function renderCuenta() {
       document.getElementById("input-nombre-alumno").value = estadoApp.nombre || "";
       document.getElementById("input-correo-alumno").value = estadoApp.correo || "";
+      document.getElementById("input-pin-alumno").value = estadoApp.pin || "";
       document.getElementById("input-cursos-habilitados").value = (estadoApp.cursosComprados || []).join(", ");
       refrescarCabeceraCuenta();
     }
@@ -1803,6 +1984,7 @@
     function guardarCuentaLocal() {
       const nombre = document.getElementById("input-nombre-alumno").value.trim() || "Brazuca";
       const correo = document.getElementById("input-correo-alumno").value.trim();
+      const pin = document.getElementById("input-pin-alumno").value.trim() || "1234";
       const cursosRaw = document.getElementById("input-cursos-habilitados").value;
 
       const cursos = cursosRaw
@@ -1812,6 +1994,7 @@
 
       estadoApp.nombre = nombre;
       estadoApp.correo = correo;
+      estadoApp.pin = pin;
       estadoApp.cursosComprados = cursos.length > 0 ? cursos : ["todos"];
       guardarEstado();
       renderInicioEstados();
@@ -1879,14 +2062,9 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Arranque
+    // Arranque: leer catálogo real desde Google Sheets
     cargarEstado();
-    renderInicioEstados();
-    renderTablero();
-    cargarCatalogoDesdeBackendSiExiste().then(() => {
-      renderInicioEstados();
-      renderTablero();
-    });
+    recargarCatalogoDesdeSheets(true);
   </script>
 </body>
 </html>
