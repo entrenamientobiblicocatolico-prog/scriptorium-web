@@ -204,7 +204,9 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* HERO BANNER */
+    /* =====================================================================
+       [SECCIÓN BLINDADA 1: PÁGINA INICIO]
+       ===================================================================== */
     .hero-banner {
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
@@ -220,7 +222,6 @@
       object-fit: cover;
     }
 
-    /* SALUDO SIN BOX ENTRE BANNER Y BOXES */
     .welcome-strip {
       display: flex;
       align-items: center;
@@ -250,7 +251,6 @@
       flex-wrap: wrap;
     }
 
-    /* BOTONES */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -284,7 +284,6 @@
       background: rgba(17, 34, 25, 0.7);
     }
 
-    /* DOS BOXES PRINCIPALES: ENTRENAMIENTO Y RUTAS DE ESTUDIO */
     .split-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -345,7 +344,6 @@
       display: block;
     }
 
-    /* FRANJA BLANCA HYERONIMUS PRO + IMAGEN HORIZONTAL CON MARGENES ELEGANTES */
     .hyeronimus-strip {
       background: #ffffff;
       color: #0b1610;
@@ -394,7 +392,7 @@
       display: block;
     }
 
-    /* TRIADA INFERIOR CON LOGOS ORIGINALES */
+    /* TRIADA INFERIOR CON LOGOS DE AVENTURA AGRANDADOS (2.5x = 86px) */
     .triad-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -406,14 +404,14 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 20px 18px;
+      padding: 24px 18px 22px;
       text-align: center;
     }
 
     .triad-icon {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 10px;
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -439,7 +437,6 @@
       color: var(--text-muted);
     }
 
-    /* RODAPIE COMO EN CODIGO ANTERIOR */
     .site-footer {
       border-top: 1px solid var(--border-subtle);
       padding-top: 16px;
@@ -448,7 +445,6 @@
       color: var(--text-muted);
     }
 
-    /* BOTON FLOTANTE CONSULTA AL TEOLOGO */
     .teologo-floating-btn {
       position: fixed;
       right: 18px;
@@ -471,6 +467,145 @@
       text-decoration: none;
       border-color: var(--gold-bright);
       background: #102419;
+    }
+
+    /* =====================================================================
+       [SECCIÓN BLINDADA 2: ADMINISTRAR CUENTA]
+       ===================================================================== */
+    .admin-account-grid {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .admin-sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .admin-profile-summary {
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .admin-profile-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .admin-profile-email {
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 2px;
+    }
+
+    .admin-section-tag {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .admin-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .admin-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-nav-btn.active {
+      background: var(--bg-deep);
+      border-color: var(--border-strong);
+      color: var(--gold-bright);
+    }
+
+    .admin-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .admin-panel-title {
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+
+    .admin-panel-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .admin-group-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+      font-weight: 700;
+    }
+
+    .admin-field-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .admin-field-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .admin-field-info span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .admin-field-box input {
+      width: 260px;
+      max-width: 100%;
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 13px;
+    }
+
+    .admin-field-box input[readonly] {
+      opacity: 0.72;
+      cursor: not-allowed;
     }
 
     /* VISTAS SECUNDARIAS */
@@ -725,143 +860,6 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    /* ADMINISTRAR CUENTA */
-    .admin-account-grid {
-      display: grid;
-      grid-template-columns: 245px 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .admin-sidebar {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 16px;
-    }
-
-    .admin-profile-summary {
-      padding-bottom: 14px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .admin-profile-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .admin-profile-email {
-      font-size: 12px;
-      color: var(--text-muted);
-      word-break: break-all;
-      margin-top: 2px;
-    }
-
-    .admin-section-tag {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      font-weight: 700;
-    }
-
-    .admin-nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .admin-nav-btn {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-family: var(--font-ui);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .admin-nav-btn.active {
-      background: var(--bg-deep);
-      border-color: var(--border-strong);
-      color: var(--gold-bright);
-    }
-
-    .admin-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 22px;
-    }
-
-    .admin-panel-title {
-      margin: 0 0 4px;
-      font-size: 18px;
-    }
-
-    .admin-panel-sub {
-      margin: 0 0 18px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .admin-group-label {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 14px 0 8px;
-      font-weight: 700;
-    }
-
-    .admin-field-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .admin-field-info strong {
-      display: block;
-      font-size: 14px;
-      color: var(--text-main);
-    }
-
-    .admin-field-info span {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .admin-field-box input {
-      width: 260px;
-      max-width: 100%;
-      padding: 9px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-family: var(--font-ui);
-      font-size: 13px;
-    }
-
-    .admin-field-box input[readonly] {
-      opacity: 0.72;
-      cursor: not-allowed;
-    }
-
     .status-note {
       margin-top: 12px;
       font-size: 13px;
@@ -878,11 +876,11 @@
       color: var(--text-muted);
     }
 
-    /* MODAL PREMIACION */
+    /* MODAL LOGIN REAL CON EMAIL Y PIN + MODAL PREMIACION */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -891,7 +889,7 @@
     }
 
     .modal-backdrop.open { display: flex; }
-    .modal-shell { max-width: 500px; width: 100%; }
+    .modal-shell { max-width: 460px; width: 100%; }
 
     .modal-level-outside {
       text-align: center;
@@ -907,8 +905,32 @@
       background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
-      padding: 24px;
+      padding: 26px;
       text-align: center;
+    }
+
+    .login-form-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .login-form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .login-form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 14px;
     }
 
     .share-textarea {
@@ -965,16 +987,19 @@
 
         <div class="account-menu-wrap" id="account-menu-wrap">
           <button type="button" class="account-trigger" onclick="toggleMenuCuenta(event)">
-            <span>Mi cuenta</span>
+            <span id="trigger-cuenta-label">Mi cuenta</span>
             <span style="font-size:11px;">▾</span>
           </button>
 
           <div class="account-dropdown" id="account-dropdown">
             <div class="account-dropdown-header">
-              <div class="account-dropdown-name" id="menu-nombre-alumno">Brazuca</div>
-              <div class="account-dropdown-email" id="menu-correo-alumno">brazucafla@gmail.com</div>
+              <div class="account-dropdown-name" id="menu-nombre-alumno">Alumno Scriptorium</div>
+              <div class="account-dropdown-email" id="menu-correo-alumno">Sin sesión activa</div>
               <span class="xp-pill-menu" id="menu-xp-alumno">0 XP</span>
             </div>
+            <button type="button" class="account-dropdown-item" id="menu-item-login" onclick="abrirModalLogin()">
+              Ingresar con correo y PIN
+            </button>
             <button type="button" class="account-dropdown-item" onclick="abrirAdministrarCuenta()">
               Administrar cuenta
             </button>
@@ -988,7 +1013,9 @@
   </header>
 
   <main class="container">
-    <!-- VISTA 1: INICIO -->
+    <!-- ===================================================================
+         VISTA 1: INICIO [BLINDADA — NO MODIFICAR SALVO ORDEN EXPRESA]
+         =================================================================== -->
     <section id="view-inicio" class="view active">
       <div class="hero-banner">
         <img
@@ -999,11 +1026,11 @@
 
       <div class="welcome-strip">
         <div>
-          <h1 id="saludo-bienvenida">Bienvenido al Scriptorium, Brazuca!</h1>
+          <h1 id="saludo-bienvenida">Bienvenido al Scriptorium!</h1>
           <p>Estudio bíblico católico con método, orden y fidelidad a la Iglesia.</p>
         </div>
         <div class="welcome-actions">
-          <button type="button" class="btn btn-outline" onclick="actualizarContenidoDesdeBackend()">Actualizar</button>
+          <button type="button" class="btn btn-outline" id="btn-inicio-acceso" onclick="abrirModalLogin()">Ingresar con PIN</button>
           <button type="button" class="btn btn-gold" onclick="navegarA('tablero')">Ir al Tablero</button>
         </div>
       </div>
@@ -1012,9 +1039,9 @@
         <div class="program-box">
           <div class="program-box-copy">
             <div class="box-label">Entrenamiento</div>
-            <h2 class="box-title" id="entrenamiento-titulo">Sigue entrenando</h2>
-            <p class="box-sub" id="entrenamiento-sub">Módulo actual: Formación bíblica católica</p>
-            <button type="button" class="btn btn-gold" onclick="navegarA('tablero', { filtro: 'ENTRENAMIENTO' })">Continuar entrenamiento</button>
+            <h2 class="box-title" id="entrenamiento-titulo">Todavía no estás entrenando</h2>
+            <p class="box-sub" id="entrenamiento-sub">Activa un entrenamiento para comenzar tu formación bíblica.</p>
+            <button type="button" class="btn btn-gold" id="entrenamiento-btn" onclick="navegarA('tablero', { filtro: 'ENTRENAMIENTO' })">Explorar entrenamientos</button>
           </div>
           <div class="program-box-thumb">
             <img
@@ -1027,9 +1054,9 @@
         <div class="program-box">
           <div class="program-box-copy">
             <div class="box-label">Rutas de estudio</div>
-            <h2 class="box-title" id="rutas-titulo">Sigue en la ruta</h2>
-            <p class="box-sub" id="rutas-sub">Recorrido bíblico por etapas</p>
-            <button type="button" class="btn btn-gold" onclick="navegarA('tablero', { filtro: 'RUTA_BIBLICA' })">Continuar en la ruta</button>
+            <h2 class="box-title" id="rutas-titulo">Todavía no estás en ruta</h2>
+            <p class="box-sub" id="rutas-sub">Elige una ruta de estudio bíblico para iniciar tu recorrido.</p>
+            <button type="button" class="btn btn-gold" id="rutas-btn" onclick="navegarA('tablero', { filtro: 'RUTA_BIBLICA' })">Explorar rutas</button>
           </div>
           <div class="program-box-thumb">
             <img
@@ -1114,7 +1141,7 @@
         <div>
           <h2>Mis Cursos y Rutas</h2>
           <p style="margin:4px 0 0;color:var(--text-muted);font-size:14px;">
-            Selecciona un programa para abrir su portada, su mochila y su recorrido.
+            Selecciona un programa habilitado para abrir su portada, su mochila y su recorrido.
           </p>
         </div>
         <button type="button" class="btn btn-outline" onclick="actualizarContenidoDesdeBackend()">Actualizar</button>
@@ -1177,7 +1204,9 @@
       <div id="mochila-general-lista" class="mochila-list"></div>
     </section>
 
-    <!-- VISTA 7: ADMINISTRAR CUENTA -->
+    <!-- ===================================================================
+         VISTA 7: ADMINISTRAR CUENTA [BLINDADA — NO MODIFICAR SALVO ORDEN EXPRESA]
+         =================================================================== -->
     <section id="view-cuenta" class="view">
       <div class="section-head">
         <div>
@@ -1190,8 +1219,8 @@
       <div class="admin-account-grid">
         <aside class="admin-sidebar">
           <div class="admin-profile-summary">
-            <div class="admin-profile-name" id="admin-side-nombre">Brazuca</div>
-            <div class="admin-profile-email" id="admin-side-correo">brazucafla@gmail.com</div>
+            <div class="admin-profile-name" id="admin-side-nombre">Alumno Scriptorium</div>
+            <div class="admin-profile-email" id="admin-side-correo">Sin sesión activa</div>
             <div style="margin-top:8px;">
               <span class="xp-pill-menu" id="admin-side-xp">0 XP</span>
             </div>
@@ -1211,7 +1240,7 @@
     </section>
   </main>
 
-  <!-- BOTON FLOTANTE CONSULTA AL TEOLOGO CON LOGO DE WHATSAPP -->
+  <!-- BOTON FLOTANTE CONSULTA AL TEOLOGO -->
   <a
     class="teologo-floating-btn"
     href="https://hyeronimus.bibliaparacatolicos.com"
@@ -1224,6 +1253,33 @@
     </svg>
     <span>Consulta al teólogo</span>
   </a>
+
+  <!-- MODAL INICIO DE SESIÓN REAL CON CORREO Y PIN -->
+  <div id="modal-login" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-login-titulo">
+    <div class="modal-shell">
+      <div class="modal-box">
+        <h3 id="modal-login-titulo" style="margin:0 0 6px;">Ingresar al Scriptorium</h3>
+        <p style="margin:0 0 16px;color:var(--text-muted);font-size:13px;">
+          Accede con el correo y el PIN de 4 dígitos de tu inscripción.
+        </p>
+        <form onsubmit="procesarLoginAlumno(event)">
+          <div class="login-form-group">
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" required placeholder="tu-correo@ejemplo.com" />
+          </div>
+          <div class="login-form-group">
+            <label for="login-pin">PIN de acceso (4 dígitos)</label>
+            <input type="password" id="login-pin" maxlength="4" pattern="\d{4}" required placeholder="••••" />
+          </div>
+          <div id="login-error-msg" style="font-size:12.5px;color:#f39c9c;margin-bottom:10px;min-height:16px;"></div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-gold" id="btn-login-submit">Ingresar</button>
+            <button type="button" class="btn btn-outline" onclick="cerrarModalLogin()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL DE PREMIACION -->
   <div id="modal-premiacion" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-premio-titulo">
@@ -1250,7 +1306,7 @@
     const FONDO_RUTA_SALMOS =
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEirLGcX02KXR4XcVsxRIzutRYsHTnebt2xUJ2IY-mNTfsvnTzpBReJGrm42kHMy6JE0pgZwN3BvlJw8Bs3LKPy-ENegM2RNT8Y7ylbXVrBPmSxuGNTFeVxwmBod9Jpi0cnWZrzTr1fPTf-oeK-4Lh4OqppKdZjMmYQgOhwQ2ccxbN17kkKz6ttExc_W99w/s320/fondo-rutaSalmos%20(700%20x%201120%20px).png";
 
-    const STORAGE_KEY = "scriptorium_alumno_sesion_v4";
+    const STORAGE_KEY = "scriptorium_alumno_sesion_v5";
 
     let CATALOGO = {
       cargando: true,
@@ -1261,10 +1317,11 @@
     let tabCuentaActiva = "datos";
 
     let estado = {
-      nombre: "Brazuca",
-      correo: "brazucafla@gmail.com",
+      autenticado: false,
+      nombre: "",
+      correo: "",
       pin: "",
-      cursosComprados: ["todos"],
+      cursosComprados: [],
       filtroTablero: "todos",
       xpAcumulados: 0,
       clasesCompletadas: {},
@@ -1283,9 +1340,8 @@
           estado = {
             ...estado,
             ...parsed,
-            cursosComprados: Array.isArray(parsed.cursosComprados) && parsed.cursosComprados.length > 0
-              ? parsed.cursosComprados
-              : ["todos"],
+            autenticado: Boolean(parsed.autenticado && parsed.correo && parsed.pin),
+            cursosComprados: Array.isArray(parsed.cursosComprados) ? parsed.cursosComprados : [],
             clasesCompletadas: parsed.clasesCompletadas || {},
             avancePorClase: parsed.avancePorClase || {},
             modulosPremiados: parsed.modulosPremiados || {}
@@ -1303,20 +1359,38 @@
     }
 
     function refrescarUsuarioUI() {
-      const nombre = estado.nombre || "Alumno Scriptorium";
-      const correo = estado.correo || "";
+      const logueado = Boolean(estado.autenticado && estado.correo);
+      const nombre = logueado ? (estado.nombre || "Alumno Scriptorium") : "Alumno Scriptorium";
+      const correo = logueado ? estado.correo : "Sin sesión activa";
       const xp = Number(estado.xpAcumulados || 0);
 
       const saludoEl = document.getElementById("saludo-bienvenida");
-      if (saludoEl) saludoEl.textContent = `Bienvenido al Scriptorium, ${nombre}!`;
+      if (saludoEl) {
+        saludoEl.textContent = logueado
+          ? `Bienvenido al Scriptorium, ${nombre}!`
+          : "Bienvenido al Scriptorium!";
+      }
+
+      const btnInicioAcceso = document.getElementById("btn-inicio-acceso");
+      if (btnInicioAcceso) {
+        if (logueado) {
+          btnInicioAcceso.textContent = "Actualizar";
+          btnInicioAcceso.onclick = actualizarContenidoDesdeBackend;
+        } else {
+          btnInicioAcceso.textContent = "Ingresar con PIN";
+          btnInicioAcceso.onclick = abrirModalLogin;
+        }
+      }
 
       const menuNombre = document.getElementById("menu-nombre-alumno");
       const menuCorreo = document.getElementById("menu-correo-alumno");
       const menuXp = document.getElementById("menu-xp-alumno");
+      const itemLogin = document.getElementById("menu-item-login");
 
       if (menuNombre) menuNombre.textContent = nombre;
       if (menuCorreo) menuCorreo.textContent = correo;
       if (menuXp) menuXp.textContent = `${xp} XP`;
+      if (itemLogin) itemLogin.style.display = logueado ? "none" : "block";
 
       const sideNombre = document.getElementById("admin-side-nombre");
       const sideCorreo = document.getElementById("admin-side-correo");
@@ -1324,6 +1398,70 @@
       if (sideNombre) sideNombre.textContent = nombre;
       if (sideCorreo) sideCorreo.textContent = correo;
       if (sideXp) sideXp.textContent = `${xp} XP`;
+    }
+
+    function abrirModalLogin() {
+      const dd = document.getElementById("account-dropdown");
+      if (dd) dd.classList.remove("open");
+      document.getElementById("login-error-msg").textContent = "";
+      document.getElementById("modal-login").classList.add("open");
+    }
+
+    function cerrarModalLogin() {
+      document.getElementById("modal-login").classList.remove("open");
+    }
+
+    async function procesarLoginAlumno(event) {
+      event.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const pin = document.getElementById("login-pin").value.trim();
+      const errEl = document.getElementById("login-error-msg");
+      const btn = document.getElementById("btn-login-submit");
+
+      errEl.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        const resp = await fetch(URL_WORKER_GUARDIAN, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            accion: "login_alumno",
+            email,
+            pin
+          })
+        });
+        const data = await resp.json();
+        if (!data || !data.ok || !data.autorizado) {
+          errEl.textContent = (data && data.mensaje) || "Correo o PIN incorrectos.";
+        } else {
+          const al = data.alumno || {};
+          const completadasMap = {};
+          (al.pericopas_completadas || []).forEach((id) => {
+            if (!id.startsWith("MOD_DONE:") && !id.startsWith("CURSO_DONE:")) {
+              completadasMap[id] = true;
+            }
+          });
+
+          estado.autenticado = true;
+          estado.nombre = al.nombre || "Alumno Scriptorium";
+          estado.correo = al.email || email.toLowerCase();
+          estado.pin = pin;
+          estado.cursosComprados = Array.isArray(al.cursos_comprados) ? al.cursos_comprados : [];
+          estado.xpAcumulados = Number(al.xp_acumulados || 0);
+          estado.clasesCompletadas = completadasMap;
+          guardarEstado();
+          cerrarModalLogin();
+          renderInicio();
+          renderTablero();
+        }
+      } catch (e) {
+        errEl.textContent = "Error de conexión al verificar tu cuenta.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ingresar";
+      }
     }
 
     function toggleMenuCuenta(event) {
@@ -1352,6 +1490,11 @@
     function finalizarSesionAlumno() {
       const dd = document.getElementById("account-dropdown");
       if (dd) dd.classList.remove("open");
+      estado.autenticado = false;
+      estado.nombre = "";
+      estado.correo = "";
+      estado.pin = "";
+      estado.cursosComprados = [];
       estado.clasesCompletadas = {};
       estado.avancePorClase = {};
       estado.modulosPremiados = {};
@@ -1430,11 +1573,17 @@
     }
 
     function obtenerProgramasHabilitados() {
-      const lista = estado.cursosComprados || ["todos"];
+      if (!estado.autenticado) return [];
+      const lista = estado.cursosComprados || [];
       if (lista.map((x) => String(x).toLowerCase()).includes("todos")) {
         return CATALOGO.programas;
       }
-      const setPerm = new Set(lista.map((x) => String(x).toLowerCase()));
+      const setPerm = new Set(
+        lista
+          .map((x) => String(x).toLowerCase())
+          .filter((x) => x !== "hyeronimus_pro")
+      );
+      if (setPerm.size === 0) return [];
       return CATALOGO.programas.filter((p) => setPerm.has(String(p.codigoRuta).toLowerCase()));
     }
 
@@ -1458,24 +1607,30 @@
 
       const entTit = document.getElementById("entrenamiento-titulo");
       const entSub = document.getElementById("entrenamiento-sub");
+      const entBtn = document.getElementById("entrenamiento-btn");
       if (entrenamientos.length > 0) {
         const modActual = (entrenamientos[0].modulos && entrenamientos[0].modulos[0] && entrenamientos[0].modulos[0].nombre) || entrenamientos[0].tituloOficial;
         entTit.textContent = "Sigue entrenando";
         entSub.textContent = `Módulo actual: ${modActual}`;
+        entBtn.textContent = "Continuar entrenamiento";
       } else {
-        entTit.textContent = CATALOGO.cargando ? "Cargando..." : "Sin entrenamiento activo";
-        entSub.textContent = "Consulta los cursos disponibles en el Tablero.";
+        entTit.textContent = "Todavía no estás entrenando";
+        entSub.textContent = "Activa un entrenamiento para comenzar tu formación bíblica.";
+        entBtn.textContent = "Explorar entrenamientos";
       }
 
       const rutaTit = document.getElementById("rutas-titulo");
       const rutaSub = document.getElementById("rutas-sub");
+      const rutaBtn = document.getElementById("rutas-btn");
       if (rutas.length > 0) {
         const modRuta = (rutas[0].modulos && rutas[0].modulos[0] && rutas[0].modulos[0].nombre) || rutas[0].tituloOficial;
         rutaTit.textContent = "Sigue en la ruta";
         rutaSub.textContent = `Módulo actual: ${modRuta}`;
+        rutaBtn.textContent = "Continuar en la ruta";
       } else {
-        rutaTit.textContent = CATALOGO.cargando ? "Cargando..." : "Sin ruta activa";
-        rutaSub.textContent = "Explora las rutas disponibles en el Tablero.";
+        rutaTit.textContent = "Todavía no estás en ruta";
+        rutaSub.textContent = "Elige una ruta de estudio bíblico para iniciar tu recorrido.";
+        rutaBtn.textContent = "Explorar rutas";
       }
     }
 
@@ -1492,6 +1647,11 @@
       });
 
       const grid = document.getElementById("tablero-cursos-grid");
+      if (!estado.autenticado) {
+        grid.innerHTML = `<div class="empty-note">Inicia sesión con tu correo y PIN para ver tus cursos y rutas habilitados.</div>`;
+        return;
+      }
+
       if (CATALOGO.cargando) {
         grid.innerHTML = `<div class="empty-note">Cargando programas...</div>`;
         return;
@@ -1504,7 +1664,7 @@
       });
 
       if (lista.length === 0) {
-        grid.innerHTML = `<div class="empty-note">No hay programas disponibles en esta sección.</div>`;
+        grid.innerHTML = `<div class="empty-note">Aún no tienes cursos o rutas habilitados en tu Tablero.</div>`;
         return;
       }
 
@@ -1758,11 +1918,17 @@
       const sig = idx < clases.length - 1 ? clases[idx + 1] : null;
       const sigHab = sig && (Boolean(estado.clasesCompletadas[clase.idClase]) || pct >= 85);
 
+      const hyeronimusBtnHtml =
+        clase.hyeronimusPro === "Activo"
+          ? `<div style="margin:12px 0;"><a class="btn btn-outline" href="${URL_HYERONIMUS_PRO}" target="_blank" rel="noopener noreferrer">Abrir en Hyeronimus PRO</a></div>`
+          : "";
+
       visor.innerHTML = `
         <h2 style="margin:0 0 8px;font-size:22px;">${escapeHtml(clase.titulo)}</h2>
         <div class="progress-track" style="margin-bottom:16px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
         ${videoHtml}
         ${clase.texto ? `<div class="lesson-text-box">${escapeHtml(clase.texto)}</div>` : ""}
+        ${hyeronimusBtnHtml}
         <div class="lesson-controls">
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline" ${ant ? "" : "disabled"} onclick="${ant ? `navegarA('clase', { codigoRuta: '${escapeAttr(prog.codigoRuta)}', temaNombre: '${escapeAttr(tema.nombre)}', idClase: '${escapeAttr(ant.idClase)}' })` : ""}">← Anterior</button>
@@ -1781,7 +1947,7 @@
       renderClase(codigoRuta, temaNombre, idClase, "Avance registrado al 85%.");
     }
 
-    function concluirClase(codigoRuta, temaNombre, idClase) {
+    async function concluirClase(codigoRuta, temaNombre, idClase) {
       const ctx = localizarClase(codigoRuta, temaNombre, idClase);
       if (!ctx || !ctx.clase || !ctx.mod) return;
 
@@ -1791,6 +1957,30 @@
       const ganados = primera ? Number(ctx.clase.xp || 20) : 0;
       estado.xpAcumulados = Number(estado.xpAcumulados || 0) + ganados;
       guardarEstado();
+
+      if (estado.autenticado && estado.correo && estado.pin) {
+        fetch(URL_WORKER_GUARDIAN, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            accion: "registrar_avance",
+            email: estado.correo,
+            pin: estado.pin,
+            id_item: idClase,
+            id_curso: ctx.prog.codigoRuta,
+            tipo_programa: String(ctx.prog.tipoRuta).toUpperCase() === "ENTRENAMIENTO" ? "entrenamiento" : "ruta",
+            xp_clase: ctx.clase.xp || 20
+          })
+        })
+          .then((r) => r.json())
+          .then((resp) => {
+            if (resp && resp.ok && typeof resp.xp_acumulados === "number") {
+              estado.xpAcumulados = resp.xp_acumulados;
+              guardarEstado();
+            }
+          })
+          .catch(() => {});
+      }
 
       const clasesMod = [];
       (ctx.mod.temas || []).forEach((t) => (t.clases || []).forEach((c) => clasesMod.push(c)));
@@ -1889,11 +2079,23 @@
 
       if (tabCuentaActiva === "compras") {
         const progList = obtenerProgramasHabilitados();
+        const tienePro = (estado.cursosComprados || []).map((x) => String(x).toLowerCase()).includes("hyeronimus_pro");
         panel.innerHTML = `
           <h3 class="admin-panel-title">Compras</h3>
-          <p class="admin-panel-sub">Cursos y rutas habilitados en tu cuenta.</p>
+          <p class="admin-panel-sub">Cursos, rutas y herramientas habilitados en tu cuenta.</p>
           ${
-            progList.length === 0
+            tienePro
+              ? `<div class="admin-field-box">
+                  <div class="admin-field-info">
+                    <strong>Hyeronimus PRO</strong>
+                    <span>Consultorio exegético</span>
+                  </div>
+                  <a class="btn btn-outline" href="${URL_HYERONIMUS_PRO}" target="_blank" rel="noopener noreferrer">Abrir</a>
+                </div>`
+              : ""
+          }
+          ${
+            progList.length === 0 && !tienePro
               ? `<div class="empty-note">Aún no hay programas habilitados para mostrar.</div>`
               : progList
                   .map(
@@ -1974,15 +2176,38 @@
       `;
     }
 
-    function guardarCuenta() {
+    async function guardarCuenta() {
       const nombreEl = document.getElementById("input-nombre-alumno");
       const pinEl = document.getElementById("input-pin-alumno");
       const msgEl = document.getElementById("cuenta-estado-msg");
 
-      estado.nombre = (nombreEl && nombreEl.value.trim()) || "Alumno Scriptorium";
-      if (pinEl && pinEl.value.trim()) {
-        estado.pin = pinEl.value.trim();
+      const nuevoNombre = (nombreEl && nombreEl.value.trim()) || "Alumno Scriptorium";
+      const nuevoPin = pinEl ? pinEl.value.trim() : "";
+
+      if (estado.autenticado && estado.correo && estado.pin) {
+        try {
+          const resp = await fetch(URL_WORKER_GUARDIAN, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              accion: "actualizar_perfil",
+              email: estado.correo,
+              pin_actual: estado.pin,
+              nombre: nuevoNombre,
+              nuevo_pin: nuevoPin
+            })
+          });
+          const data = await resp.json();
+          if (data && data.ok) {
+            estado.nombre = data.nombre || nuevoNombre;
+            if (data.pin) estado.pin = data.pin;
+          }
+        } catch (e) {}
+      } else {
+        estado.nombre = nuevoNombre;
+        if (/^\d{4}$/.test(nuevoPin)) estado.pin = nuevoPin;
       }
+
       guardarEstado();
       renderInicio();
       if (msgEl) msgEl.textContent = "Cambios guardados.";
