@@ -6,6 +6,7 @@
     "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
   const TABLERO_URL_HYERONIMUS =
     "https://hyeronimus.bibliaparacatolicos.com";
+  const TABLERO_STORAGE_KEY = "scriptorium_alumno_sesion_v5";
 
   function escaparHtml(str) {
     return String(str || "")
@@ -21,11 +22,47 @@
       .replace(/"/g, "&quot;");
   }
 
+  function obtenerEstadoSesion() {
+    if (window.estado && typeof window.estado === "object") {
+      return window.estado;
+    }
+    try {
+      if (typeof estado !== "undefined" && estado && typeof estado === "object") {
+        window.estado = estado;
+        return estado;
+      }
+    } catch (e) {}
+
+    try {
+      const raw = localStorage.getItem(TABLERO_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+
+    return null;
+  }
+
+  function obtenerCatalogoActual() {
+    if (window.CATALOGO && typeof window.CATALOGO === "object") {
+      return window.CATALOGO;
+    }
+    try {
+      if (typeof CATALOGO !== "undefined" && CATALOGO && typeof CATALOGO === "object") {
+        window.CATALOGO = CATALOGO;
+        return CATALOGO;
+      }
+    } catch (e) {}
+    return { cargando: false, programas: [], recursosMochila: [] };
+  }
+
   function obtenerComprasNormalizadas() {
-    if (!window.estado || !window.estado.autenticado) return [];
-    const lista = Array.isArray(window.estado.cursosComprados)
-      ? window.estado.cursosComprados
-      : [];
+    const est = obtenerEstadoSesion();
+    if (!est || !est.autenticado) return [];
+    const lista = Array.isArray(est.cursosComprados) ? est.cursosComprados : [];
     return lista.map((x) => String(x || "").trim().toLowerCase()).filter(Boolean);
   }
 
@@ -38,16 +75,18 @@
     if (typeof obtenerProgramasHabilitados === "function") {
       return obtenerProgramasHabilitados();
     }
-    if (!window.estado || !window.estado.autenticado || !window.CATALOGO) {
+    const est = obtenerEstadoSesion();
+    const cat = obtenerCatalogoActual();
+    if (!est || !est.autenticado || !cat) {
       return [];
     }
     const comprados = obtenerComprasNormalizadas();
     if (comprados.includes("todos")) {
-      return window.CATALOGO.programas || [];
+      return cat.programas || [];
     }
     const permitidos = new Set(comprados.filter((x) => x !== "hyeronimus_pro"));
     if (permitidos.size === 0) return [];
-    return (window.CATALOGO.programas || []).filter((p) =>
+    return (cat.programas || []).filter((p) =>
       permitidos.has(String(p.codigoRuta || "").toLowerCase())
     );
   }
@@ -63,7 +102,8 @@
       });
     });
     if (clases.length === 0) return 0;
-    const completadas = (window.estado && window.estado.clasesCompletadas) || {};
+    const est = obtenerEstadoSesion();
+    const completadas = (est && est.clasesCompletadas) || {};
     const hechas = clases.filter((c) => Boolean(completadas[c.idClase])).length;
     return Math.round((hechas / clases.length) * 100);
   }
@@ -74,8 +114,9 @@
     const h2 = vista.querySelector(".section-head h2");
     if (!h2) return;
 
-    if (window.estado && window.estado.autenticado && window.estado.nombre) {
-      h2.textContent = `Tablero de ${window.estado.nombre}`;
+    const est = obtenerEstadoSesion();
+    if (est && est.autenticado && est.nombre) {
+      h2.textContent = `Tablero de ${est.nombre}`;
     } else {
       h2.textContent = "Tablero";
     }
@@ -135,8 +176,9 @@
   }
 
   function filtrarTableroModulo(filtro) {
-    if (!window.estado) return;
-    window.estado.filtroTablero = filtro || "todos";
+    const est = obtenerEstadoSesion();
+    if (!est) return;
+    est.filtroTablero = filtro || "todos";
     if (typeof guardarEstado === "function") {
       guardarEstado();
     }
@@ -149,18 +191,21 @@
     const grid = document.getElementById("tablero-cursos-grid");
     if (!grid) return;
 
-    const filtro = (window.estado && window.estado.filtroTablero) || "todos";
+    const est = obtenerEstadoSesion();
+    const cat = obtenerCatalogoActual();
+    const filtro = (est && est.filtroTablero) || "todos";
+
     document.querySelectorAll("#tablero-filtros .filter-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.filter === filtro);
     });
 
     // Regla estricta: nunca funciona sin sesión iniciada
-    if (!window.estado || !window.estado.autenticado) {
+    if (!est || !est.autenticado) {
       grid.innerHTML = `<div class="empty-note">El Tablero está disponible solo para alumnos con sesión iniciada. Ingresa con tu correo y PIN para acceder.</div>`;
       return;
     }
 
-    if (window.CATALOGO && window.CATALOGO.cargando) {
+    if (cat && cat.cargando) {
       grid.innerHTML = `<div class="empty-note">Cargando programas...</div>`;
       return;
     }
@@ -195,7 +240,6 @@
     grid.innerHTML = programas.map(renderizarTarjetaPrograma).join("");
   }
 
-  // Exponer funciones públicas para el resto de la aplicación
   window.filtrarTablero = filtrarTableroModulo;
   window.renderTablero = renderTableroModulo;
 })();
