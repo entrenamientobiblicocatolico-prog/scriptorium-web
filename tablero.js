@@ -72,7 +72,7 @@
         border: 1px solid rgba(150, 112, 41, 0.38);
         border-radius: 10px;
         overflow: hidden;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
       }
 
@@ -93,15 +93,16 @@
       }
 
       .tablero-hero-bar {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
+        display: flex;
         align-items: center;
-        gap: 20px;
+        justify-content: space-between;
+        gap: 24px;
         padding: 16px 22px;
       }
 
       .tablero-hero-copy {
         min-width: 0;
+        flex: 1 1 auto;
       }
 
       .tablero-hero-title {
@@ -119,23 +120,17 @@
         color: var(--text-muted, #b8c2bb);
       }
 
-      .tablero-hero-actions {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
-        flex-shrink: 0;
-      }
-
       .tablero-cta-hyeronimus {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        margin-left: auto;
         border-radius: 7px;
         overflow: hidden;
         border: 1px solid rgba(207, 164, 73, 0.45);
         background: #08120c;
         transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        flex-shrink: 0;
       }
 
       .tablero-cta-hyeronimus:hover {
@@ -146,43 +141,51 @@
       }
 
       .tablero-cta-hyeronimus img {
-        height: 54px;
+        height: 56px;
         width: auto;
         aspect-ratio: 500 / 150;
         object-fit: cover;
         display: block;
       }
 
-      .tablero-btn-actualizar {
-        padding: 5px 12px;
-        font-size: 12px;
-        line-height: 1.2;
+      .tablero-toolbar-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 16px;
       }
 
       .tablero-filtros-barra {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-bottom: 16px;
+        align-items: center;
+      }
+
+      .tablero-btn-actualizar {
+        padding: 5px 12px;
+        font-size: 12px;
+        line-height: 1.2;
+        margin-left: auto;
+        flex-shrink: 0;
       }
 
       @media (max-width: 900px) {
         .tablero-hero-bar {
-          grid-template-columns: 1fr;
-          align-items: start;
+          flex-direction: column;
+          align-items: flex-start;
           gap: 14px;
           padding: 16px;
         }
 
-        .tablero-hero-actions {
-          width: 100%;
-          flex-direction: row;
-          align-items: center;
-          justify-content: space-between;
+        .tablero-cta-hyeronimus {
+          margin-left: 0;
         }
 
         .tablero-cta-hyeronimus img {
-          height: 46px;
+          height: 48px;
         }
       }
     `;
@@ -305,7 +308,7 @@
     }
   }
 
-  function renderizarFiltrosOficiales(filtroActivo) {
+  function asegurarBarraFiltrosYActualizar(filtroActivo) {
     const contenedor = document.getElementById("tablero-filtros");
     if (!contenedor) return;
 
@@ -330,6 +333,23 @@
         `;
       })
       .join("");
+
+    let row = document.getElementById("tablero-toolbar-row");
+    if (!row) {
+      row = document.createElement("div");
+      row.id = "tablero-toolbar-row";
+      row.className = "tablero-toolbar-row";
+      contenedor.parentNode.insertBefore(row, contenedor);
+      row.appendChild(contenedor);
+
+      const btnAct = document.createElement("button");
+      btnAct.type = "button";
+      btnAct.id = "tablero-btn-actualizar-externo";
+      btnAct.className = "btn btn-outline tablero-btn-actualizar";
+      btnAct.textContent = "Actualizar";
+      btnAct.addEventListener("click", dispararActualizacionTablero);
+      row.appendChild(btnAct);
+    }
   }
 
   function asegurarBoxSuperiorTablero() {
@@ -363,36 +383,22 @@
             <h2 class="tablero-hero-title" id="tablero-hero-titulo">${escaparHtml(tituloTexto)}</h2>
             <p class="tablero-hero-sub" id="tablero-hero-subtitulo">${escaparHtml(subtituloTexto)}</p>
           </div>
-          <div class="tablero-hero-actions">
-            <a
-              id="tablero-cta-hyeronimus-link"
-              class="tablero-cta-hyeronimus"
-              href="${escaparAttr(urlHyeronimus)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Abrir Hyeronimus PRO"
-            >
-              <img
-                src="${escaparAttr(TABLERO_CTA_HYERONIMUS_IMG)}"
-                alt="Hyeronimus PRO"
-              />
-            </a>
-            <button
-              type="button"
-              class="btn btn-outline tablero-btn-actualizar"
-              id="tablero-btn-actualizar-box"
-            >
-              Actualizar
-            </button>
-          </div>
+          <a
+            id="tablero-cta-hyeronimus-link"
+            class="tablero-cta-hyeronimus"
+            href="${escaparAttr(urlHyeronimus)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir Hyeronimus PRO"
+          >
+            <img
+              src="${escaparAttr(TABLERO_CTA_HYERONIMUS_IMG)}"
+              alt="Hyeronimus PRO"
+            />
+          </a>
         </div>
       `;
       vista.insertBefore(box, vista.firstChild);
-
-      const btnAct = document.getElementById("tablero-btn-actualizar-box");
-      if (btnAct) {
-        btnAct.addEventListener("click", dispararActualizacionTablero);
-      }
     }
 
     const tituloEl = document.getElementById("tablero-hero-titulo");
@@ -475,8 +481,7 @@
     const cat = obtenerCatalogoActual();
     const filtro = (est && est.filtroTablero) || "todos";
 
-    // Botones visibles para el alumno autenticado aunque no tenga compras en un rubro
-    renderizarFiltrosOficiales(filtro);
+    asegurarBarraFiltrosYActualizar(filtro);
 
     const grid = document.getElementById("tablero-cursos-grid");
     if (!grid) return;
