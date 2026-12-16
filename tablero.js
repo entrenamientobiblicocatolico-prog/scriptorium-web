@@ -5,12 +5,21 @@
   const TABLERO_DEFAULT_CARATULA =
     "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
   const TABLERO_BANNER_URL =
-    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglmtNkJm5jYBmmYgGuu4YpFuefcoEy4R0QoXYyCdb3lFmWRYf5zdiTDP4MmlDt4sM9YvP5mUVRNygpOrteK87DXsgk8Yuc4wJf2YDkMaHHU2m4wOizyzdT_b9B_7iZBCXbxQCcQl-xEh849QawQ7dgydg70-8mCtXqKbTKHdJNKZREBCEGLoyOwNT-jxg/s1600/banner-TABLERO%20(1380%20x%20200%20px).png";
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgx55x0v_Y7QRRP8aWuwrNhOlzuIEEDrW-Tl17jVYAHUb4FKnFzLTJ_bEj2Rou9D__7JrWmA8IJC68Dt42yav8uSn50i0CSv55mD4qcqJdyVxvBjJ5SMYXM5-1TYstajueRo7blkeWnkFs7w-CAIDk8tF6ic-vkom5P_ztsi1k09uK8BI3WuQRON3rULV0/s1600/banner-TABLERO%20(1380%20x%20200%20px).png";
   const TABLERO_CTA_HYERONIMUS_IMG =
-    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDpAQCJgJ_YgogwP6hqlXW1cusqej3qG7iZF0LnMzFLiWkUHKG9jk0INcMhyFblOScfx_Yh6Q-tqfHBU9dwfkc79nV8HVTJv_xdLWXh7rfA9oM9eXmqmoM2iQE2UmCg_7K3ENFK9wlsBhs7Oz1yAECm-BXY2277yksEBRlrw62evh0RAvCPjgwVaPZd3s/s1600/botonCTA-HYERONIMUS-PRO%20(500%20x%20150%20px).png";
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqBt5UCF9UZ9lhwi3t0aTHnR2PF2A133Ue7XCEffijxq4VqakPlXfSIL2CBBqaTqnDQzp99f5k1Bd1MMXe5RX7alp0Y5HnNyNIH9xvNPTBOL7bY3eEFCYJbMdCKigvmsNcPzh7WRRfsR8Rs2ijFcqAqE3cs7ysnMFUHSC8hNjKKgVF3AnoH769ttt3jLs/s1600/botonCTA-HYERONIMUS-PRO%20(500%20x%20150%20px)%20(2).png";
   const TABLERO_URL_HYERONIMUS =
     "https://hyeronimus.bibliaparacatolicos.com";
   const TABLERO_STORAGE_KEY = "scriptorium_alumno_sesion_v5";
+
+  // Orden oficial según Config_Rutas_Mochila columna B
+  const ORDEN_TIPOS_RUTA = [
+    "entrenamiento",
+    "campamento",
+    "ruta biblica",
+    "herramienta",
+    "evento"
+  ];
 
   function escaparHtml(str) {
     return String(str || "")
@@ -24,6 +33,37 @@
     return String(str || "")
       .replace(/'/g, "&#39;")
       .replace(/"/g, "&quot;");
+  }
+
+  function normalizarClaveTipo(tipo) {
+    return String(tipo || "")
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/_/g, " ")
+      .replace(/\s+/g, " ");
+  }
+
+  function obtenerPrioridadTipo(tipo) {
+    const clave = normalizarClaveTipo(tipo);
+    if (clave === "ruta biblica" || clave === "rutas biblicas" || clave === "ruta bíblica") {
+      return ORDEN_TIPOS_RUTA.indexOf("ruta biblica");
+    }
+    if (clave === "entrenamientos") {
+      return ORDEN_TIPOS_RUTA.indexOf("entrenamiento");
+    }
+    if (clave === "campamentos") {
+      return ORDEN_TIPOS_RUTA.indexOf("campamento");
+    }
+    if (clave === "herramientas") {
+      return ORDEN_TIPOS_RUTA.indexOf("herramienta");
+    }
+    if (clave === "eventos") {
+      return ORDEN_TIPOS_RUTA.indexOf("evento");
+    }
+    const idx = ORDEN_TIPOS_RUTA.indexOf(clave);
+    return idx === -1 ? 999 : idx;
   }
 
   function inyectarEstilosTablero() {
@@ -187,9 +227,32 @@
     return lista.map((x) => String(x || "").trim().toLowerCase()).filter(Boolean);
   }
 
-  function tieneHyeronimusPro() {
-    const compras = obtenerComprasNormalizadas();
-    return compras.includes("todos") || compras.includes("hyeronimus_pro");
+  // Cualquier compra en Scriptorium habilita el uso de Hyeronimus PRO para el alumno autenticado
+  function tienePaseHyeronimusPro() {
+    const est = obtenerEstadoSesion();
+    if (!est || !est.autenticado) return false;
+    return obtenerComprasNormalizadas().length > 0;
+  }
+
+  function construirUrlHyeronimusConSesion() {
+    const est = obtenerEstadoSesion();
+    if (!est || !est.autenticado || !tienePaseHyeronimusPro()) {
+      return TABLERO_URL_HYERONIMUS;
+    }
+    try {
+      const payload = {
+        email: est.email || "",
+        pin: est.pin || "",
+        nombre: est.nombre || "",
+        cursosComprados: est.cursosComprados || [],
+        origen: "scriptorium_tablero"
+      };
+      const jsonStr = JSON.stringify(payload);
+      const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      return `${TABLERO_URL_HYERONIMUS}/#sesion=${encodeURIComponent(base64)}`;
+    } catch (e) {
+      return TABLERO_URL_HYERONIMUS;
+    }
   }
 
   function obtenerListaHabilitada() {
@@ -249,6 +312,7 @@
         : "Tablero";
     const subtituloTexto =
       "Este es tu espacio de trabajo con la Biblia: estudiar, orar y vivir la Palabra de Dios.";
+    const urlHyeronimus = construirUrlHyeronimusConSesion();
 
     let box = document.getElementById("tablero-hero-box");
     if (!box) {
@@ -268,8 +332,9 @@
             <p class="tablero-hero-sub" id="tablero-hero-subtitulo">${escaparHtml(subtituloTexto)}</p>
           </div>
           <a
+            id="tablero-cta-hyeronimus-link"
             class="tablero-cta-hyeronimus"
-            href="${escaparAttr(TABLERO_URL_HYERONIMUS)}"
+            href="${escaparAttr(urlHyeronimus)}"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Abrir Hyeronimus PRO"
@@ -298,8 +363,10 @@
 
     const tituloEl = document.getElementById("tablero-hero-titulo");
     const subtituloEl = document.getElementById("tablero-hero-subtitulo");
+    const ctaLinkEl = document.getElementById("tablero-cta-hyeronimus-link");
     if (tituloEl) tituloEl.textContent = tituloTexto;
     if (subtituloEl) subtituloEl.textContent = subtituloTexto;
+    if (ctaLinkEl) ctaLinkEl.setAttribute("href", urlHyeronimus);
 
     return box;
   }
@@ -307,6 +374,7 @@
   function renderizarTarjetaPrograma(prog) {
     const pct = obtenerPorcentaje(prog);
     const caratula = prog.urlCaratula || TABLERO_DEFAULT_CARATULA;
+    const etiquetaTipo = prog.tipoRuta || "Programa";
 
     return `
       <article class="course-card">
@@ -314,7 +382,7 @@
           <img src="${escaparAttr(caratula)}" alt="${escaparHtml(prog.tituloOficial || prog.codigoRuta)}" />
         </div>
         <div class="course-card-body">
-          <div class="course-type">${escaparHtml(prog.tipoRuta || "PROGRAMA")}</div>
+          <div class="course-type">${escaparHtml(etiquetaTipo)}</div>
           <h3 class="course-card-title">${escaparHtml(prog.tituloOficial || prog.codigoRuta)}</h3>
           <p class="course-card-sub">${escaparHtml(prog.subtituloDescripcion || "")}</p>
           <div class="progress-row">
@@ -337,17 +405,18 @@
   }
 
   function renderizarAvisoHerramientaPro() {
+    const urlHyeronimus = construirUrlHyeronimusConSesion();
     return `
       <div class="empty-note">
         <div style="color:var(--gold-bright);font-weight:700;margin-bottom:6px;">
           Hyeronimus PRO habilitado en tu cuenta
         </div>
         <div style="margin-bottom:12px;">
-          Tu cuenta tiene activa la herramienta <strong>Hyeronimus PRO</strong>. Aún no tienes entrenamientos ni rutas de estudio asignados en este Tablero.
+          Tu compra en Scriptorium habilita el uso de <strong>Hyeronimus PRO</strong>. Aún no tienes entrenamientos ni rutas de estudio asignados en este Tablero.
         </div>
         <a
           class="btn btn-gold"
-          href="${TABLERO_URL_HYERONIMUS}"
+          href="${escaparAttr(urlHyeronimus)}"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -398,16 +467,27 @@
       return;
     }
 
-    const programas = obtenerListaHabilitada().filter((prog) => {
-      if (filtro === "todos") return true;
-      if (filtro === "ENTRENAMIENTO") {
-        return String(prog.tipoRuta || "").toUpperCase() === "ENTRENAMIENTO";
-      }
-      return String(prog.tipoRuta || "").toUpperCase() !== "ENTRENAMIENTO";
-    });
+    const programas = obtenerListaHabilitada()
+      .filter((prog) => {
+        if (filtro === "todos") return true;
+        const claveTipo = normalizarClaveTipo(prog.tipoRuta);
+        if (filtro === "ENTRENAMIENTO") {
+          return claveTipo === "entrenamiento" || claveTipo === "entrenamientos";
+        }
+        return claveTipo !== "entrenamiento" && claveTipo !== "entrenamientos";
+      })
+      .sort((a, b) => {
+        const pa = obtenerPrioridadTipo(a.tipoRuta);
+        const pb = obtenerPrioridadTipo(b.tipoRuta);
+        if (pa !== pb) return pa - pb;
+        return String(a.tituloOficial || a.codigoRuta || "").localeCompare(
+          String(b.tituloOficial || b.codigoRuta || ""),
+          "es"
+        );
+      });
 
     if (programas.length === 0) {
-      if (tieneHyeronimusPro() && filtro !== "ENTRENAMIENTO") {
+      if (tienePaseHyeronimusPro() && filtro !== "ENTRENAMIENTO") {
         grid.innerHTML = renderizarAvisoHerramientaPro();
       } else if (filtro === "ENTRENAMIENTO") {
         grid.innerHTML = `<div class="empty-note">No tienes entrenamientos activos en tu cuenta.</div>`;
