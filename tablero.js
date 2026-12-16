@@ -4,6 +4,10 @@
 (function () {
   const TABLERO_DEFAULT_CARATULA =
     "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
+  const TABLERO_BANNER_URL =
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglmtNkJm5jYBmmYgGuu4YpFuefcoEy4R0QoXYyCdb3lFmWRYf5zdiTDP4MmlDt4sM9YvP5mUVRNygpOrteK87DXsgk8Yuc4wJf2YDkMaHHU2m4wOizyzdT_b9B_7iZBCXbxQCcQl-xEh849QawQ7dgydg70-8mCtXqKbTKHdJNKZREBCEGLoyOwNT-jxg/s1600/banner-TABLERO%20(1380%20x%20200%20px).png";
+  const TABLERO_CTA_HYERONIMUS_IMG =
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDpAQCJgJ_YgogwP6hqlXW1cusqej3qG7iZF0LnMzFLiWkUHKG9jk0INcMhyFblOScfx_Yh6Q-tqfHBU9dwfkc79nV8HVTJv_xdLWXh7rfA9oM9eXmqmoM2iQE2UmCg_7K3ENFK9wlsBhs7Oz1yAECm-BXY2277yksEBRlrw62evh0RAvCPjgwVaPZd3s/s1600/botonCTA-HYERONIMUS-PRO%20(500%20x%20150%20px).png";
   const TABLERO_URL_HYERONIMUS =
     "https://hyeronimus.bibliaparacatolicos.com";
   const TABLERO_STORAGE_KEY = "scriptorium_alumno_sesion_v5";
@@ -20,6 +24,123 @@
     return String(str || "")
       .replace(/'/g, "&#39;")
       .replace(/"/g, "&quot;");
+  }
+
+  function inyectarEstilosTablero() {
+    if (document.getElementById("tablero-modulo-estilos")) return;
+    const style = document.createElement("style");
+    style.id = "tablero-modulo-estilos";
+    style.textContent = `
+      #view-tablero .section-head {
+        display: none;
+      }
+
+      .tablero-hero-box {
+        background: linear-gradient(180deg, #12241b 0%, #0b1610 100%);
+        border: 1px solid rgba(150, 112, 41, 0.38);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 18px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .tablero-banner-wrap {
+        width: 100%;
+        aspect-ratio: 1380 / 200;
+        max-height: 200px;
+        overflow: hidden;
+        border-bottom: 1px solid rgba(150, 112, 41, 0.28);
+        background: #07100b;
+      }
+
+      .tablero-banner-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .tablero-hero-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 20px;
+        padding: 16px 22px;
+      }
+
+      .tablero-hero-copy {
+        min-width: 0;
+      }
+
+      .tablero-hero-title {
+        margin: 0 0 4px;
+        font-size: 22px;
+        line-height: 1.25;
+        font-weight: 700;
+        color: var(--text-main, #f4f1ea);
+      }
+
+      .tablero-hero-sub {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--text-muted, #b8c2bb);
+      }
+
+      .tablero-cta-hyeronimus {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 16px;
+        border-radius: 7px;
+        overflow: hidden;
+        border: 1px solid rgba(207, 164, 73, 0.45);
+        background: #08120c;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        flex-shrink: 0;
+      }
+
+      .tablero-cta-hyeronimus:hover {
+        transform: translateY(-1px);
+        border-color: rgba(207, 164, 73, 0.9);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        text-decoration: none;
+      }
+
+      .tablero-cta-hyeronimus img {
+        height: 54px;
+        width: auto;
+        aspect-ratio: 500 / 150;
+        object-fit: cover;
+        display: block;
+      }
+
+      .tablero-btn-actualizar {
+        flex-shrink: 0;
+      }
+
+      @media (max-width: 900px) {
+        .tablero-hero-bar {
+          grid-template-columns: 1fr;
+          align-items: start;
+          gap: 14px;
+          padding: 16px;
+        }
+
+        .tablero-cta-hyeronimus {
+          margin-left: 0;
+        }
+
+        .tablero-cta-hyeronimus img {
+          height: 48px;
+        }
+
+        .tablero-btn-actualizar {
+          align-self: flex-end;
+        }
+      }
+    `;
+    document.head.appendChild(style);
   }
 
   function obtenerEstadoSesion() {
@@ -108,18 +229,79 @@
     return Math.round((hechas / clases.length) * 100);
   }
 
-  function actualizarEncabezadoTablero() {
+  function dispararActualizacionTablero() {
+    if (typeof actualizarContenidoDesdeBackend === "function") {
+      actualizarContenidoDesdeBackend();
+    } else {
+      renderTableroModulo();
+    }
+  }
+
+  function asegurarBoxSuperiorTablero() {
+    inyectarEstilosTablero();
     const vista = document.getElementById("view-tablero");
-    if (!vista) return;
-    const h2 = vista.querySelector(".section-head h2");
-    if (!h2) return;
+    if (!vista) return null;
 
     const est = obtenerEstadoSesion();
-    if (est && est.autenticado && est.nombre) {
-      h2.textContent = `Tablero de ${est.nombre}`;
-    } else {
-      h2.textContent = "Tablero";
+    const tituloTexto =
+      est && est.autenticado && est.nombre
+        ? `Tablero de ${est.nombre}`
+        : "Tablero";
+    const subtituloTexto =
+      "Este es tu espacio de trabajo con la Biblia: estudiar, orar y vivir la Palabra de Dios.";
+
+    let box = document.getElementById("tablero-hero-box");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "tablero-hero-box";
+      box.className = "tablero-hero-box";
+      box.innerHTML = `
+        <div class="tablero-banner-wrap">
+          <img
+            src="${escaparAttr(TABLERO_BANNER_URL)}"
+            alt="Banner del Tablero — Scriptorium"
+          />
+        </div>
+        <div class="tablero-hero-bar">
+          <div class="tablero-hero-copy">
+            <h2 class="tablero-hero-title" id="tablero-hero-titulo">${escaparHtml(tituloTexto)}</h2>
+            <p class="tablero-hero-sub" id="tablero-hero-subtitulo">${escaparHtml(subtituloTexto)}</p>
+          </div>
+          <a
+            class="tablero-cta-hyeronimus"
+            href="${escaparAttr(TABLERO_URL_HYERONIMUS)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir Hyeronimus PRO"
+          >
+            <img
+              src="${escaparAttr(TABLERO_CTA_HYERONIMUS_IMG)}"
+              alt="Hyeronimus PRO"
+            />
+          </a>
+          <button
+            type="button"
+            class="btn btn-outline tablero-btn-actualizar"
+            id="tablero-btn-actualizar-box"
+          >
+            Actualizar
+          </button>
+        </div>
+      `;
+      vista.insertBefore(box, vista.firstChild);
+
+      const btnAct = document.getElementById("tablero-btn-actualizar-box");
+      if (btnAct) {
+        btnAct.addEventListener("click", dispararActualizacionTablero);
+      }
     }
+
+    const tituloEl = document.getElementById("tablero-hero-titulo");
+    const subtituloEl = document.getElementById("tablero-hero-subtitulo");
+    if (tituloEl) tituloEl.textContent = tituloTexto;
+    if (subtituloEl) subtituloEl.textContent = subtituloTexto;
+
+    return box;
   }
 
   function renderizarTarjetaPrograma(prog) {
@@ -186,7 +368,7 @@
   }
 
   function renderTableroModulo() {
-    actualizarEncabezadoTablero();
+    asegurarBoxSuperiorTablero();
 
     const grid = document.getElementById("tablero-cursos-grid");
     if (!grid) return;
@@ -242,4 +424,10 @@
 
   window.filtrarTablero = filtrarTableroModulo;
   window.renderTablero = renderTableroModulo;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", asegurarBoxSuperiorTablero);
+  } else {
+    asegurarBoxSuperiorTablero();
+  }
 })();
