@@ -13,12 +13,12 @@
   const TABLERO_STORAGE_KEY = "scriptorium_alumno_sesion_v5";
 
   // Orden oficial según Config_Rutas_Mochila columna B
-  const ORDEN_TIPOS_RUTA = [
-    "entrenamiento",
-    "campamento",
-    "ruta biblica",
-    "herramienta",
-    "evento"
+  const TIPOS_OFICIALES = [
+    { id: "ENTRENAMIENTO", etiqueta: "Entrenamiento", clave: "entrenamiento" },
+    { id: "CAMPAMENTO", etiqueta: "Campamento", clave: "campamento" },
+    { id: "RUTA_BIBLICA", etiqueta: "Ruta Biblica", clave: "ruta biblica" },
+    { id: "HERRAMIENTA", etiqueta: "Herramienta", clave: "herramienta" },
+    { id: "EVENTO", etiqueta: "Evento", clave: "evento" }
   ];
 
   function escaparHtml(str) {
@@ -36,33 +36,25 @@
   }
 
   function normalizarClaveTipo(tipo) {
-    return String(tipo || "")
+    const limpio = String(tipo || "")
       .trim()
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/_/g, " ")
       .replace(/\s+/g, " ");
+
+    if (limpio === "entrenamientos") return "entrenamiento";
+    if (limpio === "campamentos") return "campamento";
+    if (limpio === "rutas biblicas" || limpio === "ruta biblica") return "ruta biblica";
+    if (limpio === "herramientas") return "herramienta";
+    if (limpio === "eventos") return "evento";
+    return limpio;
   }
 
   function obtenerPrioridadTipo(tipo) {
     const clave = normalizarClaveTipo(tipo);
-    if (clave === "ruta biblica" || clave === "rutas biblicas" || clave === "ruta bíblica") {
-      return ORDEN_TIPOS_RUTA.indexOf("ruta biblica");
-    }
-    if (clave === "entrenamientos") {
-      return ORDEN_TIPOS_RUTA.indexOf("entrenamiento");
-    }
-    if (clave === "campamentos") {
-      return ORDEN_TIPOS_RUTA.indexOf("campamento");
-    }
-    if (clave === "herramientas") {
-      return ORDEN_TIPOS_RUTA.indexOf("herramienta");
-    }
-    if (clave === "eventos") {
-      return ORDEN_TIPOS_RUTA.indexOf("evento");
-    }
-    const idx = ORDEN_TIPOS_RUTA.indexOf(clave);
+    const idx = TIPOS_OFICIALES.findIndex((t) => t.clave === clave);
     return idx === -1 ? 999 : idx;
   }
 
@@ -102,7 +94,7 @@
 
       .tablero-hero-bar {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         align-items: center;
         gap: 20px;
         padding: 16px 22px;
@@ -127,17 +119,23 @@
         color: var(--text-muted, #b8c2bb);
       }
 
+      .tablero-hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
       .tablero-cta-hyeronimus {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        margin-left: 16px;
         border-radius: 7px;
         overflow: hidden;
         border: 1px solid rgba(207, 164, 73, 0.45);
         background: #08120c;
         transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-        flex-shrink: 0;
       }
 
       .tablero-cta-hyeronimus:hover {
@@ -156,7 +154,16 @@
       }
 
       .tablero-btn-actualizar {
-        flex-shrink: 0;
+        padding: 5px 12px;
+        font-size: 12px;
+        line-height: 1.2;
+      }
+
+      .tablero-filtros-barra {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
       }
 
       @media (max-width: 900px) {
@@ -167,16 +174,15 @@
           padding: 16px;
         }
 
-        .tablero-cta-hyeronimus {
-          margin-left: 0;
+        .tablero-hero-actions {
+          width: 100%;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
         }
 
         .tablero-cta-hyeronimus img {
-          height: 48px;
-        }
-
-        .tablero-btn-actualizar {
-          align-self: flex-end;
+          height: 46px;
         }
       }
     `;
@@ -227,7 +233,6 @@
     return lista.map((x) => String(x || "").trim().toLowerCase()).filter(Boolean);
   }
 
-  // Cualquier compra en Scriptorium habilita el uso de Hyeronimus PRO para el alumno autenticado
   function tienePaseHyeronimusPro() {
     const est = obtenerEstadoSesion();
     if (!est || !est.autenticado) return false;
@@ -300,6 +305,33 @@
     }
   }
 
+  function renderizarFiltrosOficiales(filtroActivo) {
+    const contenedor = document.getElementById("tablero-filtros");
+    if (!contenedor) return;
+
+    contenedor.className = "tablero-filtros-barra";
+    const items = [
+      { id: "todos", etiqueta: "Todos" },
+      ...TIPOS_OFICIALES.map((t) => ({ id: t.id, etiqueta: t.etiqueta }))
+    ];
+
+    contenedor.innerHTML = items
+      .map((item) => {
+        const activeClass = filtroActivo === item.id ? " active" : "";
+        return `
+          <button
+            type="button"
+            class="filter-btn${activeClass}"
+            data-filter="${escaparAttr(item.id)}"
+            onclick="filtrarTablero('${escaparAttr(item.id)}')"
+          >
+            ${escaparHtml(item.etiqueta)}
+          </button>
+        `;
+      })
+      .join("");
+  }
+
   function asegurarBoxSuperiorTablero() {
     inyectarEstilosTablero();
     const vista = document.getElementById("view-tablero");
@@ -331,26 +363,28 @@
             <h2 class="tablero-hero-title" id="tablero-hero-titulo">${escaparHtml(tituloTexto)}</h2>
             <p class="tablero-hero-sub" id="tablero-hero-subtitulo">${escaparHtml(subtituloTexto)}</p>
           </div>
-          <a
-            id="tablero-cta-hyeronimus-link"
-            class="tablero-cta-hyeronimus"
-            href="${escaparAttr(urlHyeronimus)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Abrir Hyeronimus PRO"
-          >
-            <img
-              src="${escaparAttr(TABLERO_CTA_HYERONIMUS_IMG)}"
-              alt="Hyeronimus PRO"
-            />
-          </a>
-          <button
-            type="button"
-            class="btn btn-outline tablero-btn-actualizar"
-            id="tablero-btn-actualizar-box"
-          >
-            Actualizar
-          </button>
+          <div class="tablero-hero-actions">
+            <a
+              id="tablero-cta-hyeronimus-link"
+              class="tablero-cta-hyeronimus"
+              href="${escaparAttr(urlHyeronimus)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir Hyeronimus PRO"
+            >
+              <img
+                src="${escaparAttr(TABLERO_CTA_HYERONIMUS_IMG)}"
+                alt="Hyeronimus PRO"
+              />
+            </a>
+            <button
+              type="button"
+              class="btn btn-outline tablero-btn-actualizar"
+              id="tablero-btn-actualizar-box"
+            >
+              Actualizar
+            </button>
+          </div>
         </div>
       `;
       vista.insertBefore(box, vista.firstChild);
@@ -374,7 +408,12 @@
   function renderizarTarjetaPrograma(prog) {
     const pct = obtenerPorcentaje(prog);
     const caratula = prog.urlCaratula || TABLERO_DEFAULT_CARATULA;
-    const etiquetaTipo = prog.tipoRuta || "Programa";
+    const tipoOficial = TIPOS_OFICIALES.find(
+      (t) => t.clave === normalizarClaveTipo(prog.tipoRuta)
+    );
+    const etiquetaTipo = tipoOficial
+      ? tipoOficial.etiqueta
+      : prog.tipoRuta || "Programa";
 
     return `
       <article class="course-card">
@@ -404,24 +443,17 @@
     `;
   }
 
-  function renderizarAvisoHerramientaPro() {
-    const urlHyeronimus = construirUrlHyeronimusConSesion();
+  function renderizarAvisoSinRubro(filtro) {
+    const def = TIPOS_OFICIALES.find((t) => t.id === filtro);
+    const nombreRubro = def ? def.etiqueta.toLowerCase() : "este rubro";
     return `
       <div class="empty-note">
-        <div style="color:var(--gold-bright);font-weight:700;margin-bottom:6px;">
-          Hyeronimus PRO habilitado en tu cuenta
+        <div style="margin-bottom:6px;">
+          No tienes ${escaparHtml(nombreRubro)}s activos en tu cuenta.
         </div>
-        <div style="margin-bottom:12px;">
-          Tu compra en Scriptorium habilita el uso de <strong>Hyeronimus PRO</strong>. Aún no tienes entrenamientos ni rutas de estudio asignados en este Tablero.
+        <div style="font-size:12.5px;color:var(--text-muted,#b8c2bb);">
+          Pronto podrás explorar todas las experiencias formativas disponibles desde el Mapa.
         </div>
-        <a
-          class="btn btn-gold"
-          href="${escaparAttr(urlHyeronimus)}"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ir a Hyeronimus PRO
-        </a>
       </div>
     `;
   }
@@ -439,16 +471,15 @@
   function renderTableroModulo() {
     asegurarBoxSuperiorTablero();
 
-    const grid = document.getElementById("tablero-cursos-grid");
-    if (!grid) return;
-
     const est = obtenerEstadoSesion();
     const cat = obtenerCatalogoActual();
     const filtro = (est && est.filtroTablero) || "todos";
 
-    document.querySelectorAll("#tablero-filtros .filter-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.filter === filtro);
-    });
+    // Botones visibles para el alumno autenticado aunque no tenga compras en un rubro
+    renderizarFiltrosOficiales(filtro);
+
+    const grid = document.getElementById("tablero-cursos-grid");
+    if (!grid) return;
 
     // Regla estricta: nunca funciona sin sesión iniciada
     if (!est || !est.autenticado) {
@@ -467,14 +498,13 @@
       return;
     }
 
-    const programas = obtenerListaHabilitada()
+    const habilitados = obtenerListaHabilitada();
+    const programas = habilitados
       .filter((prog) => {
         if (filtro === "todos") return true;
-        const claveTipo = normalizarClaveTipo(prog.tipoRuta);
-        if (filtro === "ENTRENAMIENTO") {
-          return claveTipo === "entrenamiento" || claveTipo === "entrenamientos";
-        }
-        return claveTipo !== "entrenamiento" && claveTipo !== "entrenamientos";
+        const claveProg = normalizarClaveTipo(prog.tipoRuta);
+        const defFiltro = TIPOS_OFICIALES.find((t) => t.id === filtro);
+        return defFiltro ? claveProg === defFiltro.clave : true;
       })
       .sort((a, b) => {
         const pa = obtenerPrioridadTipo(a.tipoRuta);
@@ -487,12 +517,10 @@
       });
 
     if (programas.length === 0) {
-      if (tienePaseHyeronimusPro() && filtro !== "ENTRENAMIENTO") {
-        grid.innerHTML = renderizarAvisoHerramientaPro();
-      } else if (filtro === "ENTRENAMIENTO") {
-        grid.innerHTML = `<div class="empty-note">No tienes entrenamientos activos en tu cuenta.</div>`;
-      } else if (filtro === "RUTA_BIBLICA") {
-        grid.innerHTML = `<div class="empty-note">No tienes rutas bíblicas activas en tu cuenta.</div>`;
+      if (filtro !== "todos") {
+        grid.innerHTML = renderizarAvisoSinRubro(filtro);
+      } else if (tienePaseHyeronimusPro()) {
+        grid.innerHTML = `<div class="empty-note">Tu cuenta tiene pase a <strong>Hyeronimus PRO</strong>. Aún no tienes programas asignados en este Tablero.</div>`;
       } else {
         grid.innerHTML = `<div class="empty-note">Aún no tienes cursos o rutas habilitados en tu Tablero.</div>`;
       }
