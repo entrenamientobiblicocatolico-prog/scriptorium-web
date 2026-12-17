@@ -608,6 +608,36 @@
       cursor: not-allowed;
     }
 
+    .compra-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .compra-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .compra-card-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .compra-card-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* VISTAS SECUNDARIAS */
     .section-head {
       display: flex;
@@ -1308,6 +1338,13 @@
 
     const STORAGE_KEY = "scriptorium_alumno_sesion_v5";
 
+    const NOMBRES_PLANES = {
+      mensual: "Mensual",
+      trimestral: "Trimestral (10% OFF)",
+      semestral: "Semestral (15% OFF)",
+      anual: "Anual (20% OFF)"
+    };
+
     let CATALOGO = {
       cargando: true,
       programas: [],
@@ -1322,6 +1359,11 @@
       correo: "",
       pin: "",
       cursosComprados: [],
+      suscripcionesProductos: [],
+      planActual: "",
+      fechaInicioSuscripcion: "",
+      fechaVencimiento: "",
+      estadoSuscripcion: "",
       filtroTablero: "todos",
       xpAcumulados: 0,
       clasesCompletadas: {},
@@ -1342,6 +1384,7 @@
             ...parsed,
             autenticado: Boolean(parsed.autenticado && parsed.correo && parsed.pin),
             cursosComprados: Array.isArray(parsed.cursosComprados) ? parsed.cursosComprados : [],
+            suscripcionesProductos: Array.isArray(parsed.suscripcionesProductos) ? parsed.suscripcionesProductos : [],
             clasesCompletadas: parsed.clasesCompletadas || {},
             avancePorClase: parsed.avancePorClase || {},
             modulosPremiados: parsed.modulosPremiados || {}
@@ -1449,6 +1492,11 @@
           estado.correo = al.email || email.toLowerCase();
           estado.pin = pin;
           estado.cursosComprados = Array.isArray(al.cursos_comprados) ? al.cursos_comprados : [];
+          estado.suscripcionesProductos = Array.isArray(al.suscripciones_productos) ? al.suscripciones_productos : [];
+          estado.planActual = al.plan_actual || "";
+          estado.fechaInicioSuscripcion = al.fecha_inicio_suscripcion || "";
+          estado.fechaVencimiento = al.fecha_vencimiento || "";
+          estado.estadoSuscripcion = al.estado_suscripcion || "";
           estado.xpAcumulados = Number(al.xp_acumulados || 0);
           estado.clasesCompletadas = completadasMap;
           guardarEstado();
@@ -1495,6 +1543,11 @@
       estado.correo = "";
       estado.pin = "";
       estado.cursosComprados = [];
+      estado.suscripcionesProductos = [];
+      estado.planActual = "";
+      estado.fechaInicioSuscripcion = "";
+      estado.fechaVencimiento = "";
+      estado.estadoSuscripcion = "";
       estado.clasesCompletadas = {};
       estado.avancePorClase = {};
       estado.modulosPremiados = {};
@@ -1536,6 +1589,9 @@
       }
       if (document.getElementById("view-dag").classList.contains("active")) {
         renderDag(estado.cursoActualId);
+      }
+      if (document.getElementById("view-cuenta").classList.contains("active")) {
+        renderCuenta();
       }
     }
 
@@ -2045,6 +2101,54 @@
       renderCuenta();
     }
 
+    function obtenerTituloOficialProducto(codigoProducto) {
+      const codNorm = String(codigoProducto || "").trim().toLowerCase();
+      if (!codNorm || codNorm === "hyeronimus_pro") {
+        return "Hyeronimus PRO";
+      }
+      const prog = (CATALOGO.programas || []).find(
+        (p) => String(p.codigoRuta || "").trim().toLowerCase() === codNorm
+      );
+      if (prog && prog.tituloOficial) {
+        return String(prog.tituloOficial).trim();
+      }
+      return "Programa formativo";
+    }
+
+    function formatearFechaSuscripcion(valorFecha) {
+      if (!valorFecha) return "—";
+      const dt = new Date(valorFecha);
+      if (isNaN(dt.getTime())) return String(valorFecha);
+      return dt.toLocaleDateString("es-PE", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    function formatearEstadoSuscripcion(estadoRaw, fechaVencRaw) {
+      let norm = String(estadoRaw || "").trim().toLowerCase();
+      if (fechaVencRaw) {
+        const dtVenc = new Date(fechaVencRaw);
+        if (!isNaN(dtVenc.getTime())) {
+          const ahora = new Date();
+          const dias = Math.ceil((dtVenc.getTime() - ahora.getTime()) / (1000 * 60 * 60 * 24));
+          if (dias < 0) norm = "vencida";
+          else if (dias <= 7) norm = "por_vencer";
+          else if (!norm) norm = "activa";
+        }
+      }
+      if (norm === "vencida") return { texto: "Vencida", color: "#f39c9c" };
+      if (norm === "por_vencer") return { texto: "Por vencer", color: "#cfa449" };
+      return { texto: "Activa", color: "#7be0a6" };
+    }
+
+    function formatearNombrePlan(planCod, planNombre) {
+      if (planNombre) return String(planNombre).trim();
+      const cod = String(planCod || "").trim().toLowerCase();
+      return NOMBRES_PLANES[cod] || "Plan activo";
+    }
+
     function renderCuenta() {
       refrescarUsuarioUI();
       document.querySelectorAll(".admin-nav-btn").forEach((b) => {
@@ -2078,36 +2182,77 @@
       }
 
       if (tabCuentaActiva === "compras") {
-        const progList = obtenerProgramasHabilitados();
-        const tienePro = (estado.cursosComprados || []).map((x) => String(x).toLowerCase()).includes("hyeronimus_pro");
+        if (!estado.autenticado) {
+          panel.innerHTML = `
+            <h3 class="admin-panel-title">Compras</h3>
+            <p class="admin-panel-sub">Cursos, rutas y herramientas habilitados en tu cuenta.</p>
+            <div class="empty-note">Inicia sesión con tu correo y PIN para consultar tus suscripciones y vigencias.</div>
+          `;
+          return;
+        }
+
+        const listaSuscripciones = Array.isArray(estado.suscripcionesProductos)
+          ? estado.suscripcionesProductos.slice()
+          : [];
+
+        const cursosArr = Array.isArray(estado.cursosComprados)
+          ? estado.cursosComprados
+          : [];
+
+        cursosArr.forEach((codRaw) => {
+          const codNorm = String(codRaw || "").trim().toLowerCase();
+          if (!codNorm || codNorm === "todos") return;
+          const yaExiste = listaSuscripciones.some(
+            (s) => String(s.codigo_producto || "").trim().toLowerCase() === codNorm
+          );
+          if (!yaExiste) {
+            listaSuscripciones.push({
+              codigo_producto: codNorm,
+              plan_actual: estado.planActual || "",
+              plan_nombre: "",
+              fecha_inicio: estado.fechaInicioSuscripcion || "",
+              fecha_vencimiento: estado.fechaVencimiento || "",
+              estado: estado.estadoSuscripcion || "activa"
+            });
+          }
+        });
+
         panel.innerHTML = `
           <h3 class="admin-panel-title">Compras</h3>
           <p class="admin-panel-sub">Cursos, rutas y herramientas habilitados en tu cuenta.</p>
           ${
-            tienePro
-              ? `<div class="admin-field-box">
-                  <div class="admin-field-info">
-                    <strong>Hyeronimus PRO</strong>
-                    <span>Consultorio exegético</span>
-                  </div>
-                  <a class="btn btn-outline" href="${URL_HYERONIMUS_PRO}" target="_blank" rel="noopener noreferrer">Abrir</a>
-                </div>`
-              : ""
-          }
-          ${
-            progList.length === 0 && !tienePro
+            listaSuscripciones.length === 0
               ? `<div class="empty-note">Aún no hay programas habilitados para mostrar.</div>`
-              : progList
-                  .map(
-                    (p) => `
-                  <div class="admin-field-box">
-                    <div class="admin-field-info">
-                      <strong>${escapeHtml(p.tituloOficial)}</strong>
-                      <span>${escapeHtml(p.tipoRuta)}</span>
-                    </div>
-                    <button type="button" class="btn btn-outline" onclick="navegarA('curso-home', { codigoRuta: '${escapeAttr(p.codigoRuta)}' })">Abrir</button>
-                  </div>`
-                  )
+              : listaSuscripciones
+                  .map((item) => {
+                    const codProd = String(item.codigo_producto || "hyeronimus_pro").trim().toLowerCase();
+                    const tituloOficial = obtenerTituloOficialProducto(codProd);
+                    const planTexto = formatearNombrePlan(item.plan_actual, item.plan_nombre);
+                    const inicioTexto = formatearFechaSuscripcion(item.fecha_inicio);
+                    const vencTexto = formatearFechaSuscripcion(item.fecha_vencimiento);
+                    const estadoInfo = formatearEstadoSuscripcion(item.estado, item.fecha_vencimiento);
+                    const planParam = encodeURIComponent(String(item.plan_actual || "mensual").trim().toLowerCase());
+                    const emailParam = encodeURIComponent(estado.correo || "");
+                    const urlRenovar = `https://scriptorium.bibliaparacatolicos.com/inscripcion?email=${emailParam}&plan=${planParam}`;
+
+                    return `
+                      <div class="compra-card">
+                        <div class="compra-card-top">
+                          <strong style="font-size:15px;color:var(--text-main);">${escapeHtml(tituloOficial)}</strong>
+                          <span style="font-size:12px;font-weight:700;color:${estadoInfo.color};">${escapeHtml(estadoInfo.texto)}</span>
+                        </div>
+                        <div class="compra-card-meta">
+                          <div><strong>Plan actual:</strong> ${escapeHtml(planTexto)}</div>
+                          <div><strong>Fecha de inicio:</strong> ${escapeHtml(inicioTexto)}</div>
+                          <div><strong>Fecha de vencimiento:</strong> ${escapeHtml(vencTexto)}</div>
+                        </div>
+                        <div class="compra-card-actions">
+                          <a class="btn btn-gold" href="${escapeAttr(urlRenovar)}">Renovar suscripción</a>
+                          <a class="btn btn-outline" href="${URL_HYERONIMUS_PRO}/pro" target="_blank" rel="noopener noreferrer">Ver planes</a>
+                        </div>
+                      </div>
+                    `;
+                  })
                   .join("")
           }
         `;
