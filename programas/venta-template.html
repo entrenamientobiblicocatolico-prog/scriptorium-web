@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Explora la Biblia con Hyeronimus PRO desde Scriptorium — Biblia para Católicos</title>
+  <link
+    rel="icon"
+    type="image/png"
+    href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQE_blX945JiVKR9DoOw_umxRBnmlH9dJG7bRi7gJOKN_6Ecgp477PieU3KSBNuoTrjZV7eCpBVIvusaVtjRIdFEi6_eims8zMUoDz4l1C7DVeeRfEIt5KS1H9Qa43yLzOEglOw7HTIrQAVJsOpCFHr1PwwusBV5lZeAw2SKsxwkhpPMqWCnzKsTij39k/s1600/Logo%20miniatura%20-%20Biblia%20para%20catolicos.png"
+  />
+  <style>
+    :root {
+      --bg-base: #050b07;
+      --bg-surface: #0b1610;
+      --bg-card: #112219;
+      --bg-deep: #001e0e;
+      --text-main: #f4f1ea;
+      --text-muted: #b8c2bb;
+      --gold: #967029;
+      --gold-bright: #cfa449;
+      --border-subtle: rgba(150, 112, 41, 0.35);
+      --border-strong: rgba(207, 164, 73, 0.72);
+      --font-ui: "Aptos", "Aptos Display", "Aptos Narrow", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: var(--gold-bright); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-main);
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-logo-img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 14px; letter-spacing: 0.14em; font-weight: 700; }
+    .brand-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .course-banner-wrap {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      margin-bottom: 20px;
+    }
+
+    .course-banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 740px;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .payment-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .payment-region {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .payment-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--text-main);
+    }
+
+    .payment-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #08100b;
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); text-decoration: none; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card);
+      text-decoration: none;
+    }
+
+    .peru-extra {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .link-inline-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--gold-bright);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .benefits-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+    }
+
+    .benefits-card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--gold-bright);
+    }
+
+    .benefits-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .benefits-list li { margin-bottom: 8px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .plan-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .plan-row {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .plan-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .scotia-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .scotia-logo {
+      height: 20px;
+      width: auto;
+      display: block;
+    }
+
+    .popup-notice {
+      font-size: 12.5px;
+      color: var(--gold-bright);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 800px) {
+      .payment-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://scriptorium.bibliaparacatolicos.com/">
+        <img
+          class="brand-logo-img"
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQE_blX945JiVKR9DoOw_umxRBnmlH9dJG7bRi7gJOKN_6Ecgp477PieU3KSBNuoTrjZV7eCpBVIvusaVtjRIdFEi6_eims8zMUoDz4l1C7DVeeRfEIt5KS1H9Qa43yLzOEglOw7HTIrQAVJsOpCFHr1PwwusBV5lZeAw2SKsxwkhpPMqWCnzKsTij39k/s1600/Logo%20miniatura%20-%20Biblia%20para%20catolicos.png"
+          alt="Logo Biblia para Católicos"
+        />
+        <div>
+          <div class="brand-title">SCRIPTORIUM</div>
+          <div class="brand-sub">BIBLIA PARA CATÓLICOS</div>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="course-banner-wrap">
+      <img
+        id="venta-banner-img"
+        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvzF55ZbtEb1zHinFtEemTHZhiuIaVfTqPFUlRGr2EBhskOL4FZBTnJGklo932dsuz9Qz8d0r0XwUQP1phCgHrctcp0Sql75tUa6xSOJk9EZYpMQt8BiOlDnZ2iqMNZVVYILM5CoTzpcowpmpB2XXLWGJvAPRssph_Yw0lSIVTB3b5vPrxQKu54ufwHVE/s1600/banner%20-%20SCRIPTORIUM%20(1380%20x%20400%20px).png"
+        alt="Banner del programa"
+      />
+    </div>
+
+    <section class="hero-card">
+      <div class="eyebrow" id="venta-eyebrow">SCRIPTORIUM · HYERONIMUS PRO</div>
+      <h1 id="venta-titulo">Explora la Biblia con Hyeronimus PRO desde Scriptorium</h1>
+      <p class="hero-sub" id="venta-subtitulo">
+        Estudio bíblico católico con método, orden y fidelidad a la Iglesia, integrado con el Campus Virtual Scriptorium.
+      </p>
+    </section>
+
+    <section class="payment-grid">
+      <article class="payment-box">
+        <div>
+          <div class="payment-region">Pago Internacional (fuera de Perú)</div>
+          <h2 class="payment-title">Elige tu plan</h2>
+          <p class="payment-desc">Acceso internacional con pago en dólares estadounidenses.</p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-gold" onclick="abrirModal('modal-internacional')">Elige tu plan</button>
+        </div>
+      </article>
+
+      <article class="payment-box">
+        <div>
+          <div class="payment-region">Alumnos en Perú 🇵🇪</div>
+          <h2 class="payment-title">Elige tu plan</h2>
+          <p class="payment-desc">Modalidades en soles para alumnos residentes en el Perú.</p>
+          <div class="peru-extra">
+            Pago por Tarjeta de Crédito: <button type="button" class="link-inline-btn" onclick="abrirModal('modal-peru-tarjeta')">Marca aquí</button>
+          </div>
+        </div>
+        <div>
+          <button type="button" class="btn btn-gold" onclick="abrirModal('modal-peru-banco')">Elige tu plan</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="benefits-card">
+      <h2 id="venta-beneficios-titulo">Beneficios de Hyeronimus PRO</h2>
+      <ul class="benefits-list" id="venta-beneficios-lista">
+        <li><strong>Estudio exegético:</strong> fichas de estudio y recursos complementarios por perícopa.</li>
+        <li><strong>Lectio divina:</strong> acompañamiento para la oración personal y la vida cristiana.</li>
+        <li><strong>Guía para la vivencia de la Palabra, personal y comunitaria:</strong> orientación práctica para llevar el pasaje a la vida diaria y comunitaria.</li>
+        <li><strong>Comentario resumido del texto bíblico:</strong> síntesis clara y fiel del pasaje.</li>
+        <li><strong>Acceso al Campus Virtual Scriptorium:</strong> cursos de entrenamiento para el estudio bíblico, rutas de estudio, eventos y recursos complementarios.</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 SCRIPTORIUM — Biblia para Católicos</span>
+    </footer>
+  </main>
+
+  <div id="modal-internacional" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tit-intl">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="tit-intl">Pago Internacional (fuera de Perú) — Elige tu plan</h3>
+        <button type="button" class="modal-close" onclick="cerrarModal('modal-internacional')">✕</button>
+      </div>
+      <div class="plan-rows" id="lista-planes-intl"></div>
+      <div class="popup-notice" id="aviso-intl">Tras aprobarse el pago, recibirás tu enlace personalizado.</div>
+    </div>
+  </div>
+
+  <div id="modal-peru-banco" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tit-peru-banco">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="tit-peru-banco">Alumnos en Perú 🇵🇪 — Elige tu plan</h3>
+        <button type="button" class="modal-close" onclick="cerrarModal('modal-peru-banco')">✕</button>
+      </div>
+      <div class="scotia-box">
+        <img
+          class="scotia-logo"
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgimiqS4E_TvWRK6SqwgJAds37XKhPF7veSvcAuHBukYpBHtFM6s7SX1k6KEMHg781Z2W8FI3hRuJ3-S7BuT2a0BVwykJ64lDj8HnzaamDc4Kh84Cdb9-OKXmniWD1yesUPt_8jVvwIubET70FUOCqbjzGqlkEh84ceRHwuewIhh72fbIYDcijqBaF276s/s1600/logo-scotia.png"
+          alt="Scotiabank"
+        />
+        <a id="link-scotiabank" class="btn btn-outline" href="pago-peru.html">Datos de Scotiabank</a>
+      </div>
+      <div class="plan-rows" id="lista-planes-peru-banco"></div>
+      <div class="popup-notice" id="aviso-peru-banco">Tras aprobarse el pago, recibirás tu enlace personalizado.</div>
+    </div>
+  </div>
+
+  <div id="modal-peru-tarjeta" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tit-peru-tarjeta">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="tit-peru-tarjeta">Pago por Tarjeta de Crédito — Alumnos en Perú 🇵🇪</h3>
+        <button type="button" class="modal-close" onclick="cerrarModal('modal-peru-tarjeta')">✕</button>
+      </div>
+      <div class="plan-rows" id="lista-planes-peru-tarjeta"></div>
+      <div class="popup-notice" id="aviso-peru-tarjeta">Tras aprobarse el pago, recibirás tu enlace personalizado.</div>
+    </div>
+  </div>
+
+  <script>
+    const URL_WORKER_GUARDIAN = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
+
+    const VENTA_TEMPLATE_CONFIG = {
+      codigoProductoDefault: "hyeronimus_pro",
+      eyebrow: "SCRIPTORIUM · HYERONIMUS PRO",
+      titulo: "Explora la Biblia con Hyeronimus PRO desde Scriptorium",
+      subtitulo: "Estudio bíblico católico con método, orden y fidelidad a la Iglesia, integrado con el Campus Virtual Scriptorium.",
+      urlBanner: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhvzF55ZbtEb1zHinFtEemTHZhiuIaVfTqPFUlRGr2EBhskOL4FZBTnJGklo932dsuz9Qz8d0r0XwUQP1phCgHrctcp0Sql75tUa6xSOJk9EZYpMQt8BiOlDnZ2iqMNZVVYILM5CoTzpcowpmpB2XXLWGJvAPRssph_Yw0lSIVTB3b5vPrxQKu54ufwHVE/s1600/banner%20-%20SCRIPTORIUM%20(1380%20x%20400%20px).png",
+      colorFondo: "#050b07",
+      urlPagoPeruBanco: "pago-peru.html",
+      avisoPostPago: "Tras aprobarse el pago, recibirás tu enlace personalizado.",
+      planes: [
+        {
+          codigo: "mensual",
+          nombre: "Mensual",
+          precioUsd: "USD 7,97",
+          linkUsd: "https://pay.kiwify.com/dNCc7uL",
+          precioPen: "S/. 28,00",
+          linkPenTarjeta: "https://pay.kiwify.com/dNCc7uL"
+        },
+        {
+          codigo: "trimestral",
+          nombre: "Trimestral (10% OFF)",
+          precioUsd: "USD 21,51",
+          linkUsd: "https://pay.kiwify.com/u9ytYfx",
+          precioPen: "S/. 75,00",
+          linkPenTarjeta: "https://pay.kiwify.com/u9ytYfx"
+        },
+        {
+          codigo: "semestral",
+          nombre: "Semestral (15% OFF)",
+          precioUsd: "USD 40,64",
+          linkUsd: "https://pay.kiwify.com/If4Xb0L",
+          precioPen: "S/. 142,00",
+          linkPenTarjeta: "https://pay.kiwify.com/If4Xb0L"
+        },
+        {
+          codigo: "anual",
+          nombre: "Anual (20% OFF)",
+          precioUsd: "USD 76,51",
+          linkUsd: "https://pay.kiwify.com/tA5gipn",
+          precioPen: "S/. 266,00",
+          linkPenTarjeta: "https://pay.kiwify.com/tA5gipn"
+        }
+      ]
+    };
+
+    function normalizarHex(hex) {
+      const limpio = String(hex || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(limpio)) return limpio;
+      if (/^#[0-9a-fA-F]{3}$/.test(limpio)) {
+        return "#" + limpio[1] + limpio[1] + limpio[2] + limpio[2] + limpio[3] + limpio[3];
+      }
+      return VENTA_TEMPLATE_CONFIG.colorFondo;
+    }
+
+    function ajustarTonoHex(hex, delta) {
+      const base = normalizarHex(hex).slice(1);
+      const canales = [0, 2, 4].map((pos) => {
+        const v = parseInt(base.slice(pos, pos + 2), 16);
+        return Math.max(0, Math.min(255, v + delta));
+      });
+      return "#" + canales.map((n) => n.toString(16).padStart(2, "0")).join("");
+    }
+
+    function esColorClaro(hex) {
+      const base = normalizarHex(hex).slice(1);
+      const r = parseInt(base.slice(0, 2), 16);
+      const g = parseInt(base.slice(2, 4), 16);
+      const b = parseInt(base.slice(4, 6), 16);
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 150;
+    }
+
+    function aplicarTemaColor(colorFondo) {
+      const bgBase = normalizarHex(colorFondo);
+      const claro = esColorClaro(bgBase);
+      const root = document.documentElement.style;
+      root.setProperty("--bg-base", bgBase);
+      root.setProperty("--bg-surface", ajustarTonoHex(bgBase, claro ? -14 : 10));
+      root.setProperty("--bg-card", ajustarTonoHex(bgBase, claro ? -26 : 18));
+      root.setProperty("--bg-deep", ajustarTonoHex(bgBase, claro ? -38 : -6));
+      root.setProperty("--text-main", claro ? "#0e1712" : "#f4f1ea");
+      root.setProperty("--text-muted", claro ? "#3a4a41" : "#b8c2bb");
+    }
+
+    function splitPipe(val) {
+      return String(val || "")
+        .split("|")
+        .map((s) => s.trim());
+    }
+
+    function construirPlanesDesdePrograma(prog) {
+      if (!prog) return VENTA_TEMPLATE_CONFIG.planes;
+      const cods = String(prog.planesHabilitados || "")
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      const etiquetas = splitPipe(prog.etiquetasPlanes);
+      const preciosUsd = splitPipe(prog.preciosUsd);
+      const linksUsd = splitPipe(prog.linksPagoUsd);
+      const preciosPen = splitPipe(prog.preciosPen);
+      const linksPen = splitPipe(prog.linksPagoPenTarjeta);
+
+      if (cods.length === 0) return VENTA_TEMPLATE_CONFIG.planes;
+
+      return cods.map((cod, idx) => {
+        const base = VENTA_TEMPLATE_CONFIG.planes.find((p) => p.codigo === cod) || {};
+        const usdNum = preciosUsd[idx];
+        const penNum = preciosPen[idx];
+        return {
+          codigo: cod,
+          nombre: etiquetas[idx] || base.nombre || cod,
+          precioUsd: usdNum ? (usdNum.toUpperCase().startsWith("USD") ? usdNum : `USD ${usdNum}`) : (base.precioUsd || ""),
+          linkUsd: linksUsd[idx] || base.linkUsd || "#",
+          precioPen: penNum ? (penNum.startsWith("S/.") ? penNum : `S/. ${penNum}`) : (base.precioPen || ""),
+          linkPenTarjeta: linksPen[idx] || linksUsd[idx] || base.linkPenTarjeta || "#"
+        };
+      });
+    }
+
+    function renderizarPopups(cfg, planes) {
+      const intlEl = document.getElementById("lista-planes-intl");
+      const peruBancoEl = document.getElementById("lista-planes-peru-banco");
+      const peruTarjetaEl = document.getElementById("lista-planes-peru-tarjeta");
+      const linkScotia = document.getElementById("link-scotiabank");
+
+      if (linkScotia) {
+        linkScotia.href = cfg.urlPagoPeruBanco || "pago-peru.html";
+      }
+
+      ["aviso-intl", "aviso-peru-banco", "aviso-peru-tarjeta"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = cfg.avisoPostPago || VENTA_TEMPLATE_CONFIG.avisoPostPago;
+      });
+
+      intlEl.innerHTML = planes
+        .map(
+          (p) => `
+          <div class="plan-row">
+            <span class="plan-name">${escapeHtml(p.nombre)}</span>
+            <a class="btn btn-gold" href="${escapeAttr(p.linkUsd)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.precioUsd)}</a>
+          </div>
+        `
+        )
+        .join("");
+
+      peruBancoEl.innerHTML = planes
+        .map(
+          (p) => `
+          <div class="plan-row">
+            <span class="plan-name">${escapeHtml(p.nombre)}</span>
+            <a class="btn btn-gold" href="${escapeAttr(cfg.urlPagoPeruBanco || "pago-peru.html")}?plan=${encodeURIComponent(p.codigo)}">${escapeHtml(p.precioPen)}</a>
+          </div>
+        `
+        )
+        .join("");
+
+      peruTarjetaEl.innerHTML = planes
+        .map(
+          (p) => `
+          <div class="plan-row">
+            <span class="plan-name">${escapeHtml(p.nombre)}</span>
+            <a class="btn btn-gold" href="${escapeAttr(p.linkPenTarjeta)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.precioPen)}</a>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function aplicarConfiguracion(prog, overridesUrl = {}) {
+      const cfg = {
+        ...VENTA_TEMPLATE_CONFIG,
+        eyebrow: (prog && (prog.tipoRuta || prog.codigoRuta)) || VENTA_TEMPLATE_CONFIG.eyebrow,
+        titulo: (prog && (prog.tituloHeroVenta || prog.tituloOficial)) || VENTA_TEMPLATE_CONFIG.titulo,
+        subtitulo: (prog && (prog.subtituloVenta || prog.subtituloDescripcion)) || VENTA_TEMPLATE_CONFIG.subtitulo,
+        urlBanner: overridesUrl.banner || (prog && (prog.urlBannerVenta || prog.urlBanner)) || VENTA_TEMPLATE_CONFIG.urlBanner,
+        colorFondo: overridesUrl.bg || (prog && (prog.colorFondoVenta || prog.colorFondo)) || VENTA_TEMPLATE_CONFIG.colorFondo,
+        urlPagoPeruBanco: (prog && prog.urlPagoPeruBanco) || VENTA_TEMPLATE_CONFIG.urlPagoPeruBanco,
+        avisoPostPago: (prog && prog.avisoPostPago) || VENTA_TEMPLATE_CONFIG.avisoPostPago
+      };
+
+      aplicarTemaColor(cfg.colorFondo);
+      document.title = `${cfg.titulo} — Biblia para Católicos`;
+      document.getElementById("venta-eyebrow").textContent = cfg.eyebrow;
+      document.getElementById("venta-titulo").textContent = cfg.titulo;
+      document.getElementById("venta-subtitulo").textContent = cfg.subtitulo;
+      const bannerImg = document.getElementById("venta-banner-img");
+      if (bannerImg && cfg.urlBanner) {
+        bannerImg.src = cfg.urlBanner;
+        bannerImg.alt = cfg.titulo;
+      }
+
+      renderizarPopups(cfg, construirPlanesDesdePrograma(prog));
+    }
+
+    function abrirModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+    }
+
+    function cerrarModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (ev) => {
+        if (ev.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/'/g, "&#39;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function cargarConfiguracionVenta() {
+      const params = new URLSearchParams(window.location.search);
+      const overridesUrl = {
+        bg: params.get("bg") || "",
+        banner: params.get("banner") || ""
+      };
+      aplicarConfiguracion(null, overridesUrl);
+      const codSolicitado = (params.get("producto") || VENTA_TEMPLATE_CONFIG.codigoProductoDefault).trim().toLowerCase();
+
+      try {
+        const res = await fetch(`${URL_WORKER_GUARDIAN}?accion=catalogo_completo`, { method: "GET" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const programas = (data && Array.isArray(data.programas)) ? data.programas : [];
+        const encontrado = programas.find(
+          (p) => String(p.codigoRuta || "").trim().toLowerCase() === codSolicitado
+        );
+        if (encontrado) {
+          aplicarConfiguracion(encontrado, overridesUrl);
+        }
+      } catch (e) {}
+    }
+
+    cargarConfiguracionVenta();
+  </script>
+</body>
+</html>
