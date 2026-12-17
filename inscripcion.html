@@ -82,6 +82,54 @@
       border-color: var(--gold-bright);
     }
 
+    .plan-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--gold-bright);
+    }
+
+    .terms-box {
+      margin: 16px 0 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .terms-summary {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .terms-summary a {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .terms-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .terms-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      flex: 0 0 16px;
+      accent-color: var(--gold-bright);
+      cursor: pointer;
+    }
+
     .btn-gold {
       width: 100%;
       padding: 12px 16px;
@@ -93,7 +141,7 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .btn-gold:disabled { opacity: 0.6; cursor: wait; }
@@ -144,7 +192,7 @@
 
     <h1>Activar acceso al Scriptorium</h1>
     <p class="lead">
-      Completa los datos del alumno y selecciona el producto adquirido para habilitar su ingreso y generar su PIN de acceso.
+      Completa los datos del alumno y selecciona el producto y plan para habilitar su ingreso y generar su PIN de acceso.
     </p>
 
     <form id="form-inscripcion" onsubmit="enviarInscripcion(event)">
@@ -176,6 +224,32 @@
         </select>
       </div>
 
+      <div class="field">
+        <label for="plan">Plan o modalidad de acceso</label>
+        <select id="plan" onchange="actualizarResumenPlan()">
+          <option value="mensual">Mensual — USD 7,97 / S/. 28,00</option>
+          <option value="trimestral">Trimestral (10% OFF) — USD 21,51 / S/. 75,00</option>
+          <option value="semestral">Semestral (15% OFF) — USD 40,64 / S/. 142,00</option>
+          <option value="anual">Anual (20% OFF) — USD 76,51 / S/. 266,00</option>
+        </select>
+        <div class="plan-hint" id="plan-hint">Plan seleccionado: Mensual — USD 7,97 / S/. 28,00</div>
+      </div>
+
+      <div class="terms-box">
+        <p class="terms-summary">
+          Resumen general: el acceso a cursos, rutas, herramientas y suscripciones es personal e intransferible, la vigencia corre desde la inscripción en Scriptorium y las renovaciones reinician el cómputo del ciclo. Ver
+          <a href="https://www.bibliaparacatolicos.com/p/terminos-y-condiciones.html" target="_blank" rel="noopener noreferrer">
+            Términos y Condiciones de Biblia para Católicos
+          </a>.
+        </p>
+        <label class="terms-check" for="acepto-terminos">
+          <input type="checkbox" id="acepto-terminos" name="acepto_terminos" required />
+          <span>
+            He leído y acepto los Términos y Condiciones generales aplicables a los cursos, rutas, herramientas y suscripciones de Scriptorium e Hyeronimus PRO.
+          </span>
+        </label>
+      </div>
+
       <button type="submit" class="btn-gold" id="btn-submit">Registrar inscripción y generar PIN</button>
     </form>
 
@@ -186,6 +260,7 @@
       <p style="margin:6px 0;font-size:13px;color:var(--text-muted);" id="res-detalle"></p>
       <div class="pin-badge" id="res-pin">0000</div>
       <div style="font-size:12px;color:var(--text-muted);margin-top:4px;" id="res-cursos"></div>
+      <div style="font-size:12px;color:var(--gold-bright);margin-top:4px;" id="res-plan"></div>
       <div style="margin-top:14px;">
         <a href="index.html" style="color:var(--gold-bright);font-size:13px;font-weight:700;">
           Ir a iniciar sesión en Scriptorium →
@@ -196,6 +271,39 @@
 
   <script>
     const URL_WORKER_GUARDIAN = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
+
+    const RESUMEN_PLANES = {
+      mensual: "Plan seleccionado: Mensual — USD 7,97 / S/. 28,00",
+      trimestral: "Plan seleccionado: Trimestral (10% OFF) — USD 21,51 / S/. 75,00",
+      semestral: "Plan seleccionado: Semestral (15% OFF) — USD 40,64 / S/. 142,00",
+      anual: "Plan seleccionado: Anual (20% OFF) — USD 76,51 / S/. 266,00"
+    };
+
+    function actualizarResumenPlan() {
+      const sel = document.getElementById("plan");
+      const hint = document.getElementById("plan-hint");
+      if (!sel || !hint) return;
+      hint.textContent = RESUMEN_PLANES[sel.value] || RESUMEN_PLANES.mensual;
+    }
+
+    function aplicarParametrosUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const emailParam = (params.get("email") || "").trim();
+        const planParam = (params.get("plan") || "").trim().toLowerCase();
+        if (emailParam) {
+          const inpEmail = document.getElementById("email");
+          if (inpEmail) inpEmail.value = emailParam;
+        }
+        if (planParam && RESUMEN_PLANES[planParam]) {
+          const selPlan = document.getElementById("plan");
+          if (selPlan) {
+            selPlan.value = planParam;
+            actualizarResumenPlan();
+          }
+        }
+      } catch (e) {}
+    }
 
     async function cargarOpcionesDesdeCatalogo() {
       try {
@@ -227,15 +335,23 @@
       const btn = document.getElementById("btn-submit");
       const errEl = document.getElementById("error-box");
       const resBox = document.getElementById("result-box");
+      const chkTerminos = document.getElementById("acepto-terminos");
 
       errEl.textContent = "";
       resBox.classList.remove("open");
+
+      if (!chkTerminos || !chkTerminos.checked) {
+        errEl.textContent = "Debes aceptar los Términos y Condiciones generales para continuar.";
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = "Procesando inscripción...";
 
       const nombre = document.getElementById("nombre").value.trim();
       const email = document.getElementById("email").value.trim();
       const producto = document.getElementById("producto").value;
+      const plan = document.getElementById("plan").value;
 
       try {
         const resp = await fetch(URL_WORKER_GUARDIAN, {
@@ -245,7 +361,9 @@
             accion: "inscribir_alumno",
             nombre,
             email,
-            producto
+            producto,
+            plan,
+            acepto_terminos: true
           })
         });
 
@@ -262,6 +380,12 @@
             `Alumno: ${al.nombre || nombre} (${al.email || email}). Guarda este PIN de 4 dígitos para entrar al Scriptorium y a Hyeronimus PRO:`;
           document.getElementById("res-pin").textContent = al.pin || "";
           document.getElementById("res-cursos").textContent = `Accesos activos: ${al.cursos || producto}`;
+
+          const planTexto = al.plan_nombre || RESUMEN_PLANES[plan] || plan;
+          const vencTexto = al.fecha_vencimiento
+            ? ` · Vence: ${new Date(al.fecha_vencimiento).toLocaleDateString("es-PE")}`
+            : "";
+          document.getElementById("res-plan").textContent = `Plan registrado: ${planTexto}${vencTexto}`;
           resBox.classList.add("open");
         }
       } catch (err) {
@@ -287,6 +411,8 @@
     }
 
     cargarOpcionesDesdeCatalogo();
+    aplicarParametrosUrl();
+    actualizarResumenPlan();
   </script>
 </body>
 </html>
