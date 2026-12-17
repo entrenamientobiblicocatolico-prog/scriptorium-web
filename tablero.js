@@ -193,27 +193,74 @@
   }
 
   function obtenerEstadoSesion() {
-    if (window.estado && typeof window.estado === "object") {
-      return window.estado;
-    }
-    try {
-      if (typeof estado !== "undefined" && estado && typeof estado === "object") {
-        window.estado = estado;
-        return estado;
-      }
-    } catch (e) {}
+    let estadoObj = null;
 
+    if (window.estado && typeof window.estado === "object") {
+      estadoObj = window.estado;
+    } else {
+      try {
+        if (typeof estado !== "undefined" && estado && typeof estado === "object") {
+          window.estado = estado;
+          estadoObj = estado;
+        }
+      } catch (e) {}
+    }
+
+    let guardadoLocal = null;
     try {
       const raw = localStorage.getItem(TABLERO_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
-          return parsed;
+          guardadoLocal = parsed;
         }
       }
     } catch (e) {}
 
-    return null;
+    if (!estadoObj && !guardadoLocal) return null;
+
+    const combinado = Object.assign({}, guardadoLocal || {}, estadoObj || {});
+    if (!combinado.email) {
+      combinado.email = resolverEmailSesion(combinado);
+    }
+    return combinado;
+  }
+
+  function resolverEmailSesion(est) {
+    const candidatos = [
+      est && est.email,
+      est && est.correo,
+      est && est.correoElectronico,
+      est && est.userEmail,
+      est && est.usuario && est.usuario.email,
+      est && est.usuario && est.usuario.correo,
+      est && est.alumno && est.alumno.email,
+      window.usuarioActual && window.usuarioActual.email,
+      window.sesionActual && window.sesionActual.email
+    ];
+
+    for (const val of candidatos) {
+      if (typeof val === "string" && val.trim()) {
+        return val.trim();
+      }
+    }
+
+    const clavesStorage = [
+      "scriptorium_email",
+      "scriptorium_user_email",
+      "hyeronimus_email",
+      "alumno_email"
+    ];
+    for (const clave of clavesStorage) {
+      try {
+        const v = localStorage.getItem(clave);
+        if (typeof v === "string" && v.trim()) {
+          return v.trim();
+        }
+      } catch (e) {}
+    }
+
+    return "";
   }
 
   function obtenerCatalogoActual() {
@@ -248,10 +295,18 @@
       return TABLERO_URL_HYERONIMUS;
     }
     try {
+      const emailFinal = resolverEmailSesion(est);
+      if (emailFinal) {
+        try {
+          localStorage.setItem("scriptorium_email", emailFinal);
+        } catch (e) {}
+      }
+
       const payload = {
-        email: est.email || "",
+        email: emailFinal,
         pin: est.pin || "",
         nombre: est.nombre || "",
+        xp: Number(est.xp ?? est.xpAcumulados ?? 0) || 0,
         cursosComprados: est.cursosComprados || [],
         origen: "scriptorium_tablero"
       };
