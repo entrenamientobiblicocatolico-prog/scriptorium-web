@@ -1345,6 +1345,13 @@
       anual: "Anual (20% OFF)"
     };
 
+    const PRECIOS_USD_PLAN = {
+      mensual: "USD 7,97",
+      trimestral: "USD 21,51",
+      semestral: "USD 40,64",
+      anual: "USD 76,51"
+    };
+
     let CATALOGO = {
       cargando: true,
       programas: [],
@@ -2115,6 +2122,20 @@
       return "Programa formativo";
     }
 
+    function obtenerUrlVentaProducto(codigoProducto) {
+      const codNorm = String(codigoProducto || "").trim().toLowerCase();
+      if (!codNorm || codNorm === "hyeronimus_pro") {
+        return `${URL_HYERONIMUS_PRO}/pro`;
+      }
+      const prog = (CATALOGO.programas || []).find(
+        (p) => String(p.codigoRuta || "").trim().toLowerCase() === codNorm
+      );
+      if (prog && (prog.urlVenta || prog.urlPaginaVenta || prog.urlDestino)) {
+        return String(prog.urlVenta || prog.urlPaginaVenta || prog.urlDestino).trim();
+      }
+      return URL_SCRIPTORIUM_PRESENTACION;
+    }
+
     function formatearFechaSuscripcion(valorFecha) {
       if (!valorFecha) return "—";
       const dt = new Date(valorFecha);
@@ -2132,7 +2153,9 @@
         const dtVenc = new Date(fechaVencRaw);
         if (!isNaN(dtVenc.getTime())) {
           const ahora = new Date();
-          const dias = Math.ceil((dtVenc.getTime() - ahora.getTime()) / (1000 * 60 * 60 * 24));
+          const inicioHoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+          const inicioVenc = new Date(dtVenc.getFullYear(), dtVenc.getMonth(), dtVenc.getDate());
+          const dias = Math.round((inicioVenc.getTime() - inicioHoy.getTime()) / (1000 * 60 * 60 * 24));
           if (dias < 0) norm = "vencida";
           else if (dias <= 7) norm = "por_vencer";
           else if (!norm) norm = "activa";
@@ -2144,9 +2167,10 @@
     }
 
     function formatearNombrePlan(planCod, planNombre) {
-      if (planNombre) return String(planNombre).trim();
       const cod = String(planCod || "").trim().toLowerCase();
-      return NOMBRES_PLANES[cod] || "Plan activo";
+      const baseNombre = planNombre ? String(planNombre).trim() : (NOMBRES_PLANES[cod] || "Plan activo");
+      const usd = PRECIOS_USD_PLAN[cod] || "";
+      return usd ? `${baseNombre} — ${usd}` : baseNombre;
     }
 
     function renderCuenta() {
@@ -2192,7 +2216,7 @@
         }
 
         const listaSuscripciones = Array.isArray(estado.suscripcionesProductos)
-          ? estado.suscripcionesProductos.slice()
+          ? estado.suscripcionesProductos.map((x) => Object.assign({}, x))
           : [];
 
         const cursosArr = Array.isArray(estado.cursosComprados)
@@ -2212,10 +2236,43 @@
               plan_nombre: "",
               fecha_inicio: estado.fechaInicioSuscripcion || "",
               fecha_vencimiento: estado.fechaVencimiento || "",
-              estado: estado.estadoSuscripcion || "activa"
+              estado: estado.estadoSuscripcion || "activa",
+              renovacion_habilitada: true
             });
           }
         });
+
+        let maxVencOtrosMs = null;
+        let maxFechaOtrosStr = "";
+        let idxPro = -1;
+        let vencProMs = null;
+
+        listaSuscripciones.forEach((it, idx) => {
+          const cod = String(it.codigo_producto || "").trim().toLowerCase();
+          const estNorm = String(it.estado || "").trim().toLowerCase();
+          if (estNorm === "revocado") return;
+          const t = it.fecha_vencimiento ? new Date(it.fecha_vencimiento).getTime() : NaN;
+          if (cod === "hyeronimus_pro") {
+            idxPro = idx;
+            vencProMs = isNaN(t) ? null : t;
+          } else if (!isNaN(t)) {
+            if (maxVencOtrosMs === null || t > maxVencOtrosMs) {
+              maxVencOtrosMs = t;
+              maxFechaOtrosStr = it.fecha_vencimiento;
+            }
+          }
+        });
+
+        let proCubiertoPorOtro = false;
+        if (idxPro !== -1 && maxVencOtrosMs !== null) {
+          if (vencProMs === null || maxVencOtrosMs >= vencProMs) {
+            proCubiertoPorOtro = true;
+            listaSuscripciones[idxPro].fecha_vencimiento = maxFechaOtrosStr;
+            listaSuscripciones[idxPro].renovacion_habilitada = false;
+          } else {
+            listaSuscripciones[idxPro].renovacion_habilitada = true;
+          }
+        }
 
         panel.innerHTML = `
           <h3 class="admin-panel-title">Compras</h3>
@@ -2226,6 +2283,7 @@
               : listaSuscripciones
                   .map((item) => {
                     const codProd = String(item.codigo_producto || "hyeronimus_pro").trim().toLowerCase();
+                    const esPro = codProd === "hyeronimus_pro";
                     const tituloOficial = obtenerTituloOficialProducto(codProd);
                     const planTexto = formatearNombrePlan(item.plan_actual, item.plan_nombre);
                     const inicioTexto = formatearFechaSuscripcion(item.fecha_inicio);
@@ -2233,7 +2291,24 @@
                     const estadoInfo = formatearEstadoSuscripcion(item.estado, item.fecha_vencimiento);
                     const planParam = encodeURIComponent(String(item.plan_actual || "mensual").trim().toLowerCase());
                     const emailParam = encodeURIComponent(estado.correo || "");
-                    const urlRenovar = `https://scriptorium.bibliaparacatolicos.com/inscripcion?email=${emailParam}&plan=${planParam}`;
+                    const urlRenovar = `https://scriptorium.bibliaparacatolicos.com/inscripcion?email=${emailParam}&plan=${planParam}&producto=${encodeURIComponent(codProd)}`;
+                    const urlProducto = obtenerUrlVentaProducto(codProd);
+
+                    let accionesHtml = "";
+                    if (esPro) {
+                      if (proCubiertoPorOtro || item.renovacion_habilitada === false) {
+                        accionesHtml = `<span style="font-size:12px;color:var(--text-muted);">Acceso incluido por la vigencia de tus programas activos hasta ${escapeHtml(vencTexto)}.</span>`;
+                      } else {
+                        accionesHtml = `
+                          <a class="btn btn-gold" href="${escapeAttr(urlRenovar)}">Renovar suscripción</a>
+                          <a class="btn btn-outline" href="${escapeAttr(urlProducto)}" target="_blank" rel="noopener noreferrer">Ver planes</a>
+                        `;
+                      }
+                    } else {
+                      accionesHtml = `
+                        <a class="btn btn-outline" href="${escapeAttr(urlProducto)}" target="_blank" rel="noopener noreferrer">Ver página del programa</a>
+                      `;
+                    }
 
                     return `
                       <div class="compra-card">
@@ -2247,8 +2322,7 @@
                           <div><strong>Fecha de vencimiento:</strong> ${escapeHtml(vencTexto)}</div>
                         </div>
                         <div class="compra-card-actions">
-                          <a class="btn btn-gold" href="${escapeAttr(urlRenovar)}">Renovar suscripción</a>
-                          <a class="btn btn-outline" href="${URL_HYERONIMUS_PRO}/pro" target="_blank" rel="noopener noreferrer">Ver planes</a>
+                          ${accionesHtml}
                         </div>
                       </div>
                     `;
