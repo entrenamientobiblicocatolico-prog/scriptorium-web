@@ -82,6 +82,11 @@
       border-color: var(--gold-bright);
     }
 
+    select:disabled {
+      opacity: 0.92;
+      cursor: default;
+    }
+
     .plan-hint {
       margin-top: 6px;
       font-size: 12px;
@@ -191,8 +196,8 @@
     </div>
 
     <h1>Activar acceso al Scriptorium</h1>
-    <p class="lead">
-      Completa los datos del alumno y selecciona el producto y plan para habilitar su ingreso y generar su PIN de acceso.
+    <p class="lead" id="lead-inscripcion">
+      Completa tus datos para habilitar el producto adquirido y generar o actualizar tu acceso en Scriptorium.
     </p>
 
     <form id="form-inscripcion" onsubmit="enviarInscripcion(event)">
@@ -209,30 +214,21 @@
       <div class="field">
         <label for="producto">Producto adquirido</label>
         <select id="producto" required>
-          <option value="hyeronimus_pro">Hyeronimus PRO (Consultorio Exegético — solo herramienta)</option>
-          <optgroup label="Entrenamientos" id="grupo-entrenamientos">
-            <option value="m10p">m10p — Entrenamiento</option>
-            <option value="vicios_virtudes">vicios_virtudes — Entrenamiento</option>
-            <option value="historia_escritura">historia_escritura — Entrenamiento</option>
-          </optgroup>
-          <optgroup label="Rutas de estudio bíblico" id="grupo-rutas">
-            <option value="prehistoria_yavista">prehistoria_yavista — Ruta bíblica</option>
-            <option value="prehistoria_sacerdotal">prehistoria_sacerdotal — Ruta bíblica</option>
-            <option value="salmos">salmos — Ruta bíblica</option>
-            <option value="proverbios">proverbios — Ruta bíblica</option>
-          </optgroup>
+          <option value="hyeronimus_pro">Hyeronimus PRO</option>
+          <optgroup label="Entrenamientos" id="grupo-entrenamientos"></optgroup>
+          <optgroup label="Rutas de estudio bíblico" id="grupo-rutas"></optgroup>
         </select>
       </div>
 
       <div class="field">
         <label for="plan">Plan o modalidad de acceso</label>
         <select id="plan" onchange="actualizarResumenPlan()">
-          <option value="mensual">Mensual — USD 7,97 / S/. 28,00</option>
-          <option value="trimestral">Trimestral (10% OFF) — USD 21,51 / S/. 75,00</option>
-          <option value="semestral">Semestral (15% OFF) — USD 40,64 / S/. 142,00</option>
-          <option value="anual">Anual (20% OFF) — USD 76,51 / S/. 266,00</option>
+          <option value="mensual">Mensual — USD 7,97</option>
+          <option value="trimestral">Trimestral (10% OFF) — USD 21,51</option>
+          <option value="semestral">Semestral (15% OFF) — USD 40,64</option>
+          <option value="anual">Anual (20% OFF) — USD 76,51</option>
         </select>
-        <div class="plan-hint" id="plan-hint">Plan seleccionado: Mensual — USD 7,97 / S/. 28,00</div>
+        <div class="plan-hint" id="plan-hint">Plan seleccionado: Mensual — USD 7,97</div>
       </div>
 
       <div class="terms-box">
@@ -250,7 +246,7 @@
         </label>
       </div>
 
-      <button type="submit" class="btn-gold" id="btn-submit">Registrar inscripción y generar PIN</button>
+      <button type="submit" class="btn-gold" id="btn-submit">Activar acceso y generar PIN</button>
     </form>
 
     <div class="error-msg" id="error-box"></div>
@@ -273,24 +269,32 @@
     const URL_WORKER_GUARDIAN = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
 
     const RESUMEN_PLANES = {
-      mensual: "Plan seleccionado: Mensual — USD 7,97 / S/. 28,00",
-      trimestral: "Plan seleccionado: Trimestral (10% OFF) — USD 21,51 / S/. 75,00",
-      semestral: "Plan seleccionado: Semestral (15% OFF) — USD 40,64 / S/. 142,00",
-      anual: "Plan seleccionado: Anual (20% OFF) — USD 76,51 / S/. 266,00"
+      mensual: "Plan seleccionado: Mensual — USD 7,97",
+      trimestral: "Plan seleccionado: Trimestral (10% OFF) — USD 21,51",
+      semestral: "Plan seleccionado: Semestral (15% OFF) — USD 40,64",
+      anual: "Plan seleccionado: Anual (20% OFF) — USD 76,51"
     };
 
-    function actualizarResumenPlan() {
-      const sel = document.getElementById("plan");
-      const hint = document.getElementById("plan-hint");
-      if (!sel || !hint) return;
-      hint.textContent = RESUMEN_PLANES[sel.value] || RESUMEN_PLANES.mensual;
-    }
+    const TITULOS_OFICIALES_CACHE = {
+      hyeronimus_pro: "Hyeronimus PRO"
+    };
 
-    function aplicarParametrosUrl() {
+    let CONTEXTO_COMPRA = {
+      productoBloqueado: "",
+      orderId: "",
+      pase: "",
+      tieneRespaldoCompra: false
+    };
+
+    function leerParametrosCompra() {
       try {
         const params = new URLSearchParams(window.location.search);
         const emailParam = (params.get("email") || "").trim();
         const planParam = (params.get("plan") || "").trim().toLowerCase();
+        const prodParam = (params.get("producto") || params.get("curso") || "").trim().toLowerCase();
+        const orderIdParam = (params.get("order_id") || "").trim();
+        const paseParam = (params.get("pase") || "").trim();
+
         if (emailParam) {
           const inpEmail = document.getElementById("email");
           if (inpEmail) inpEmail.value = emailParam;
@@ -299,10 +303,48 @@
           const selPlan = document.getElementById("plan");
           if (selPlan) {
             selPlan.value = planParam;
-            actualizarResumenPlan();
           }
         }
+        if (prodParam) {
+          CONTEXTO_COMPRA.productoBloqueado = prodParam;
+        }
+        if (orderIdParam) CONTEXTO_COMPRA.orderId = orderIdParam;
+        if (paseParam) CONTEXTO_COMPRA.pase = paseParam;
+        CONTEXTO_COMPRA.tieneRespaldoCompra = Boolean(orderIdParam || paseParam);
       } catch (e) {}
+    }
+
+    function actualizarResumenPlan() {
+      const sel = document.getElementById("plan");
+      const hint = document.getElementById("plan-hint");
+      if (!sel || !hint) return;
+      hint.textContent = RESUMEN_PLANES[sel.value] || RESUMEN_PLANES.mensual;
+    }
+
+    function aplicarRestriccionProductoUnico() {
+      const selProd = document.getElementById("producto");
+      const errEl = document.getElementById("error-box");
+      const btn = document.getElementById("btn-submit");
+      if (!selProd) return;
+
+      if (CONTEXTO_COMPRA.productoBloqueado) {
+        const cod = CONTEXTO_COMPRA.productoBloqueado;
+        const titulo = TITULOS_OFICIALES_CACHE[cod] || (cod === "hyeronimus_pro" ? "Hyeronimus PRO" : "Programa adquirido");
+        selProd.innerHTML = `<option value="${escapeAttr(cod)}" selected>${escapeHtml(titulo)}</option>`;
+        selProd.value = cod;
+        selProd.disabled = true;
+      } else {
+        selProd.disabled = false;
+      }
+
+      if (!CONTEXTO_COMPRA.tieneRespaldoCompra && !CONTEXTO_COMPRA.productoBloqueado) {
+        if (errEl) {
+          errEl.textContent = "Esta página se habilita desde el enlace de compra/confirmación del producto adquirido para evitar inscripciones sin pago o selecciones accidentales.";
+        }
+        if (btn) btn.disabled = true;
+      } else {
+        if (btn) btn.disabled = false;
+      }
     }
 
     async function cargarOpcionesDesdeCatalogo() {
@@ -312,19 +354,30 @@
         const data = await res.json();
         if (!data || !data.ok || !Array.isArray(data.programas)) return;
 
+        data.programas.forEach((p) => {
+          if (p && p.codigoRuta && p.tituloOficial) {
+            TITULOS_OFICIALES_CACHE[String(p.codigoRuta).toLowerCase()] = String(p.tituloOficial).trim();
+          }
+        });
+
+        if (CONTEXTO_COMPRA.productoBloqueado) {
+          aplicarRestriccionProductoUnico();
+          return;
+        }
+
         const grpEnt = document.getElementById("grupo-entrenamientos");
         const grpRut = document.getElementById("grupo-rutas");
         const ents = data.programas.filter((p) => String(p.tipoRuta).toUpperCase() === "ENTRENAMIENTO");
         const ruts = data.programas.filter((p) => String(p.tipoRuta).toUpperCase() !== "ENTRENAMIENTO");
 
-        if (ents.length > 0) {
+        if (ents.length > 0 && grpEnt) {
           grpEnt.innerHTML = ents
-            .map((p) => `<option value="${escapeAttr(p.codigoRuta)}">${escapeHtml(p.tituloOficial)} (${escapeHtml(p.codigoRuta)})</option>`)
+            .map((p) => `<option value="${escapeAttr(p.codigoRuta)}">${escapeHtml(p.tituloOficial)}</option>`)
             .join("");
         }
-        if (ruts.length > 0) {
+        if (ruts.length > 0 && grpRut) {
           grpRut.innerHTML = ruts
-            .map((p) => `<option value="${escapeAttr(p.codigoRuta)}">${escapeHtml(p.tituloOficial)} (${escapeHtml(p.codigoRuta)})</option>`)
+            .map((p) => `<option value="${escapeAttr(p.codigoRuta)}">${escapeHtml(p.tituloOficial)}</option>`)
             .join("");
         }
       } catch (e) {}
@@ -336,9 +389,15 @@
       const errEl = document.getElementById("error-box");
       const resBox = document.getElementById("result-box");
       const chkTerminos = document.getElementById("acepto-terminos");
+      const selProd = document.getElementById("producto");
 
       errEl.textContent = "";
       resBox.classList.remove("open");
+
+      if (!CONTEXTO_COMPRA.tieneRespaldoCompra && !CONTEXTO_COMPRA.productoBloqueado) {
+        errEl.textContent = "Se requiere un enlace o comprobante de compra válido para activar la inscripción.";
+        return;
+      }
 
       if (!chkTerminos || !chkTerminos.checked) {
         errEl.textContent = "Debes aceptar los Términos y Condiciones generales para continuar.";
@@ -350,7 +409,7 @@
 
       const nombre = document.getElementById("nombre").value.trim();
       const email = document.getElementById("email").value.trim();
-      const producto = document.getElementById("producto").value;
+      const producto = CONTEXTO_COMPRA.productoBloqueado || (selProd ? selProd.value : "hyeronimus_pro");
       const plan = document.getElementById("plan").value;
 
       try {
@@ -363,6 +422,8 @@
             email,
             producto,
             plan,
+            order_id: CONTEXTO_COMPRA.orderId || undefined,
+            pase: CONTEXTO_COMPRA.pase || undefined,
             acepto_terminos: true
           })
         });
@@ -372,14 +433,17 @@
           errEl.textContent = (data && data.mensaje) || "No se pudo completar la inscripción.";
         } else {
           const al = data.alumno || {};
+          const tituloProd = TITULOS_OFICIALES_CACHE[String(producto).toLowerCase()] || (producto === "hyeronimus_pro" ? "Hyeronimus PRO" : "Programa habilitado");
           document.getElementById("res-titulo").textContent =
-            data.operacion === "actualizado"
-              ? "Programa añadido a tu cuenta existente"
-              : "Inscripción confirmada";
+            data.operacion === "renovado"
+              ? "Suscripción renovada"
+              : data.operacion === "actualizado"
+                ? "Nuevo programa añadido a tu cuenta"
+                : "Inscripción confirmada";
           document.getElementById("res-detalle").textContent =
             `Alumno: ${al.nombre || nombre} (${al.email || email}). Guarda este PIN de 4 dígitos para entrar al Scriptorium y a Hyeronimus PRO:`;
           document.getElementById("res-pin").textContent = al.pin || "";
-          document.getElementById("res-cursos").textContent = `Accesos activos: ${al.cursos || producto}`;
+          document.getElementById("res-cursos").textContent = `Producto activado: ${tituloProd}`;
 
           const planTexto = al.plan_nombre || RESUMEN_PLANES[plan] || plan;
           const vencTexto = al.fecha_vencimiento
@@ -392,7 +456,7 @@
         errEl.textContent = "Error de conexión al registrar la inscripción.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Registrar inscripción y generar PIN";
+        btn.textContent = "Activar acceso y generar PIN";
       }
     }
 
@@ -410,9 +474,10 @@
         .replace(/"/g, "&quot;");
     }
 
-    cargarOpcionesDesdeCatalogo();
-    aplicarParametrosUrl();
+    leerParametrosCompra();
     actualizarResumenPlan();
+    aplicarRestriccionProductoUnico();
+    cargarOpcionesDesdeCatalogo();
   </script>
 </body>
 </html>
