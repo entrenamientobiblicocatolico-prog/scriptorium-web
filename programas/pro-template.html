@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITULO_OFICIAL}} — Biblia para Católicos</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQE_blX945JiVKR9DoOw_umxRBnmlH9dJG7bRi7gJOKN6Ecgp477PieU3KSBNuoTrjZV7eCpBVIvusaVtjRIdFEi6_eims8zMUoDz4l1C7DVeeRfEIt5KS1H9Qa43yLzOEglOw7HTIrQAVJsOpCFHr1PwwusBV5lZeAw2SKsxwkhpPMqWCnzKsTij39k/s1600/Logo%20miniatura%20-%20Biblia%20para%20catolicos.png" />
+  <style>
+    :root {
+      --bg: #071b11;
+      --panel: #0e291b;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #8b0000;
+      --gold: #d4af37;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .hero-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+      background: #04100a;
+    }
+    .hero-body { padding: 28px; }
+    .badge { display: inline-block; background: rgba(212,175,55,.16); color: var(--gold); padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    h1 { margin: 12px 0 10px; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.2; }
+    .sub { color: var(--muted); font-size: 1.05rem; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .caratula { width: 100%; border-radius: 10px; aspect-ratio: 4 / 3; object-fit: cover; }
+    .price { font-size: 1.6rem; font-weight: 800; color: var(--gold); }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .btn-alt { background: transparent; border: 1px solid rgba(255,255,255,.28); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img class="hero-banner" src="{{URL_BANNER_VENTAS}}" alt="Banner de {{TITULO_OFICIAL}}" />
+      <div class="hero-body">
+        <span class="badge">{{CODIGO_RUTA}} · {{ETAPA_RUTA}}</span>
+        <h1>{{TITULO_HERO_VENTA}}</h1>
+        <p class="sub">{{SUBTITULO_VENTA}}</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <img class="caratula" src="{{URL_CARATULA}}" alt="Carátula de {{TITULO_OFICIAL}}" />
+        <div>
+          <strong>Programa incluido en el MAPA y la Tabula</strong>
+          <p class="sub">{{SUBTITULO_DESCRIPCION}}</p>
+        </div>
+        <a class="btn btn-alt" href="{{URL_PAGO_PERU}}">Ver opciones para Perú</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">Acceso internacional</span>
+          <h2 style="margin:10px 0 6px;">{{ETIQUETA_PLAN_PRINCIPAL}}</h2>
+          <div class="price">{{PRECIO_USD}}</div>
+          <p class="sub">Activación inmediata tras la confirmación de compra.</p>
+        </div>
+        <a class="btn" href="{{LINK_PAGO_USD}}">Inscribirme ahora</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
