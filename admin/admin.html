@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Operativo — Scriptorium &amp; Hyeronimus</title>
+  <title>MODERATOR — Alumnos | Biblia para Católicos</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQE_blX945JiVKR9DoOw_umxRBnmlH9dJG7bRi7gJOKN6Ecgp477PieU3KSBNuoTrjZV7eCpBVIvusaVtjRIdFEi6_eims8zMUoDz4l1C7DVeeRfEIt5KS1H9Qa43yLzOEglOw7HTIrQAVJsOpCFHr1PwwusBV5lZeAw2SKsxwkhpPMqWCnzKsTij39k/s1600/Logo%20miniatura%20-%20Biblia%20para%20catolicos.png" />
   <style>
     :root {
       --bg-page: #f4f6f5;
@@ -26,7 +27,7 @@
       --radius: 10px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -38,33 +39,73 @@
       line-height: 1.5;
     }
 
+    /* TOPBAR MINIMALISTA - MODERATOR */
     .topbar {
       background: var(--brand-dark);
       color: #ffffff;
-      padding: 14px 24px;
+      padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       border-bottom: 3px solid var(--brand-accent);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
     }
 
     .topbar-brand {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
     }
 
-    .topbar-brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+    .topbar-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .topbar-brand span {
-      font-size: 0.8rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
       color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      box-shadow: inset 0 -2px 0 var(--brand-accent);
     }
 
     .topbar-actions {
@@ -352,9 +393,18 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-brand">
-      <h1>Admin Operativo — Scriptorium &amp; Hyeronimus</h1>
-      <span>Fase 1 · Alumnos, Suscripciones, Avisos y Diagnóstico de Catálogo</span>
+    <div class="topbar-left">
+      <a class="topbar-brand" href="./admin.html">
+        <img
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQE_blX945JiVKR9DoOw_umxRBnmlH9dJG7bRi7gJOKN6Ecgp477PieU3KSBNuoTrjZV7eCpBVIvusaVtjRIdFEi6_eims8zMUoDz4l1C7DVeeRfEIt5KS1H9Qa43yLzOEglOw7HTIrQAVJsOpCFHr1PwwusBV5lZeAw2SKsxwkhpPMqWCnzKsTij39k/s1600/Logo%20miniatura%20-%20Biblia%20para%20catolicos.png"
+          alt="Biblia para Católicos"
+        />
+        <span>MODERATOR</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Menú principal">
+        <a class="nav-link active" href="./admin.html">Alumnos</a>
+        <a class="nav-link" href="./cms.html">Cursos</a>
+      </nav>
     </div>
     <div id="topbar-session" class="topbar-actions hidden">
       <button id="btn-refrescar-todo" class="btn-secondary btn-sm" type="button">Actualizar todo</button>
@@ -366,11 +416,11 @@
   <section id="vista-login" class="container">
     <div class="card auth-box">
       <div class="card-header">
-        <h2>Acceso de Administrador</h2>
+        <h2>Acceso a MODERATOR</h2>
       </div>
       <p class="muted">
         Ingresa tu clave <code>ADMIN_TOKEN</code> configurada en las Propiedades de Google Apps Script.
-        Se guarda únicamente en la sesión actual de esta pestaña y se envía vía Cloudflare Worker.
+        Se comparte en la sesión actual de esta pestaña entre <strong>Alumnos</strong> y <strong>Cursos</strong>.
       </p>
       <form id="form-login-admin" class="form-grid mt-12">
         <div class="field" style="grid-column: 1 / -1;">
@@ -378,7 +428,7 @@
           <input id="input-admin-token" type="password" autocomplete="off" required placeholder="Ingresa ADMIN_TOKEN" />
         </div>
         <div class="field" style="grid-column: 1 / -1;">
-          <button id="btn-entrar-admin" class="btn-primary" type="submit">Entrar al Panel Operativo</button>
+          <button id="btn-entrar-admin" class="btn-primary" type="submit">Entrar</button>
         </div>
       </form>
       <div id="login-error" class="muted mt-12" style="color: var(--err-ink);"></div>
@@ -596,7 +646,9 @@
   <script>
     (function () {
       const GUARDIAN_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
-      const TOKEN_STORAGE_KEY = "scriptorium_admin_token_session";
+      // Clave de sesión compartida entre MODERATOR (Alumnos / Cursos)
+      const TOKEN_STORAGE_KEY = "scriptorium_admin_token_v1";
+      const TOKEN_LEGACY_KEYS = ["scriptorium_admin_token_session", "scriptorium_cms_admin_token_v1"];
 
       let alumnosCache = [];
       let alertasCache = [];
@@ -615,15 +667,33 @@
       }
 
       function obtenerToken() {
-        return (sessionStorage.getItem(TOKEN_STORAGE_KEY) || "").trim();
+        let tok = (sessionStorage.getItem(TOKEN_STORAGE_KEY) || "").trim();
+        if (!tok) {
+          for (const k of TOKEN_LEGACY_KEYS) {
+            const val = (sessionStorage.getItem(k) || "").trim();
+            if (val) {
+              tok = val;
+              sessionStorage.setItem(TOKEN_STORAGE_KEY, tok);
+              break;
+            }
+          }
+        }
+        return tok;
       }
 
       function guardarToken(token) {
-        sessionStorage.setItem(TOKEN_STORAGE_KEY, String(token || "").trim());
+        const limpio = String(token || "").trim();
+        sessionStorage.setItem(TOKEN_STORAGE_KEY, limpio);
+        for (const k of TOKEN_LEGACY_KEYS) {
+          sessionStorage.setItem(k, limpio);
+        }
       }
 
       function limpiarToken() {
         sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+        for (const k of TOKEN_LEGACY_KEYS) {
+          sessionStorage.removeItem(k);
+        }
       }
 
       async function postAdmin(accion, extraPayload = {}) {
@@ -865,7 +935,7 @@
           await cargarPanelYAlumnos();
           activarVistaPanel(true);
           el("input-admin-token").value = "";
-          mostrarToast("Sesión administrativa iniciada.");
+          mostrarToast("Sesión iniciada en MODERATOR.");
         } catch (err) {
           limpiarToken();
           el("login-error").textContent = err.message || "No se pudo validar el token.";
@@ -1072,7 +1142,7 @@
 
       el("filtro-severidad").addEventListener("change", filtrarYRenderHallazgos);
 
-      // Restaurar si ya había token en sesión
+      // Restaurar si ya había token en sesión (compartida con cms.html)
       if (obtenerToken()) {
         cargarPanelYAlumnos()
           .then(() => activarVistaPanel(true))
