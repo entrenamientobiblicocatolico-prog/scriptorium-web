@@ -1,1 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Operativo — Scriptorium &amp; Hyeronimus</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f5;
+      --bg-card: #ffffff;
+      --bg-soft: #f8faf9;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --brand-dark: #071b11;
+      --brand-accent: #8b0000;
+      --brand-accent-hover: #6e0000;
+      --border-soft: #dce3df;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --warn-bg: #fef9c3;
+      --warn-ink: #854d0e;
+      --err-bg: #fee2e2;
+      --err-ink: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-ink: #075985;
+      --radius: 10px;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--brand-accent);
+    }
+
+    .topbar-brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar-brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-brand span {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 22px auto;
+      padding: 0 18px 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .auth-box {
+      max-width: 520px;
+      margin: 48px auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink-main);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 2px rgba(139, 0, 0, 0.12);
+    }
+
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-accent-hover);
+    }
+
+    .btn-dark {
+      background: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #123322;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--ink-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: #e2e8f0;
+      color: var(--ink-main);
+      padding: 9px 16px;
+      border-radius: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .kpi .kpi-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--brand-dark);
+    }
+
+    .planes-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .planes-pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #fafcfb;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .b-activa { background: var(--ok-bg); color: var(--ok-ink); }
+    .b-por_vencer { background: var(--warn-bg); color: var(--warn-ink); }
+    .b-vencida, .b-revocado, .b-error { background: var(--err-bg); color: var(--err-ink); }
+    .b-aviso { background: var(--warn-bg); color: var(--warn-ink); }
+    .b-info { background: var(--info-bg); color: var(--info-ink); }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .sub-list {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      max-width: 420px;
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+    .toast.error { background: var(--brand-accent); }
+
+    .muted { color: var(--ink-muted); font-size: 0.84rem; }
+    .hidden { display: none !important; }
+    .mt-12 { margin-top: 12px; }
+    .pre-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h1>Admin Operativo — Scriptorium &amp; Hyeronimus</h1>
+      <span>Fase 1 · Alumnos, Suscripciones, Avisos y Diagnóstico de Catálogo</span>
+    </div>
+    <div id="topbar-session" class="topbar-actions hidden">
+      <button id="btn-refrescar-todo" class="btn-secondary btn-sm" type="button">Actualizar todo</button>
+      <button id="btn-bloquear-sesion" class="btn-primary btn-sm" type="button">Bloquear / Salir</button>
+    </div>
+  </header>
+
+  <!-- ACCESO CON ADMIN_TOKEN -->
+  <section id="vista-login" class="container">
+    <div class="card auth-box">
+      <div class="card-header">
+        <h2>Acceso de Administrador</h2>
+      </div>
+      <p class="muted">
+        Ingresa tu clave <code>ADMIN_TOKEN</code> configurada en las Propiedades de Google Apps Script.
+        Se guarda únicamente en la sesión actual de esta pestaña y se envía vía Cloudflare Worker.
+      </p>
+      <form id="form-login-admin" class="form-grid mt-12">
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="input-admin-token">Clave de Administrador (ADMIN_TOKEN)</label>
+          <input id="input-admin-token" type="password" autocomplete="off" required placeholder="Ingresa ADMIN_TOKEN" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <button id="btn-entrar-admin" class="btn-primary" type="submit">Entrar al Panel Operativo</button>
+        </div>
+      </form>
+      <div id="login-error" class="muted mt-12" style="color: var(--err-ink);"></div>
+    </div>
+  </section>
+
+  <!-- PANEL OPERATIVO PRINCIPAL -->
+  <main id="vista-panel" class="container hidden">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="alumnos" type="button">Alumnos y Suscripciones</button>
+      <button class="tab-btn" data-tab="avisos" type="button">Vencimientos y Avisos</button>
+      <button class="tab-btn" data-tab="catalogo" type="button">Diagnóstico de Catálogo</button>
+    </div>
+
+    <!-- PESTAÑA 1: ALUMNOS Y SUSCRIPCIONES -->
+    <section id="tab-alumnos">
+      <div class="card">
+        <div class="card-header">
+          <h2>Métricas Operativas</h2>
+          <span id="lbl-ultima-actualizacion" class="muted"></span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Total Alumnos</div><div id="kpi-total" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Activos</div><div id="kpi-activos" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Por Vencer</div><div id="kpi-por-vencer" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Vencidos</div><div id="kpi-vencidos" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Revocados</div><div id="kpi-revocados" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">XP Acumulados</div><div id="kpi-xp" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Cobertura PRO</div><div id="kpi-cobertura-pro" class="kpi-val">0</div></div>
+        </div>
+        <div id="planes-distribucion" class="planes-bar"></div>
+      </div>
+
+      <!-- ALTA / RENOVACIÓN / EDICIÓN -->
+      <div class="card">
+        <div class="card-header">
+          <h2 id="form-alumno-titulo">Alta o Renovación de Alumno / Suscripción</h2>
+          <button id="btn-limpiar-form-alumno" class="btn-secondary btn-sm" type="button">Limpiar formulario</button>
+        </div>
+        <form id="form-alumno" class="form-grid">
+          <div class="field">
+            <label for="al-email">Correo electrónico *</label>
+            <input id="al-email" type="email" required placeholder="alumno@ejemplo.com" />
+          </div>
+          <div class="field">
+            <label for="al-nombre">Nombre completo *</label>
+            <input id="al-nombre" type="text" required placeholder="Nombre del alumno" />
+          </div>
+          <div class="field">
+            <label for="al-cursos">Cursos / Códigos</label>
+            <input id="al-cursos" type="text" value="hyeronimus_pro" placeholder="hyeronimus_pro, m10p" />
+          </div>
+          <div class="field">
+            <label for="al-producto">Producto a registrar/editar</label>
+            <input id="al-producto" type="text" value="hyeronimus_pro" placeholder="hyeronimus_pro" />
+          </div>
+          <div class="field">
+            <label for="al-plan">Plan de suscripción</label>
+            <select id="al-plan">
+              <option value="mensual">Mensual (1 mes)</option>
+              <option value="trimestral">Trimestral (3 meses)</option>
+              <option value="semestral">Semestral (6 meses)</option>
+              <option value="anual">Anual (12 meses)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="al-pin">PIN (4 dígitos, opcional al crear)</label>
+            <input id="al-pin" type="text" maxlength="4" pattern="\d{4}" placeholder="Auto si vacío" />
+          </div>
+          <div class="field">
+            <label for="al-inicio">Fecha inicio (ISO o dd/mm/aaaa, opcional)</label>
+            <input id="al-inicio" type="text" placeholder="Por defecto hoy" />
+          </div>
+          <div class="field">
+            <label for="al-venc">Fecha vencimiento (ISO o dd/mm/aaaa, opcional)</label>
+            <input id="al-venc" type="text" placeholder="Auto según plan" />
+          </div>
+          <div class="field">
+            <label for="al-estado">Estado (para edición directa)</label>
+            <select id="al-estado">
+              <option value="">Auto según vigencia</option>
+              <option value="activa">activa</option>
+              <option value="por_vencer">por_vencer</option>
+              <option value="vencida">vencida</option>
+              <option value="revocado">revocado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="al-order-id">Referencia / Order ID</label>
+            <input id="al-order-id" type="text" value="ADMIN-MANUAL" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 8px; margin-top: 4px;">
+            <button id="btn-guardar-inscripcion" class="btn-primary" type="submit">Inscribir / Actualizar</button>
+            <button id="btn-renovar-alumno" class="btn-dark" type="button">Renovar Suscripción (Reinicia conteo)</button>
+            <button id="btn-editar-suscripcion" class="btn-secondary" type="button">Guardar Edición de Fechas/Estado</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- LISTADO Y BÚSQUEDA -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Directorio de Alumnos</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <input id="buscar-alumno" type="search" placeholder="Buscar por correo, nombre o curso..." style="width:240px;" />
+            <select id="filtro-estado" style="width:160px;">
+              <option value="todos">Todos los estados</option>
+              <option value="activa">Activa</option>
+              <option value="por_vencer">Por vencer</option>
+              <option value="vencida">Vencida</option>
+              <option value="revocado">Revocado</option>
+            </select>
+            <button id="btn-buscar-alumnos" class="btn-dark btn-sm" type="button">Buscar</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Alumno</th>
+                <th>PIN</th>
+                <th>Cursos / Plan</th>
+                <th>Vigencia Efectiva</th>
+                <th>Estado</th>
+                <th>XP</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-alumnos">
+              <tr><td colspan="7" class="muted">Sin datos cargados todavía.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 2: VENCIMIENTOS Y AVISOS -->
+    <section id="tab-avisos" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Alertas de Vencimiento y Automación de Correos</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btn-simular-avisos" class="btn-secondary btn-sm" type="button">Simular candidatos (sin enviar)</button>
+            <button id="btn-ejecutar-avisos" class="btn-primary btn-sm" type="button">Ejecutar envío de avisos ahora</button>
+          </div>
+        </div>
+        <p class="muted">
+          Hitos contemplados: 5 a 7 días antes, 2 días antes, mismo día y día siguiente al vencimiento. Al renovar se limpia el aviso y se suspende el ciclo previo.
+        </p>
+        <div class="table-wrap mt-12">
+          <table>
+            <thead>
+              <tr>
+                <th>Alumno</th>
+                <th>Plan</th>
+                <th>Vencimiento Efectivo</th>
+                <th>Estado</th>
+                <th>Último Aviso</th>
+                <th>Cobertura PRO</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-alertas">
+              <tr><td colspan="6" class="muted">Sin alertas cargadas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="resultado-avisos" class="pre-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: DIAGNÓSTICO DEL CATÁLOGO -->
+    <section id="tab-catalogo" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2>Diagnóstico del Catálogo (Rutas, Cursos y Perícopas)</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <select id="filtro-severidad" style="width:150px;">
+              <option value="todos">Todas las marcas</option>
+              <option value="aviso">Aviso</option>
+              <option value="info">Inactivo / Info</option>
+              <option value="error">Error</option>
+            </select>
+            <button id="btn-correr-diagnostico" class="btn-dark btn-sm" type="button">Ejecutar diagnóstico</button>
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Rutas Config</div><div id="diag-rutas" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Clases Entrenamiento</div><div id="diag-clases" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Clases Inactivas</div><div id="diag-inactivas" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Perícopas</div><div id="diag-pericopas" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Hallazgos</div><div id="diag-hallazgos" class="kpi-val">0</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hoja</th>
+                <th>Fila</th>
+                <th>ID / Referencia</th>
+                <th>Tipo</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-diagnostico">
+              <tr><td colspan="5" class="muted">Haz clic en "Ejecutar diagnóstico" para revisar el catálogo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const GUARDIAN_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
+      const TOKEN_STORAGE_KEY = "scriptorium_admin_token_session";
+
+      let alumnosCache = [];
+      let alertasCache = [];
+      let hallazgosCache = [];
+
+      const el = (id) => document.getElementById(id);
+
+      function mostrarToast(msg, esError = false) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.className = "toast show" + (esError ? " error" : "");
+        clearTimeout(mostrarToast._timer);
+        mostrarToast._timer = setTimeout(() => {
+          t.className = "toast";
+        }, 4200);
+      }
+
+      function obtenerToken() {
+        return (sessionStorage.getItem(TOKEN_STORAGE_KEY) || "").trim();
+      }
+
+      function guardarToken(token) {
+        sessionStorage.setItem(TOKEN_STORAGE_KEY, String(token || "").trim());
+      }
+
+      function limpiarToken() {
+        sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+      }
+
+      async function postAdmin(accion, extraPayload = {}) {
+        const adminToken = obtenerToken();
+        if (!adminToken) {
+          throw new Error("No hay token de administrador activo en la sesión.");
+        }
+
+        const resp = await fetch(GUARDIAN_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            accion,
+            admin_token: adminToken,
+            ...extraPayload
+          })
+        });
+
+        const data = await resp.json();
+        if (!data || data.ok === false) {
+          throw new Error((data && (data.error || data.mensaje)) || "Error en la operación administrativa.");
+        }
+        return data;
+      }
+
+      function formatearFechaCorta(isoStr) {
+        if (!isoStr) return "—";
+        const dt = new Date(isoStr);
+        if (isNaN(dt.getTime())) return isoStr;
+        return dt.toLocaleDateString("es-PE", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        });
+      }
+
+      function badgeEstado(estado) {
+        const est = String(estado || "activa").toLowerCase();
+        const cls = ["activa", "por_vencer", "vencida", "revocado", "error", "aviso", "info"].includes(est)
+          ? est
+          : "info";
+        return `<span class="badge b-${cls}">${est.replace("_", " ")}</span>`;
+      }
+
+      function escapeHtml(txt) {
+        return String(txt || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function activarVistaPanel(activa) {
+        el("vista-login").classList.toggle("hidden", activa);
+        el("vista-panel").classList.toggle("hidden", !activa);
+        el("topbar-session").classList.toggle("hidden", !activa);
+      }
+
+      function renderResumenPanel(data) {
+        const m = data.metricas || {};
+        el("kpi-total").textContent = m.total_alumnos ?? 0;
+        el("kpi-activos").textContent = m.activos ?? 0;
+        el("kpi-por-vencer").textContent = m.por_vencer ?? 0;
+        el("kpi-vencidos").textContent = m.vencidos ?? 0;
+        el("kpi-revocados").textContent = m.revocados ?? 0;
+        el("kpi-xp").textContent = m.xp_total ?? 0;
+        el("kpi-cobertura-pro").textContent = m.cubiertos_hyeronimus_pro ?? 0;
+
+        const planes = m.por_plan || {};
+        el("planes-distribucion").innerHTML = [
+          `<span class="planes-pill"><strong>Mensual:</strong> ${planes.mensual ?? 0}</span>`,
+          `<span class="planes-pill"><strong>Trimestral:</strong> ${planes.trimestral ?? 0}</span>`,
+          `<span class="planes-pill"><strong>Semestral:</strong> ${planes.semestral ?? 0}</span>`,
+          `<span class="planes-pill"><strong>Anual:</strong> ${planes.anual ?? 0}</span>`
+        ].join("");
+
+        el("lbl-ultima-actualizacion").textContent = data.generado_en
+          ? "Actualizado: " + new Date(data.generado_en).toLocaleTimeString()
+          : "";
+
+        alertasCache = Array.isArray(data.alertas_vencimiento) ? data.alertas_vencimiento : [];
+        renderAlertas();
+      }
+
+      function renderAlumnos(lista) {
+        const tbody = el("tbody-alumnos");
+        if (!Array.isArray(lista) || lista.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="muted">No se encontraron alumnos con ese criterio.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = lista.map((al) => {
+          const subsHtml = Array.isArray(al.suscripciones_productos) && al.suscripciones_productos.length > 0
+            ? `<ul class="sub-list">${al.suscripciones_productos.map((s) =>
+                `<li><strong>${escapeHtml(s.codigo_producto)}</strong> · ${escapeHtml(s.plan_actual)} · vence ${formatearFechaCorta(s.fecha_vencimiento)}${s.cubierto_por_otro_producto ? " <em>(cubierto PRO)</em>" : ""}</li>`
+              ).join("")}</ul>`
+            : "";
+
+          return `
+            <tr data-email="${escapeHtml(al.email)}">
+              <td>
+                <strong>${escapeHtml(al.nombre)}</strong><br />
+                <span class="muted">${escapeHtml(al.email)}</span>
+              </td>
+              <td><code>${escapeHtml(al.pin || "—")}</code></td>
+              <td>
+                <div>${escapeHtml(al.cursos_comprados || "—")}</div>
+                <div class="muted">Plan: <strong>${escapeHtml(al.plan_actual || "mensual")}</strong></div>
+                ${subsHtml}
+              </td>
+              <td>
+                <div>Inicio: ${formatearFechaCorta(al.fecha_inicio_suscripcion)}</div>
+                <div>Vence: <strong>${formatearFechaCorta(al.fecha_vencimiento_efectiva || al.fecha_vencimiento)}</strong></div>
+              </td>
+              <td>
+                ${badgeEstado(al.estado_suscripcion)}
+                ${al.ultimo_aviso_enviado ? `<div class="muted">Aviso: ${escapeHtml(al.ultimo_aviso_enviado)}</div>` : ""}
+              </td>
+              <td>${Number(al.xp_acumulados || 0)}</td>
+              <td>
+                <div class="row-actions">
+                  <button class="btn-secondary btn-sm" data-act="cargar" data-email="${escapeHtml(al.email)}" type="button">Editar</button>
+                  <button class="btn-dark btn-sm" data-act="renovar" data-email="${escapeHtml(al.email)}" type="button">Renovar</button>
+                  <button class="btn-secondary btn-sm" data-act="pin" data-email="${escapeHtml(al.email)}" type="button">Nuevo PIN</button>
+                  ${al.estado_suscripcion === "revocado"
+                    ? `<button class="btn-secondary btn-sm" data-act="reactivar" data-email="${escapeHtml(al.email)}" type="button">Reactivar</button>`
+                    : `<button class="btn-primary btn-sm" data-act="revocar" data-email="${escapeHtml(al.email)}" type="button">Revocar</button>`
+                  }
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderAlertas() {
+        const tbody = el("tbody-alertas");
+        if (!alertasCache.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="muted">No hay suscripciones por vencer ni vencidas en este momento.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = alertasCache.map((item) => `
+          <tr>
+            <td><strong>${escapeHtml(item.nombre)}</strong><br /><span class="muted">${escapeHtml(item.email)}</span></td>
+            <td>${escapeHtml(item.plan_actual || "—")}</td>
+            <td>${formatearFechaCorta(item.fecha_vencimiento_efectiva)}</td>
+            <td>${badgeEstado(item.estado_suscripcion)}</td>
+            <td>${escapeHtml(item.ultimo_aviso_enviado || "ninguno")}</td>
+            <td>${item.hyeronimus_cubierto_por_otro ? "Sí (cubierto)" : "No"}</td>
+          </tr>
+        `).join("");
+      }
+
+      function renderDiagnostico(data) {
+        const r = data.resumen || {};
+        el("diag-rutas").textContent = r.total_rutas_config ?? 0;
+        el("diag-clases").textContent = r.total_clases_entrenamiento ?? 0;
+        el("diag-inactivas").textContent = r.clases_inactivas ?? 0;
+        el("diag-pericopas").textContent = r.total_pericopas ?? 0;
+        el("diag-hallazgos").textContent = r.total_hallazgos ?? 0;
+
+        hallazgosCache = Array.isArray(data.hallazgos) ? data.hallazgos : [];
+        filtrarYRenderHallazgos();
+      }
+
+      function filtrarYRenderHallazgos() {
+        const sev = el("filtro-severidad").value;
+        const tbody = el("tbody-diagnostico");
+        const items = sev === "todos"
+          ? hallazgosCache
+          : hallazgosCache.filter((h) => String(h.severidad || "").toLowerCase() === sev);
+
+        if (!items.length) {
+          tbody.innerHTML = `<tr><td colspan="5" class="muted">Sin hallazgos para el filtro seleccionado.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = items.map((h) => `
+          <tr>
+            <td>${escapeHtml(h.hoja)}</td>
+            <td>${escapeHtml(h.fila)}</td>
+            <td><code>${escapeHtml(h.id)}</code></td>
+            <td>${badgeEstado(h.severidad)}</td>
+            <td>${escapeHtml(h.motivo)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function cargarAlumnoEnFormulario(email) {
+        const al = alumnosCache.find((x) => x.email === email);
+        if (!al) return;
+
+        el("al-email").value = al.email || "";
+        el("al-nombre").value = al.nombre || "";
+        el("al-cursos").value = al.cursos_comprados || "hyeronimus_pro";
+        el("al-producto").value = "hyeronimus_pro";
+        el("al-plan").value = al.plan_actual || "mensual";
+        el("al-pin").value = al.pin || "";
+        el("al-inicio").value = formatearFechaCorta(al.fecha_inicio_suscripcion) !== "—" ? formatearFechaCorta(al.fecha_inicio_suscripcion) : "";
+        el("al-venc").value = formatearFechaCorta(al.fecha_vencimiento) !== "—" ? formatearFechaCorta(al.fecha_vencimiento) : "";
+        el("al-estado").value = al.estado_suscripcion || "";
+        el("form-alumno-titulo").textContent = "Editando a " + al.email;
+        el("al-email").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function limpiarFormularioAlumno() {
+        el("form-alumno").reset();
+        el("al-cursos").value = "hyeronimus_pro";
+        el("al-producto").value = "hyeronimus_pro";
+        el("al-order-id").value = "ADMIN-MANUAL";
+        el("form-alumno-titulo").textContent = "Alta o Renovación de Alumno / Suscripción";
+      }
+
+      async function cargarPanelYAlumnos() {
+        const [resumen, listado] = await Promise.all([
+          postAdmin("admin_resumen_panel"),
+          postAdmin("admin_listar_alumnos", {
+            q: el("buscar-alumno").value.trim(),
+            estado: el("filtro-estado").value
+          })
+        ]);
+        renderResumenPanel(resumen);
+        alumnosCache = Array.isArray(listado.alumnos) ? listado.alumnos : [];
+        renderAlumnos(alumnosCache);
+      }
+
+      // Login
+      el("form-login-admin").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        el("login-error").textContent = "";
+        const tokenIngresado = el("input-admin-token").value.trim();
+        if (!tokenIngresado) return;
+
+        el("btn-entrar-admin").disabled = true;
+        guardarToken(tokenIngresado);
+
+        try {
+          await cargarPanelYAlumnos();
+          activarVistaPanel(true);
+          el("input-admin-token").value = "";
+          mostrarToast("Sesión administrativa iniciada.");
+        } catch (err) {
+          limpiarToken();
+          el("login-error").textContent = err.message || "No se pudo validar el token.";
+        } finally {
+          el("btn-entrar-admin").disabled = false;
+        }
+      });
+
+      el("btn-bloquear-sesion").addEventListener("click", () => {
+        limpiarToken();
+        alumnosCache = [];
+        alertasCache = [];
+        hallazgosCache = [];
+        activarVistaPanel(false);
+        mostrarToast("Sesión bloqueada.");
+      });
+
+      el("btn-refrescar-todo").addEventListener("click", async () => {
+        try {
+          await cargarPanelYAlumnos();
+          mostrarToast("Datos actualizados.");
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          el("tab-alumnos").classList.toggle("hidden", tab !== "alumnos");
+          el("tab-avisos").classList.toggle("hidden", tab !== "avisos");
+          el("tab-catalogo").classList.toggle("hidden", tab !== "catalogo");
+
+          if (tab === "catalogo" && hallazgosCache.length === 0) {
+            try {
+              const diag = await postAdmin("admin_diagnostico_catalogo");
+              renderDiagnostico(diag);
+            } catch (err) {
+              mostrarToast(err.message, true);
+            }
+          }
+        });
+      });
+
+      // Alta / Inscripción
+      el("form-alumno").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          const res = await postAdmin("inscribir_alumno", {
+            email: el("al-email").value.trim(),
+            nombre: el("al-nombre").value.trim(),
+            cursos: el("al-cursos").value.trim() || "hyeronimus_pro",
+            producto: el("al-producto").value.trim() || "hyeronimus_pro",
+            plan: el("al-plan").value,
+            pin: el("al-pin").value.trim(),
+            fecha_inicio: el("al-inicio").value.trim(),
+            fecha_vencimiento: el("al-venc").value.trim(),
+            order_id: el("al-order-id").value.trim() || "ADMIN-MANUAL"
+          });
+          const pinInfo = res && res.alumno && res.alumno.pin ? ` (PIN: ${res.alumno.pin})` : "";
+          mostrarToast((res.mensaje || "Registro guardado.") + pinInfo);
+          await cargarPanelYAlumnos();
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      // Renovar desde formulario
+      el("btn-renovar-alumno").addEventListener("click", async () => {
+        const email = el("al-email").value.trim();
+        if (!email) {
+          mostrarToast("Ingresa el correo del alumno a renovar.", true);
+          return;
+        }
+        try {
+          const res = await postAdmin("renovar_suscripcion", {
+            email,
+            nombre: el("al-nombre").value.trim(),
+            cursos: el("al-cursos").value.trim(),
+            producto: el("al-producto").value.trim() || "hyeronimus_pro",
+            plan: el("al-plan").value,
+            fecha_inicio: el("al-inicio").value.trim(),
+            fecha_vencimiento: el("al-venc").value.trim()
+          });
+          mostrarToast(res.mensaje || "Suscripción renovada.");
+          await cargarPanelYAlumnos();
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      // Edición directa de fechas/plan/estado desde formulario
+      el("btn-editar-suscripcion").addEventListener("click", async () => {
+        const email = el("al-email").value.trim();
+        if (!email) {
+          mostrarToast("Ingresa el correo del alumno a editar.", true);
+          return;
+        }
+        try {
+          const res = await postAdmin("admin_editar_suscripcion", {
+            email,
+            nombre: el("al-nombre").value.trim(),
+            cursos: el("al-cursos").value.trim(),
+            codigo_producto: el("al-producto").value.trim() || "hyeronimus_pro",
+            plan: el("al-plan").value,
+            fecha_inicio: el("al-inicio").value.trim(),
+            fecha_vencimiento: el("al-venc").value.trim(),
+            estado: el("al-estado").value
+          });
+          mostrarToast(res.mensaje || "Suscripción editada.");
+          await cargarPanelYAlumnos();
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      el("btn-limpiar-form-alumno").addEventListener("click", limpiarFormularioAlumno);
+
+      // Buscar alumnos
+      el("btn-buscar-alumnos").addEventListener("click", async () => {
+        try {
+          const listado = await postAdmin("admin_listar_alumnos", {
+            q: el("buscar-alumno").value.trim(),
+            estado: el("filtro-estado").value
+          });
+          alumnosCache = Array.isArray(listado.alumnos) ? listado.alumnos : [];
+          renderAlumnos(alumnosCache);
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      // Acciones por fila en alumnos
+      el("tbody-alumnos").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        const act = btn.dataset.act;
+        const email = btn.dataset.email;
+        if (!email) return;
+
+        if (act === "cargar") {
+          cargarAlumnoEnFormulario(email);
+          return;
+        }
+
+        try {
+          if (act === "renovar") {
+            const res = await postAdmin("renovar_suscripcion", { email });
+            mostrarToast(res.mensaje || "Suscripción renovada para " + email);
+          } else if (act === "pin") {
+            const res = await postAdmin("regenerar_pin", { email });
+            mostrarToast(`Nuevo PIN para ${email}: ${res.pin}`);
+          } else if (act === "revocar") {
+            const res = await postAdmin("revocar_acceso", { email });
+            mostrarToast(res.mensaje || "Acceso revocado para " + email);
+          } else if (act === "reactivar") {
+            const res = await postAdmin("reactivar_acceso", { email });
+            mostrarToast(res.mensaje || "Acceso reactivado para " + email);
+          }
+          await cargarPanelYAlumnos();
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      // Avisos de vencimiento
+      el("btn-simular-avisos").addEventListener("click", async () => {
+        try {
+          const res = await postAdmin("probar_avisos_vencimiento", { modo_prueba: true });
+          const box = el("resultado-avisos");
+          box.classList.remove("hidden");
+          box.textContent = JSON.stringify(res, null, 2);
+          mostrarToast(`Candidatos detectados: ${res.total_candidatos ?? 0}`);
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      el("btn-ejecutar-avisos").addEventListener("click", async () => {
+        try {
+          const res = await postAdmin("probar_avisos_vencimiento", { modo_prueba: false });
+          const box = el("resultado-avisos");
+          box.classList.remove("hidden");
+          box.textContent = JSON.stringify(res, null, 2);
+          mostrarToast(res.mensaje || "Proceso de avisos ejecutado.");
+          await cargarPanelYAlumnos();
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      // Diagnóstico catálogo
+      el("btn-correr-diagnostico").addEventListener("click", async () => {
+        try {
+          const diag = await postAdmin("admin_diagnostico_catalogo");
+          renderDiagnostico(diag);
+          mostrarToast("Diagnóstico de catálogo completado.");
+        } catch (err) {
+          mostrarToast(err.message, true);
+        }
+      });
+
+      el("filtro-severidad").addEventListener("change", filtrarYRenderHallazgos);
+
+      // Restaurar si ya había token en sesión
+      if (obtenerToken()) {
+        cargarPanelYAlumnos()
+          .then(() => activarVistaPanel(true))
+          .catch(() => limpiarToken());
+      }
+    })();
+  </script>
+</body>
+</html>
