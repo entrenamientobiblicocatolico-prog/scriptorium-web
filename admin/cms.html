@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS Editorial — Scriptorium &amp; Hyeronimus</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f4f6f5;
+      --bg-card: #ffffff;
+      --bg-soft: #f8faf9;
+      --bg-code: #0f172a;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --brand-dark: #071b11;
+      --brand-accent: #8b0000;
+      --brand-accent-hover: #6e0000;
+      --border-soft: #dce3df;
+      --ok-bg: #dcfce7;
+      --ok-ink: #166534;
+      --warn-bg: #fef9c3;
+      --warn-ink: #854d0e;
+      --err-bg: #fee2e2;
+      --err-ink: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-ink: #075985;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(7, 27, 17, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--brand-accent);
+    }
+
+    .topbar-brand h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-brand p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-env {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 22px auto;
+      padding: 0 18px 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-accent-hover);
+    }
+
+    .btn-dark {
+      background: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: #133523;
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      border-color: var(--border-soft);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #eef2f0;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-main);
+    }
+
+    .field small {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--ink-main);
+      background: #ffffff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--brand-dark);
+      box-shadow: 0 0 0 3px rgba(7, 27, 17, 0.08);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .auth-box {
+      max-width: 520px;
+      margin: 40px auto;
+    }
+
+    .auth-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .auth-row .field {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid #86efac;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid #fde047;
+    }
+
+    .alert-err {
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid #fca5a5;
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      color: var(--info-ink);
+      border: 1px solid #7dd3fc;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th,
+    td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-soft);
+      font-weight: 700;
+      color: var(--brand-dark);
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #f9fbfa;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .pill-activo {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .pill-oculto,
+    .pill-inactivo {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .pill-pro {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      white-space: nowrap;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .preview-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .preview-box h4 {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      color: var(--brand-dark);
+    }
+
+    .preview-rendered {
+      font-size: 0.92rem;
+    }
+
+    .preview-rendered pre {
+      background: var(--bg-code);
+      color: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .drive-results {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .drive-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      font-size: 0.84rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius);
+      max-width: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      color: var(--brand-dark);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h1>CMS Editorial — Scriptorium &amp; Hyeronimus</h1>
+      <p>Fase 2 · Gestión de rutas, entrenamientos, mochilas, perícopas canónicas y validación de Drive</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="estadoConexionBadge" class="badge-env">Sin sesión</span>
+      <button id="btnRecargarRutasTop" type="button" class="btn btn-ghost-light btn-sm hidden">Actualizar rutas</button>
+      <button id="btnCerrarSesion" type="button" class="btn btn-ghost-light btn-sm hidden">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alertaGlobal" class="alert" role="alert"></div>
+
+    <!-- ACCESO -->
+    <section id="seccionLogin" class="card auth-box">
+      <h2 class="card-title">Acceso al CMS Editorial</h2>
+      <p class="muted" style="margin: 6px 0 16px;">
+        Ingresa tu <strong>ADMIN_TOKEN</strong> para operar sobre el catálogo de Google Sheets a través de <code>portero-scriptorium</code>.
+      </p>
+      <form id="formLoginCms">
+        <div class="auth-row">
+          <div class="field">
+            <label for="inputAdminToken">Token de Administrador (ADMIN_TOKEN)</label>
+            <input
+              id="inputAdminToken"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Pega aquí tu ADMIN_TOKEN"
+              required
+            />
+          </div>
+          <button id="btnEntrarCms" type="submit" class="btn btn-primary">Entrar al CMS</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PANEL PRINCIPAL -->
+    <section id="seccionCms" class="hidden">
+      <!-- BARRA DE PESTAÑA Y FILTROS -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Explorador de Pestañas del Catálogo</h2>
+            <span id="resumenPestana" class="muted">Selecciona una pestaña para cargar sus registros.</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnNuevoRegistro" type="button" class="btn btn-primary">+ Nuevo registro</button>
+            <button id="btnRefrescarLista" type="button" class="btn btn-secondary">Refrescar lista</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="field">
+            <label for="selectHoja">Pestaña editorial</label>
+            <select id="selectHoja">
+              <optgroup label="Programas, Entrenamientos y Mochila">
+                <option value="Cursos_Entrenamiento">Cursos_Entrenamiento</option>
+                <option value="Config_Rutas_Mochila">Config_Rutas_Mochila</option>
+                <option value="Recursos_Mochila">Recursos_Mochila</option>
+              </optgroup>
+              <optgroup label="Hojas Canónicas de Perícopas">
+                <option value="01_Pentateuco">01_Pentateuco</option>
+                <option value="02_Historicos">02_Historicos</option>
+                <option value="03_Sapienciales">03_Sapienciales</option>
+                <option value="04_Profeticos">04_Profeticos</option>
+                <option value="05_Evangelios_Hechos">05_Evangelios_Hechos</option>
+                <option value="06_Cartas_Apocalipsis">06_Cartas_Apocalipsis</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="selectFiltroEstado">Filtro por Estado</label>
+            <select id="selectFiltroEstado">
+              <option value="todos">Todos los estados</option>
+              <option value="Activo">Activo</option>
+              <option value="Oculto">Oculto</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="inputBusqueda">Buscar texto / ID / título</label>
+            <input id="inputBusqueda" type="text" placeholder="Ej. M10P, GEN_001, salmos, bienvenida..." />
+          </div>
+
+          <div class="field">
+            <label for="inputIdsDriveManual">Validar IDs o URLs de Google Drive</label>
+            <div style="display:flex; gap:6px;">
+              <input id="inputIdsDriveManual" type="text" placeholder="ID1, ID2 o URL de Drive" />
+              <button id="btnValidarDriveManual" type="button" class="btn btn-secondary btn-sm">Validar</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="contenedorResultadosDrive" class="drive-results hidden"></div>
+
+        <div class="toolbar-buttons">
+          <span class="muted">Atajo de pestañas:</span>
+          <button type="button" class="btn btn-secondary btn-sm btn-tab-quick" data-hoja="Cursos_Entrenamiento">Cursos_Entrenamiento</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-tab-quick" data-hoja="Config_Rutas_Mochila">Config_Rutas_Mochila</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-tab-quick" data-hoja="Recursos_Mochila">Recursos_Mochila</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-tab-quick" data-hoja="01_Pentateuco">01_Pentateuco</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-tab-quick" data-hoja="03_Sapienciales">03_Sapienciales</button>
+        </div>
+      </div>
+
+      <!-- TABLA DE REGISTROS -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="tituloTablaRegistros">Registros</h3>
+          <span id="contadorRegistros" class="muted">0 registros</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="theadRegistros"></thead>
+            <tbody id="tbodyRegistros">
+              <tr>
+                <td colspan="6" class="muted" style="text-align:center; padding:24px;">
+                  Cargando registros...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FORMULARIO DE CREACIÓN / EDICIÓN -->
+      <div id="tarjetaFormulario" class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="tituloFormulario">Nuevo registro</h3>
+            <span id="subtituloFormulario" class="muted">Completa los campos según la pestaña activa.</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnLimpiarFormulario" type="button" class="btn btn-secondary btn-sm">Limpiar / Nuevo</button>
+          </div>
+        </div>
+
+        <form id="formRegistroCms">
+          <div id="camposFormulario" class="editor-grid"></div>
+
+          <div class="toolbar-buttons">
+            <button id="btnGuardarRegistro" type="submit" class="btn btn-primary">Guardar en Catálogo</button>
+            <button id="btnGuardarYValidarDrive" type="button" class="btn btn-dark">Guardar y validar IDs de Drive</button>
+            <button id="btnPrevisualizarMd" type="button" class="btn btn-secondary">Vista previa Markdown</button>
+          </div>
+        </form>
+
+        <div id="cajaPreviewMd" class="preview-box hidden">
+          <h4>Vista previa de contenido Markdown / texto</h4>
+          <div id="contenidoPreviewMd" class="preview-rendered"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PARA DUPLICAR REGISTRO -->
+  <div id="modalDuplicar" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tituloModalDuplicar">
+    <div class="modal-card">
+      <h3 id="tituloModalDuplicar">Duplicar registro desde plantilla</h3>
+      <p class="muted" id="descripcionModalDuplicar" style="margin: 0 0 12px;"></p>
+      <form id="formDuplicarRegistro">
+        <div class="field">
+          <label for="inputNuevoIdDuplicar">Nuevo identificador único (ID / Código)</label>
+          <input id="inputNuevoIdDuplicar" type="text" required placeholder="Ej. M10P_M01_050 o GEN_002_008" />
+          <small>Se verificará que no exista ya en la pestaña actual.</small>
+        </div>
+        <div class="modal-actions">
+          <button id="btnCancelarDuplicar" type="button" class="btn btn-secondary">Cancelar</button>
+          <button id="btnConfirmarDuplicar" type="submit" class="btn btn-primary">Crear copia</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var WORKER_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
+      var STORAGE_KEY_TOKEN = "scriptorium_cms_admin_token_v1";
+
+      var state = {
+        token: "",
+        hoja: "Cursos_Entrenamiento",
+        encabezados: [],
+        registros: [],
+        rutasConfig: [],
+        registroEditando: null, // null = crear nuevo, o fila_sheet existente
+        duplicarOrigen: null
+      };
+
+      var el = {
+        alertaGlobal: document.getElementById("alertaGlobal"),
+        seccionLogin: document.getElementById("seccionLogin"),
+        seccionCms: document.getElementById("seccionCms"),
+        formLoginCms: document.getElementById("formLoginCms"),
+        inputAdminToken: document.getElementById("inputAdminToken"),
+        btnEntrarCms: document.getElementById("btnEntrarCms"),
+        btnCerrarSesion: document.getElementById("btnCerrarSesion"),
+        btnRecargarRutasTop: document.getElementById("btnRecargarRutasTop"),
+        estadoConexionBadge: document.getElementById("estadoConexionBadge"),
+        selectHoja: document.getElementById("selectHoja"),
+        selectFiltroEstado: document.getElementById("selectFiltroEstado"),
+        inputBusqueda: document.getElementById("inputBusqueda"),
+        inputIdsDriveManual: document.getElementById("inputIdsDriveManual"),
+        btnValidarDriveManual: document.getElementById("btnValidarDriveManual"),
+        contenedorResultadosDrive: document.getElementById("contenedorResultadosDrive"),
+        btnNuevoRegistro: document.getElementById("btnNuevoRegistro"),
+        btnRefrescarLista: document.getElementById("btnRefrescarLista"),
+        resumenPestana: document.getElementById("resumenPestana"),
+        tituloTablaRegistros: document.getElementById("tituloTablaRegistros"),
+        contadorRegistros: document.getElementById("contadorRegistros"),
+        theadRegistros: document.getElementById("theadRegistros"),
+        tbodyRegistros: document.getElementById("tbodyRegistros"),
+        tarjetaFormulario: document.getElementById("tarjetaFormulario"),
+        tituloFormulario: document.getElementById("tituloFormulario"),
+        subtituloFormulario: document.getElementById("subtituloFormulario"),
+        btnLimpiarFormulario: document.getElementById("btnLimpiarFormulario"),
+        formRegistroCms: document.getElementById("formRegistroCms"),
+        camposFormulario: document.getElementById("camposFormulario"),
+        btnGuardarRegistro: document.getElementById("btnGuardarRegistro"),
+        btnGuardarYValidarDrive: document.getElementById("btnGuardarYValidarDrive"),
+        btnPrevisualizarMd: document.getElementById("btnPrevisualizarMd"),
+        cajaPreviewMd: document.getElementById("cajaPreviewMd"),
+        contenidoPreviewMd: document.getElementById("contenidoPreviewMd"),
+        modalDuplicar: document.getElementById("modalDuplicar"),
+        descripcionModalDuplicar: document.getElementById("descripcionModalDuplicar"),
+        formDuplicarRegistro: document.getElementById("formDuplicarRegistro"),
+        inputNuevoIdDuplicar: document.getElementById("inputNuevoIdDuplicar"),
+        btnCancelarDuplicar: document.getElementById("btnCancelarDuplicar"),
+        btnConfirmarDuplicar: document.getElementById("btnConfirmarDuplicar")
+      };
+
+      function mostrarAlerta(tipo, mensaje) {
+        var clases = {
+          ok: "alert alert-ok show",
+          warn: "alert alert-warn show",
+          err: "alert alert-err show",
+          info: "alert alert-info show"
+        };
+        el.alertaGlobal.className = clases[tipo] || "alert alert-info show";
+        el.alertaGlobal.textContent = mensaje;
+      }
+
+      function ocultarAlerta() {
+        el.alertaGlobal.className = "alert";
+        el.alertaGlobal.textContent = "";
+      }
+
+      function normKey(k) {
+        return String(k || "")
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "_");
+      }
+
+      function escaparHtml(str) {
+        return String(str === null || str === undefined ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderMarkdownSeguro(mdTexto) {
+        var raw = String(mdTexto || "");
+        if (!raw.trim()) {
+          return "<p class='muted'>Sin contenido para previsualizar.</p>";
+        }
+        var html = "";
+        if (window.marked && typeof window.marked.parse === "function") {
+          html = window.marked.parse(raw);
+        } else {
+          html = "<pre>" + escaparHtml(raw) + "</pre>";
+        }
+        if (window.DOMPurify && typeof window.DOMPurify.sanitize === "function") {
+          return window.DOMPurify.sanitize(html);
+        }
+        return html;
+      }
+
+      async function postBackend(bodyObj) {
+        var payload = Object.assign({}, bodyObj);
+        if (state.token && !payload.admin_token) {
+          payload.admin_token = state.token;
+        }
+        var resp = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json; charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        var data = await resp.json();
+        if (!data || data.ok === false) {
+          var errMsg = (data && (data.error || data.mensaje)) || "Error en la respuesta del servidor.";
+          throw new Error(errMsg);
+        }
+        return data;
+      }
+
+      async function cargarRutasConfig() {
+        try {
+          var resp = await fetch(WORKER_URL + "?accion=catalogo_completo");
+          var data = await resp.json();
+          if (data && data.ok && Array.isArray(data.programas)) {
+            state.rutasConfig = data.programas.map(function (p) {
+              return {
+                codigo_ruta: p.codigoRuta || "",
+                titulo_oficial: p.tituloOficial || "",
+                tipo_ruta: p.tipoRuta || "",
+                etapa_ruta: p.etapaRuta || "",
+                xp_base_clase: p.xpBaseClase || 20
+              };
+            });
+          }
+        } catch (err) {
+          // No bloquea el CMS si catalogo_completo no responde en algún momento
+        }
+      }
+
+      function buscarRutaPorCodigo(codigo) {
+        var target = String(codigo || "").trim().toLowerCase();
+        if (!target) return null;
+        for (var i = 0; i < state.rutasConfig.length; i++) {
+          if (String(state.rutasConfig[i].codigo_ruta || "").trim().toLowerCase() === target) {
+            return state.rutasConfig[i];
+          }
+        }
+        return null;
+      }
+
+      function setSesionActiva(token) {
+        state.token = token;
+        try {
+          sessionStorage.setItem(STORAGE_KEY_TOKEN, token);
+        } catch (e) {}
+        el.seccionLogin.classList.add("hidden");
+        el.seccionCms.classList.remove("hidden");
+        el.btnCerrarSesion.classList.remove("hidden");
+        el.btnRecargarRutasTop.classList.remove("hidden");
+        el.estadoConexionBadge.textContent = "Conectado · Admin";
+      }
+
+      function cerrarSesion() {
+        state.token = "";
+        try {
+          sessionStorage.removeItem(STORAGE_KEY_TOKEN);
+        } catch (e) {}
+        el.inputAdminToken.value = "";
+        el.seccionCms.classList.add("hidden");
+        el.seccionLogin.classList.remove("hidden");
+        el.btnCerrarSesion.classList.add("hidden");
+        el.btnRecargarRutasTop.classList.add("hidden");
+        el.estadoConexionBadge.textContent = "Sin sesión";
+        ocultarAlerta();
+      }
+
+      async function cargarRegistros(mantenerFormulario) {
+        ocultarAlerta();
+        el.tbodyRegistros.innerHTML = "<tr><td colspan='6' class='muted' style='padding:20px;text-align:center;'>Cargando registros de " + escaparHtml(state.hoja) + "...</td></tr>";
+
+        try {
+          var data = await postBackend({
+            accion: "cms_listar_registros",
+            hoja: state.hoja,
+            estado: el.selectFiltroEstado.value,
+            q: el.inputBusqueda.value.trim()
+          });
+
+          state.encabezados = Array.isArray(data.encabezados) && data.encabezados.length > 0
+            ? data.encabezados
+            : obtenerEncabezadosRespaldo(state.hoja);
+          state.registros = Array.isArray(data.registros) ? data.registros : [];
+
+          el.resumenPestana.textContent = "Hoja: " + state.hoja + " · " + state.encabezados.length + " columnas detectadas";
+          el.tituloTablaRegistros.textContent = "Registros en " + state.hoja;
+          el.contadorRegistros.textContent = state.registros.length + (state.registros.length === 1 ? " registro" : " registros");
+
+          renderTabla();
+          if (!mantenerFormulario) {
+            prepararFormularioNuevo();
+          }
+        } catch (err) {
+          mostrarAlerta("err", err.message || String(err));
+          el.tbodyRegistros.innerHTML = "<tr><td colspan='6' class='muted' style='padding:20px;text-align:center;'>No se pudieron cargar los registros.</td></tr>";
+        }
+      }
+
+      function obtenerEncabezadosRespaldo(hoja) {
+        if (hoja === "Cursos_Entrenamiento") {
+          return [
+            "ID_Clase", "ID_Curso", "Modulo", "Orden_Modulo", "Tema_Nodo", "Orden_Tema",
+            "Titulo_Clase", "Orden_Clase", "Estado", "Plataforma_Video", "ID_Embed_Video",
+            "Descripcion_Video", "Contenido_MD", "ID_Texto_MD", "ID_Recursos",
+            "XP_Clase", "XP_Bono_Modulo", "Hyeronimus_PRO", "Codigo_Ruta", "Titulo_Oficial"
+          ];
+        }
+        if (hoja === "Config_Rutas_Mochila") {
+          return [
+            "Codigo_Ruta", "Tipo_Ruta", "Titulo_Oficial", "Subtitulo_Descripcion",
+            "Fecha_Campamento", "URL_Video_Marco", "URL_Mochila_Drive", "URL_Comunidad_WA",
+            "XP_Base_Clase", "XP_Bono_Modulo", "XP_Bono_Cierre", "Premio_Simbolico", "Etapa_Ruta"
+          ];
+        }
+        if (hoja === "Recursos_Mochila") {
+          return [
+            "ID_Recurso", "Titulo", "Categoria", "Subcategoria", "Formato",
+            "Programas_Vinculados", "Descripcion", "URL_Destino", "Estado"
+          ];
+        }
+        return [
+          "ID_Pericopa", "Libro", "Cap_Inicio", "Cap_Fin", "Orden_Canonico",
+          "Cita_Display", "Titulo_Pericopa", "Etapa_Ruta", "Modulo_Ruta", "Tema_Ruta",
+          "Plataforma_Video", "ID_Embed_Video", "ID_Resumen_MD", "ID_Lectio_MD",
+          "ID_Ficha_MD", "ID_Comentario_PDF", "ID_Accion_MD", "ID_Audio_Drive",
+          "URL_Audio_Directo", "URL_Video_Lectio_YT", "Codigo_Ruta", "Titulo_Oficial"
+        ];
+      }
+
+      function obtenerCampoPorCandidatos(obj, candidatos) {
+        if (!obj) return "";
+        var keys = Object.keys(obj);
+        for (var c = 0; c < candidatos.length; c++) {
+          var target = normKey(candidatos[c]);
+          for (var k = 0; k < keys.length; k++) {
+            if (normKey(keys[k]) === target) {
+              return obj[keys[k]];
+            }
+          }
+        }
+        return "";
+      }
+
+      function renderTabla() {
+        var colsVisibles = state.encabezados.slice(0, 8);
+        var thHtml = "<tr><th>Fila</th>";
+        for (var i = 0; i < colsVisibles.length; i++) {
+          thHtml += "<th>" + escaparHtml(colsVisibles[i]) + "</th>";
+        }
+        thHtml += "<th>Acciones</th></tr>";
+        el.theadRegistros.innerHTML = thHtml;
+
+        if (state.registros.length === 0) {
+          el.tbodyRegistros.innerHTML = "<tr><td colspan='" + (colsVisibles.length + 2) + "' class='muted' style='padding:22px;text-align:center;'>No hay registros que coincidan con el filtro actual.</td></tr>";
+          return;
+        }
+
+        var rowsHtml = "";
+        for (var r = 0; r < state.registros.length; r++) {
+          var reg = state.registros[r];
+          var filaNum = reg.fila_sheet || (r + 2);
+          var idPrimario = obtenerCampoPorCandidatos(reg, ["ID_Clase", "ID_Pericopa", "ID_Recurso", "Codigo_Ruta"]) || ("fila_" + filaNum);
+          var estadoVal = String(obtenerCampoPorCandidatos(reg, ["Estado"]) || "").trim();
+          var estadoNorm = estadoVal.toLowerCase();
+          var pillClass = estadoNorm === "activo" ? "pill-activo" : "pill-oculto";
+
+          rowsHtml += "<tr>";
+          rowsHtml += "<td><strong>#" + escaparHtml(filaNum) + "</strong></td>";
+
+          for (var c = 0; c < colsVisibles.length; c++) {
+            var colName = colsVisibles[c];
+            var val = reg[colName];
+            var texto = val === null || val === undefined ? "" : String(val);
+            if (texto.length > 52) texto = texto.slice(0, 49) + "...";
+
+            if (normKey(colName) === "estado" && texto) {
+              rowsHtml += "<td><span class='pill " + pillClass + "'>" + escaparHtml(texto) + "</span></td>";
+            } else {
+              rowsHtml += "<td>" + escaparHtml(texto) + "</td>";
+            }
+          }
+
+          var siguienteEstado = estadoNorm === "activo" ? "Oculto" : "Activo";
+          rowsHtml += "<td><div class='row-actions'>";
+          rowsHtml += "<button type='button' class='btn btn-secondary btn-sm btn-editar-fila' data-index='" + r + "'>Editar</button>";
+          rowsHtml += "<button type='button' class='btn btn-secondary btn-sm btn-duplicar-fila' data-index='" + r + "'>Duplicar</button>";
+          if (obtenerCampoPorCandidatos(reg, ["Estado"]) !== "" || state.encabezados.some(function (h) { return normKey(h) === "estado"; })) {
+            rowsHtml += "<button type='button' class='btn btn-dark btn-sm btn-toggle-estado' data-index='" + r + "' data-next='" + escaparHtml(siguienteEstado) + "'>" + escaparHtml(siguienteEstado) + "</button>";
+          }
+          rowsHtml += "</div></td>";
+          rowsHtml += "</tr>";
+        }
+
+        el.tbodyRegistros.innerHTML = rowsHtml;
+
+        Array.prototype.forEach.call(document.querySelectorAll(".btn-editar-fila"), function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-index"));
+            cargarRegistroEnFormulario(state.registros[idx]);
+          });
+        });
+
+        Array.prototype.forEach.call(document.querySelectorAll(".btn-duplicar-fila"), function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = Number(btn.getAttribute("data-index"));
+            abrirModalDuplicar(state.registros[idx]);
+          });
+        });
+
+        Array.prototype.forEach.call(document.querySelectorAll(".btn-toggle-estado"), function (btn) {
+          btn.addEventListener("click", async function () {
+            var idx = Number(btn.getAttribute("data-index"));
+            var nextEst = btn.getAttribute("data-next");
+            var regObj = state.registros[idx];
+            btn.disabled = true;
+            try {
+              await postBackend({
+                accion: "cms_cambiar_estado",
+                hoja: state.hoja,
+                fila_sheet: regObj.fila_sheet,
+                estado: nextEst
+              });
+              mostrarAlerta("ok", "Estado actualizado a '" + nextEst + "' en la fila #" + regObj.fila_sheet + ".");
+              await cargarRegistros(true);
+            } catch (err) {
+              mostrarAlerta("err", err.message || String(err));
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+
+      function esCampoAreaTexto(colName) {
+        var k = normKey(colName);
+        return (
+          k === "contenido_md" ||
+          k === "descripcion_video" ||
+          k === "subtitulo_descripcion" ||
+          k === "descripcion"
+        );
+      }
+
+      function esCampoNumerico(colName) {
+        var k = normKey(colName);
+        return (
+          k.indexOf("orden") !== -1 ||
+          k.indexOf("xp") !== -1 ||
+          k.indexOf("cap_") !== -1
+        );
+      }
+
+      function construirCamposFormulario(valoresIniciales) {
+        var vals = valoresIniciales || {};
+        var html = "";
+
+        for (var i = 0; i < state.encabezados.length; i++) {
+          var colName = state.encabezados[i];
+          if (!colName) continue;
+          var k = normKey(colName);
+          var valorActual = vals[colName] !== undefined && vals[colName] !== null ? vals[colName] : "";
+          var inputId = "cms_campo_" + i;
+
+          // Selector guiado para Codigo_Ruta si tenemos rutas configuradas
+          if ((k === "codigo_ruta" || k === "id_curso") && state.rutasConfig.length > 0 && state.hoja !== "Config_Rutas_Mochila") {
+            html += "<div class='field'>";
+            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += "<select id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>";
+            html += "<option value=''>-- Seleccionar programa --</option>";
+            var encontrado = false;
+            for (var r = 0; r < state.rutasConfig.length; r++) {
+              var codR = state.rutasConfig[r].codigo_ruta;
+              var sel = String(valorActual).trim().toLowerCase() === String(codR).trim().toLowerCase() ? " selected" : "";
+              if (sel) encontrado = true;
+              html += "<option value='" + escaparHtml(codR) + "'" + sel + ">" + escaparHtml(codR + " — " + state.rutasConfig[r].titulo_oficial) + "</option>";
+            }
+            if (valorActual && !encontrado) {
+              html += "<option value='" + escaparHtml(valorActual) + "' selected>" + escaparHtml(valorActual) + " (actual)</option>";
+            }
+            html += "</select>";
+            html += "<small>Sincronizado con Config_Rutas_Mochila.</small>";
+            html += "</div>";
+            continue;
+          }
+
+          if (k === "estado") {
+            html += "<div class='field'>";
+            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += "<select id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>";
+            ["", "Activo", "Oculto", "Inactivo"].forEach(function (opt) {
+              var sel = String(valorActual).trim().toLowerCase() === opt.toLowerCase() ? " selected" : "";
+              html += "<option value='" + escaparHtml(opt) + "'" + sel + ">" + (opt || "-- Vacío --") + "</option>";
+            });
+            html += "</select>";
+            html += "</div>";
+            continue;
+          }
+
+          if (k === "hyeronimus_pro") {
+            html += "<div class='field'>";
+            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += "<select id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>";
+            ["", "Activo", "Inactivo"].forEach(function (opt) {
+              var sel = String(valorActual).trim().toLowerCase() === opt.toLowerCase() ? " selected" : "";
+              html += "<option value='" + escaparHtml(opt) + "'" + sel + ">" + (opt || "-- Vacío / Hereda --") + "</option>";
+            });
+            html += "</select>";
+            html += "</div>";
+            continue;
+          }
+
+          if (esCampoAreaTexto(colName)) {
+            html += "<div class='field field-full'>";
+            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += "<textarea id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>" + escaparHtml(valorActual) + "</textarea>";
+            html += "</div>";
+          } else {
+            var tipoInput = esCampoNumerico(colName) ? "number" : "text";
+            html += "<div class='field'>";
+            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += "<input id='" + inputId + "' type='" + tipoInput + "' class='cms-input' data-col='" + escaparHtml(colName) + "' value='" + escaparHtml(valorActual) + "' />";
+            html += "</div>";
+          }
+        }
+
+        el.camposFormulario.innerHTML = html;
+
+        // Autocompletar Titulo_Oficial y XP_Clase cuando cambia Codigo_Ruta
+        var selectCodRuta = el.camposFormulario.querySelector("[data-col='Codigo_Ruta'], [data-col='codigo_ruta']");
+        if (selectCodRuta) {
+          selectCodRuta.addEventListener("change", function () {
+            var info = buscarRutaPorCodigo(selectCodRuta.value);
+            if (!info) return;
+            var inputTit = el.camposFormulario.querySelector("[data-col='Titulo_Oficial'], [data-col='titulo_oficial']");
+            if (inputTit && !inputTit.value.trim() && info.titulo_oficial) {
+              inputTit.value = info.titulo_oficial;
+            }
+            var inputXp = el.camposFormulario.querySelector("[data-col='XP_Clase'], [data-col='xp_clase']");
+            if (inputXp && !inputXp.value.trim() && info.xp_base_clase) {
+              inputXp.value = info.xp_base_clase;
+            }
+          });
+        }
+      }
+
+      function prepararFormularioNuevo() {
+        state.registroEditando = null;
+        el.tituloFormulario.textContent = "Nuevo registro en " + state.hoja;
+        el.subtituloFormulario.textContent = "Se agregará como una nueva fila en la hoja seleccionada.";
+        el.btnGuardarRegistro.textContent = "Crear registro";
+        construirCamposFormulario({});
+      }
+
+      function cargarRegistroEnFormulario(regObj) {
+        if (!regObj) return;
+        state.registroEditando = regObj.fila_sheet || null;
+        el.tituloFormulario.textContent = "Editando fila #" + (regObj.fila_sheet || "?") + " en " + state.hoja;
+        el.subtituloFormulario.textContent = "Modifica los campos deseados y guarda los cambios en Google Sheets.";
+        el.btnGuardarRegistro.textContent = "Guardar cambios";
+        construirCamposFormulario(regObj);
+        el.tarjetaFormulario.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function recolectarValoresFormulario() {
+        var obj = {};
+        var inputs = el.camposFormulario.querySelectorAll(".cms-input");
+        for (var i = 0; i < inputs.length; i++) {
+          var col = inputs[i].getAttribute("data-col");
+          if (!col) continue;
+          var val = inputs[i].value;
+          if (inputs[i].type === "number" && val !== "") {
+            obj[col] = Number(val);
+          } else {
+            obj[col] = val;
+          }
+        }
+        return obj;
+      }
+
+      async function guardarFormulario(validarDrive) {
+        ocultarAlerta();
+        var registroObj = recolectarValoresFormulario();
+        el.btnGuardarRegistro.disabled = true;
+        el.btnGuardarYValidarDrive.disabled = true;
+
+        try {
+          var payload = {
+            accion: "cms_guardar_registro",
+            hoja: state.hoja,
+            registro: registroObj,
+            validar_drive: Boolean(validarDrive)
+          };
+          if (state.registroEditando) {
+            payload.fila_sheet = state.registroEditando;
+          }
+
+          var res = await postBackend(payload);
+          mostrarAlerta("ok", "Registro " + (res.modo || "guardado") + " correctamente en " + state.hoja + " (fila #" + res.fila_sheet + ").");
+
+          if (res.chequeo_drive && Array.isArray(res.chequeo_drive.resultados) && res.chequeo_drive.resultados.length > 0) {
+            renderResultadosDrive(res.chequeo_drive.resultados);
+          }
+
+          await cargarRegistros(false);
+        } catch (err) {
+          mostrarAlerta("err", err.message || String(err));
+        } finally {
+          el.btnGuardarRegistro.disabled = false;
+          el.btnGuardarYValidarDrive.disabled = false;
+        }
+      }
+
+      function renderResultadosDrive(resultados) {
+        el.contenedorResultadosDrive.classList.remove("hidden");
+        if (!resultados || resultados.length === 0) {
+          el.contenedorResultadosDrive.innerHTML = "<div class='drive-item'><span class='muted'>No se encontraron IDs de Drive para validar.</span></div>";
+          return;
+        }
+        var html = "";
+        for (var i = 0; i < resultados.length; i++) {
+          var item = resultados[i];
+          var badge = item.accesible
+            ? "<span class='pill pill-activo'>Accesible</span>"
+            : "<span class='pill pill-oculto'>No accesible</span>";
+          html += "<div class='drive-item'>";
+          html += "<div><strong>" + escaparHtml(item.id) + "</strong>";
+          if (item.nombre) html += " · " + escaparHtml(item.nombre);
+          if (item.mimeType) html += " <span class='muted'>(" + escaparHtml(item.mimeType) + ")</span>";
+          if (!item.accesible && item.error) html += "<div class='muted' style='color:var(--err-ink);'>" + escaparHtml(item.error) + "</div>";
+          html += "</div>";
+          html += badge;
+          html += "</div>";
+        }
+        el.contenedorResultadosDrive.innerHTML = html;
+      }
+
+      async function validarIdsDrive(rawInput) {
+        ocultarAlerta();
+        var limpio = String(rawInput || "").trim();
+        if (!limpio) {
+          mostrarAlerta("warn", "Ingresa al menos un ID o URL de Google Drive para validar.");
+          return;
+        }
+        el.btnValidarDriveManual.disabled = true;
+        try {
+          var res = await postBackend({
+            accion: "cms_validar_drive_ids",
+            ids: limpio
+          });
+          renderResultadosDrive(res.resultados || []);
+          mostrarAlerta("info", "Validación de Drive completada (" + (res.total_revisados || 0) + " revisados).");
+        } catch (err) {
+          mostrarAlerta("err", err.message || String(err));
+        } finally {
+          el.btnValidarDriveManual.disabled = false;
+        }
+      }
+
+      function abrirModalDuplicar(regObj) {
+        if (!regObj) return;
+        state.duplicarOrigen = regObj;
+        var idActual = obtenerCampoPorCandidatos(regObj, ["ID_Clase", "ID_Pericopa", "ID_Recurso", "Codigo_Ruta"]) || ("fila #" + regObj.fila_sheet);
+        el.descripcionModalDuplicar.textContent = "Origen: " + idActual + " (fila #" + regObj.fila_sheet + ") en " + state.hoja + ".";
+        el.inputNuevoIdDuplicar.value = idActual ? (idActual + "_COPIA") : "";
+        el.modalDuplicar.classList.add("open");
+        el.inputNuevoIdDuplicar.focus();
+      }
+
+      function cerrarModalDuplicar() {
+        state.duplicarOrigen = null;
+        el.modalDuplicar.classList.remove("open");
+      }
+
+      // Eventos
+      el.formLoginCms.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var tokenIngresado = el.inputAdminToken.value.trim();
+        if (!tokenIngresado) return;
+        el.btnEntrarCms.disabled = true;
+        ocultarAlerta();
+        state.token = tokenIngresado;
+        try {
+          await cargarRutasConfig();
+          await cargarRegistros(false);
+          setSesionActiva(tokenIngresado);
+          mostrarAlerta("ok", "Sesión editorial iniciada correctamente.");
+        } catch (err) {
+          state.token = "";
+          mostrarAlerta("err", err.message || "No se pudo autenticar con el token ingresado.");
+        } finally {
+          el.btnEntrarCms.disabled = false;
+        }
+      });
+
+      el.btnCerrarSesion.addEventListener("click", cerrarSesion);
+
+      el.btnRecargarRutasTop.addEventListener("click", async function () {
+        await cargarRutasConfig();
+        construirCamposFormulario(recolectarValoresFormulario());
+        mostrarAlerta("info", "Configuración de rutas actualizada desde el catálogo.");
+      });
+
+      el.selectHoja.addEventListener("change", function () {
+        state.hoja = el.selectHoja.value;
+        cargarRegistros(false);
+      });
+
+      el.selectFiltroEstado.addEventListener("change", function () {
+        cargarRegistros(true);
+      });
+
+      var timerBusqueda = null;
+      el.inputBusqueda.addEventListener("input", function () {
+        clearTimeout(timerBusqueda);
+        timerBusqueda = setTimeout(function () {
+          cargarRegistros(true);
+        }, 280);
+      });
+
+      el.btnRefrescarLista.addEventListener("click", function () {
+        cargarRegistros(true);
+      });
+
+      el.btnNuevoRegistro.addEventListener("click", function () {
+        prepararFormularioNuevo();
+        el.tarjetaFormulario.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      el.btnLimpiarFormulario.addEventListener("click", prepararFormularioNuevo);
+
+      Array.prototype.forEach.call(document.querySelectorAll(".btn-tab-quick"), function (btn) {
+        btn.addEventListener("click", function () {
+          var hojaDestino = btn.getAttribute("data-hoja");
+          if (!hojaDestino) return;
+          el.selectHoja.value = hojaDestino;
+          state.hoja = hojaDestino;
+          cargarRegistros(false);
+        });
+      });
+
+      el.formRegistroCms.addEventListener("submit", function (e) {
+        e.preventDefault();
+        guardarFormulario(false);
+      });
+
+      el.btnGuardarYValidarDrive.addEventListener("click", function () {
+        guardarFormulario(true);
+      });
+
+      el.btnPrevisualizarMd.addEventListener("click", function () {
+        var vals = recolectarValoresFormulario();
+        var textoMd = obtenerCampoPorCandidatos(vals, ["Contenido_MD", "Descripcion_Video", "Subtitulo_Descripcion", "Descripcion"]);
+        el.contenidoPreviewMd.innerHTML = renderMarkdownSeguro(textoMd);
+        el.cajaPreviewMd.classList.remove("hidden");
+      });
+
+      el.btnValidarDriveManual.addEventListener("click", function () {
+        validarIdsDrive(el.inputIdsDriveManual.value);
+      });
+
+      el.btnCancelarDuplicar.addEventListener("click", cerrarModalDuplicar);
+
+      el.modalDuplicar.addEventListener("click", function (e) {
+        if (e.target === el.modalDuplicar) cerrarModalDuplicar();
+      });
+
+      el.formDuplicarRegistro.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!state.duplicarOrigen) return;
+        var nuevoId = el.inputNuevoIdDuplicar.value.trim();
+        if (!nuevoId) return;
+
+        el.btnConfirmarDuplicar.disabled = true;
+        ocultarAlerta();
+        try {
+          var res = await postBackend({
+            accion: "cms_duplicar_registro",
+            hoja: state.hoja,
+            fila_sheet: state.duplicarOrigen.fila_sheet,
+            nuevo_id: nuevoId
+          });
+          cerrarModalDuplicar();
+          mostrarAlerta("ok", "Registro duplicado con ID '" + nuevoId + "' en la fila #" + res.fila_sheet + ".");
+          await cargarRegistros(true);
+          if (res.registro) {
+            cargarRegistroEnFormulario(res.registro);
+          }
+        } catch (err) {
+          mostrarAlerta("err", err.message || String(err));
+        } finally {
+          el.btnConfirmarDuplicar.disabled = false;
+        }
+      });
+
+      // Autologin si ya existe token en sessionStorage
+      (async function init() {
+        var guardado = "";
+        try {
+          guardado = sessionStorage.getItem(STORAGE_KEY_TOKEN) || "";
+        } catch (e) {}
+        if (guardado) {
+          el.inputAdminToken.value = guardado;
+          state.token = guardado;
+          try {
+            await cargarRutasConfig();
+            await cargarRegistros(false);
+            setSesionActiva(guardado);
+          } catch (e) {
+            cerrarSesion();
+          }
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
