@@ -39,7 +39,6 @@
       line-height: 1.5;
     }
 
-    /* TOPBAR MINIMALISTA - MODERATOR */
     .topbar {
       background: var(--brand-dark);
       color: #ffffff;
@@ -412,7 +411,6 @@
     </div>
   </header>
 
-  <!-- ACCESO CON ADMIN_TOKEN -->
   <section id="vista-login" class="container">
     <div class="card auth-box">
       <div class="card-header">
@@ -435,7 +433,6 @@
     </div>
   </section>
 
-  <!-- PANEL OPERATIVO PRINCIPAL -->
   <main id="vista-panel" class="container hidden">
     <div class="tabs">
       <button class="tab-btn active" data-tab="alumnos" type="button">Alumnos y Suscripciones</button>
@@ -443,7 +440,6 @@
       <button class="tab-btn" data-tab="catalogo" type="button">Diagnóstico de Catálogo</button>
     </div>
 
-    <!-- PESTAÑA 1: ALUMNOS Y SUSCRIPCIONES -->
     <section id="tab-alumnos">
       <div class="card">
         <div class="card-header">
@@ -462,7 +458,6 @@
         <div id="planes-distribucion" class="planes-bar"></div>
       </div>
 
-      <!-- ALTA / RENOVACIÓN / EDICIÓN -->
       <div class="card">
         <div class="card-header">
           <h2 id="form-alumno-titulo">Alta o Renovación de Alumno / Suscripción</h2>
@@ -528,7 +523,6 @@
         </form>
       </div>
 
-      <!-- LISTADO Y BÚSQUEDA -->
       <div class="card">
         <div class="card-header">
           <h2>Directorio de Alumnos</h2>
@@ -565,7 +559,6 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 2: VENCIMIENTOS Y AVISOS -->
     <section id="tab-avisos" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -599,7 +592,6 @@
       </div>
     </section>
 
-    <!-- PESTAÑA 3: DIAGNÓSTICO DEL CATÁLOGO -->
     <section id="tab-catalogo" class="hidden">
       <div class="card">
         <div class="card-header">
@@ -646,7 +638,6 @@
   <script>
     (function () {
       const GUARDIAN_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
-      // Clave de sesión compartida entre MODERATOR (Alumnos / Cursos)
       const TOKEN_STORAGE_KEY = "scriptorium_admin_token_v1";
       const TOKEN_LEGACY_KEYS = ["scriptorium_admin_token_session", "scriptorium_cms_admin_token_v1"];
 
@@ -728,6 +719,34 @@
           month: "2-digit",
           day: "2-digit"
         });
+      }
+
+      function parsearFechaLocal(str) {
+        const s = String(str || "").trim();
+        if (!s) return null;
+        const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+        const lat = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (lat) return new Date(Number(lat[3]), Number(lat[2]) - 1, Number(lat[1]));
+        const dt = new Date(s);
+        return isNaN(dt.getTime()) ? null : dt;
+      }
+
+      function sumarMesesPlan(fechaBase, plan) {
+        const meses = { mensual: 1, trimestral: 3, semestral: 6, anual: 12 }[String(plan || "").toLowerCase()] || 1;
+        const d = new Date(fechaBase.getFullYear(), fechaBase.getMonth() + meses, fechaBase.getDate());
+        const dd = String(d.getDate()).padStart(2, "0");
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        return `${dd}/${mm}/${d.getFullYear()}`;
+      }
+
+      function autocompletarVencimiento(forzar = false) {
+        const vencInput = el("al-venc");
+        if (!vencInput) return;
+        if (!forzar && vencInput.dataset.manual === "1" && vencInput.value.trim()) return;
+        const base = parsearFechaLocal(el("al-inicio").value) || new Date();
+        vencInput.value = sumarMesesPlan(base, el("al-plan").value);
+        vencInput.dataset.manual = "0";
       }
 
       function badgeEstado(estado) {
@@ -894,7 +913,9 @@
         el("al-plan").value = al.plan_actual || "mensual";
         el("al-pin").value = al.pin || "";
         el("al-inicio").value = formatearFechaCorta(al.fecha_inicio_suscripcion) !== "—" ? formatearFechaCorta(al.fecha_inicio_suscripcion) : "";
-        el("al-venc").value = formatearFechaCorta(al.fecha_vencimiento) !== "—" ? formatearFechaCorta(al.fecha_vencimiento) : "";
+        const vencForm = formatearFechaCorta(al.fecha_vencimiento) !== "—" ? formatearFechaCorta(al.fecha_vencimiento) : "";
+        el("al-venc").value = vencForm;
+        el("al-venc").dataset.manual = vencForm ? "1" : "0";
         el("al-estado").value = al.estado_suscripcion || "";
         el("form-alumno-titulo").textContent = "Editando a " + al.email;
         el("al-email").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -905,7 +926,9 @@
         el("al-cursos").value = "hyeronimus_pro";
         el("al-producto").value = "hyeronimus_pro";
         el("al-order-id").value = "ADMIN-MANUAL";
+        el("al-venc").dataset.manual = "0";
         el("form-alumno-titulo").textContent = "Alta o Renovación de Alumno / Suscripción";
+        autocompletarVencimiento(true);
       }
 
       async function cargarPanelYAlumnos() {
@@ -921,7 +944,14 @@
         renderAlumnos(alumnosCache);
       }
 
-      // Login
+      // Autocompletado de vencimiento según plan/inicio
+      el("al-plan").addEventListener("change", () => autocompletarVencimiento(true));
+      el("al-inicio").addEventListener("change", () => autocompletarVencimiento(true));
+      el("al-inicio").addEventListener("blur", () => autocompletarVencimiento(false));
+      el("al-venc").addEventListener("input", () => {
+        el("al-venc").dataset.manual = el("al-venc").value.trim() ? "1" : "0";
+      });
+
       el("form-login-admin").addEventListener("submit", async (e) => {
         e.preventDefault();
         el("login-error").textContent = "";
@@ -934,6 +964,7 @@
         try {
           await cargarPanelYAlumnos();
           activarVistaPanel(true);
+          autocompletarVencimiento(false);
           el("input-admin-token").value = "";
           mostrarToast("Sesión iniciada en MODERATOR.");
         } catch (err) {
@@ -962,7 +993,6 @@
         }
       });
 
-      // Tabs
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const tab = btn.dataset.tab;
@@ -982,7 +1012,6 @@
         });
       });
 
-      // Alta / Inscripción
       el("form-alumno").addEventListener("submit", async (e) => {
         e.preventDefault();
         try {
@@ -1005,7 +1034,6 @@
         }
       });
 
-      // Renovar desde formulario
       el("btn-renovar-alumno").addEventListener("click", async () => {
         const email = el("al-email").value.trim();
         if (!email) {
@@ -1029,7 +1057,6 @@
         }
       });
 
-      // Edición directa de fechas/plan/estado desde formulario
       el("btn-editar-suscripcion").addEventListener("click", async () => {
         const email = el("al-email").value.trim();
         if (!email) {
@@ -1056,7 +1083,6 @@
 
       el("btn-limpiar-form-alumno").addEventListener("click", limpiarFormularioAlumno);
 
-      // Buscar alumnos
       el("btn-buscar-alumnos").addEventListener("click", async () => {
         try {
           const listado = await postAdmin("admin_listar_alumnos", {
@@ -1070,7 +1096,6 @@
         }
       });
 
-      // Acciones por fila en alumnos
       el("tbody-alumnos").addEventListener("click", async (e) => {
         const btn = e.target.closest("button[data-act]");
         if (!btn) return;
@@ -1103,7 +1128,6 @@
         }
       });
 
-      // Avisos de vencimiento
       el("btn-simular-avisos").addEventListener("click", async () => {
         try {
           const res = await postAdmin("probar_avisos_vencimiento", { modo_prueba: true });
@@ -1129,7 +1153,6 @@
         }
       });
 
-      // Diagnóstico catálogo
       el("btn-correr-diagnostico").addEventListener("click", async () => {
         try {
           const diag = await postAdmin("admin_diagnostico_catalogo");
@@ -1142,10 +1165,14 @@
 
       el("filtro-severidad").addEventListener("change", filtrarYRenderHallazgos);
 
-      // Restaurar si ya había token en sesión (compartida con cms.html)
+      autocompletarVencimiento(false);
+
       if (obtenerToken()) {
         cargarPanelYAlumnos()
-          .then(() => activarVistaPanel(true))
+          .then(() => {
+            activarVistaPanel(true);
+            autocompletarVencimiento(false);
+          })
           .catch(() => limpiarToken());
       }
     })();
