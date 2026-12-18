@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CMS Editorial — Scriptorium &amp; Hyeronimus</title>
+  <title>MODERATOR — Cursos | Biblia para Católicos</title>
+  <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQE_blX945JiVKR9DoOw_umxRBnmlH9dJG7bRi7gJOKN6Ecgp477PieU3KSBNuoTrjZV7eCpBVIvusaVtjRIdFEi6_eims8zMUoDz4l1C7DVeeRfEIt5KS1H9Qa43yLzOEglOw7HTIrQAVJsOpCFHr1PwwusBV5lZeAw2SKsxwkhpPMqWCnzKsTij39k/s1600/Logo%20miniatura%20-%20Biblia%20para%20catolicos.png" />
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
   <style>
@@ -42,28 +43,73 @@
       line-height: 1.5;
     }
 
+    /* TOPBAR MINIMALISTA - MODERATOR */
     .topbar {
       background: var(--brand-dark);
       color: #ffffff;
-      padding: 16px 24px;
+      padding: 12px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       border-bottom: 3px solid var(--brand-accent);
     }
 
-    .topbar-brand h1 {
-      margin: 0;
-      font-size: 1.18rem;
-      letter-spacing: 0.2px;
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
     }
 
-    .topbar-brand p {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .topbar-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-brand span {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
       color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      box-shadow: inset 0 -2px 0 var(--brand-accent);
     }
 
     .topbar-actions {
@@ -252,6 +298,11 @@
       font-family: inherit;
       color: var(--ink-main);
       background: #ffffff;
+    }
+
+    input[readonly] {
+      background: #f1f5f9;
+      color: #475569;
     }
 
     input::placeholder,
@@ -514,9 +565,18 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-brand">
-      <h1>CMS Editorial — Scriptorium &amp; Hyeronimus</h1>
-      <p>Fase 2 · Gestión de rutas, entrenamientos, mochilas, perícopas canónicas y validación de Drive</p>
+    <div class="topbar-left">
+      <a class="topbar-brand" href="./cms.html">
+        <img
+          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhQE_blX945JiVKR9DoOw_umxRBnmlH9dJG7bRi7gJOKN6Ecgp477PieU3KSBNuoTrjZV7eCpBVIvusaVtjRIdFEi6_eims8zMUoDz4l1C7DVeeRfEIt5KS1H9Qa43yLzOEglOw7HTIrQAVJsOpCFHr1PwwusBV5lZeAw2SKsxwkhpPMqWCnzKsTij39k/s1600/Logo%20miniatura%20-%20Biblia%20para%20catolicos.png"
+          alt="Biblia para Católicos"
+        />
+        <span>MODERATOR</span>
+      </a>
+      <nav class="topbar-nav" aria-label="Menú principal">
+        <a class="nav-link" href="./admin.html">Alumnos</a>
+        <a class="nav-link active" href="./cms.html">Cursos</a>
+      </nav>
     </div>
     <div class="topbar-actions">
       <span id="estadoConexionBadge" class="badge-env">Sin sesión</span>
@@ -530,9 +590,9 @@
 
     <!-- ACCESO -->
     <section id="seccionLogin" class="card auth-box">
-      <h2 class="card-title">Acceso al CMS Editorial</h2>
+      <h2 class="card-title">Acceso a MODERATOR</h2>
       <p class="muted" style="margin: 6px 0 16px;">
-        Ingresa tu <strong>ADMIN_TOKEN</strong> para operar sobre el catálogo de Google Sheets a través de <code>portero-scriptorium</code>.
+        Ingresa tu <strong>ADMIN_TOKEN</strong> para administrar <strong>Alumnos</strong> y <strong>Cursos</strong> con sesión compartida.
       </p>
       <form id="formLoginCms">
         <div class="auth-row">
@@ -546,7 +606,7 @@
               required
             />
           </div>
-          <button id="btnEntrarCms" type="submit" class="btn btn-primary">Entrar al CMS</button>
+          <button id="btnEntrarCms" type="submit" class="btn btn-primary">Entrar</button>
         </div>
       </form>
     </section>
@@ -709,7 +769,9 @@
       "use strict";
 
       var WORKER_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
-      var STORAGE_KEY_TOKEN = "scriptorium_cms_admin_token_v1";
+      // Clave de sesión compartida entre MODERATOR (Alumnos / Cursos)
+      var STORAGE_KEY_TOKEN = "scriptorium_admin_token_v1";
+      var STORAGE_KEY_LEGACY = "scriptorium_cms_admin_token_v1";
 
       var AYUDA_CAMPOS = {
         id_clase: {
@@ -718,9 +780,9 @@
           placeholder: "Ej. M10P_M01_050"
         },
         id_curso: {
-          desc: "Opcional. Código interno heredado del curso si deseas agrupar clases por ID_Curso; en el modelo actual se prefiere Codigo_Ruta.",
+          desc: "Código oficial del curso/programa. Al elegirlo aquí, MODERATOR replica automáticamente este mismo valor en Codigo_Ruta (columna S) y autocompleta Titulo_Oficial y XP_Clase.",
           ejemplo: "m10p",
-          placeholder: "Ej. m10p (opcional)"
+          placeholder: "Ej. m10p"
         },
         modulo: {
           desc: "Nombre visible del módulo o gran sección dentro del curso. Agrupa temas y clases que comparten el mismo texto exacto.",
@@ -808,14 +870,14 @@
           placeholder: "Dejar vacío para heredar"
         },
         codigo_ruta: {
-          desc: "Clave corta oficial del programa o ruta (debe coincidir con Config_Rutas_Mochila).",
+          desc: "Clave corta oficial del programa o ruta. En Cursos_Entrenamiento se replica automáticamente desde ID_Curso (columna B).",
           ejemplo: "m10p",
-          placeholder: "Ej. m10p"
+          placeholder: "Se replica desde ID_Curso"
         },
         titulo_oficial: {
-          desc: "Nombre oficial completo del programa. Se autocompleta al elegir Codigo_Ruta.",
+          desc: "Nombre oficial completo del programa. Se autocompleta al elegir ID_Curso / Codigo_Ruta.",
           ejemplo: "Cómo el católico estudia la Biblia. El Método de los 10 Pasos",
-          placeholder: "Se autocompleta con Codigo_Ruta"
+          placeholder: "Se autocompleta con ID_Curso"
         },
         id_pericopa: {
           desc: "Código único de la perícopa bíblica. Usa abreviatura del libro + capítulo + versículo o secuencia.",
@@ -1114,13 +1176,16 @@
           }
 
           if (!modNorm) {
-            // Toma el último módulo existente como referencia
             var ult = state.registros[state.registros.length - 1];
             propuestas.Orden_Modulo = Number(ult.Orden_Modulo) || maxOrdenMod || 10;
             propuestas.Orden_Tema = Number(ult.Orden_Tema) || 10;
             propuestas.Orden_Clase = (Number(ult.Orden_Clase) || 0) + 10;
             if (ult.Modulo) propuestas.Modulo = ult.Modulo;
-            if (ult.Codigo_Ruta) propuestas.Codigo_Ruta = ult.Codigo_Ruta;
+            var codigoUlt = ult.ID_Curso || ult.Codigo_Ruta || "";
+            if (codigoUlt) {
+              propuestas.ID_Curso = codigoUlt;
+              propuestas.Codigo_Ruta = codigoUlt;
+            }
             if (ult.Titulo_Oficial) propuestas.Titulo_Oficial = ult.Titulo_Oficial;
           } else {
             propuestas.Orden_Modulo = ordenModCoincidente !== null ? ordenModCoincidente : (maxOrdenMod + 10);
@@ -1142,7 +1207,6 @@
           }
           propuestas.Estado = "Activo";
         } else {
-          // Para hojas canónicas u otras con Orden_Canonico
           var maxCanon = 0;
           for (var j = 0; j < state.registros.length; j++) {
             var oc = Number(state.registros[j].Orden_Canonico) || 0;
@@ -1161,6 +1225,7 @@
         state.token = token;
         try {
           sessionStorage.setItem(STORAGE_KEY_TOKEN, token);
+          sessionStorage.setItem(STORAGE_KEY_LEGACY, token);
         } catch (e) {}
         el.seccionLogin.classList.add("hidden");
         el.seccionCms.classList.remove("hidden");
@@ -1173,6 +1238,7 @@
         state.token = "";
         try {
           sessionStorage.removeItem(STORAGE_KEY_TOKEN);
+          sessionStorage.removeItem(STORAGE_KEY_LEGACY);
         } catch (e) {}
         el.inputAdminToken.value = "";
         el.seccionCms.classList.add("hidden");
@@ -1369,6 +1435,15 @@
       function construirCamposFormulario(valoresIniciales) {
         var vals = valoresIniciales || {};
         var html = "";
+        var esCursos = state.hoja === "Cursos_Entrenamiento";
+
+        // En Cursos_Entrenamiento, si ID_Curso está vacío pero Codigo_Ruta tiene valor, usar Codigo_Ruta para mostrar
+        if (esCursos && !vals.ID_Curso && vals.Codigo_Ruta) {
+          vals.ID_Curso = vals.Codigo_Ruta;
+        }
+        if (esCursos && vals.ID_Curso && !vals.Codigo_Ruta) {
+          vals.Codigo_Ruta = vals.ID_Curso;
+        }
 
         for (var i = 0; i < state.encabezados.length; i++) {
           var colName = state.encabezados[i];
@@ -1387,7 +1462,16 @@
             ? "<small>Ej.: " + escaparHtml(infoAyuda.ejemplo) + "</small>"
             : "";
 
-          // Selector guiado para Codigo_Ruta si tenemos rutas configuradas
+          // En Cursos_Entrenamiento: ID_Curso es el selector maestro y Codigo_Ruta se replica (readonly)
+          if (esCursos && k === "codigo_ruta") {
+            html += "<div class='field'>";
+            html += labelHtml;
+            html += "<input id='" + inputId + "' type='text' class='cms-input' data-col='" + escaparHtml(colName) + "' value='" + escaparHtml(valorActual) + "' placeholder='Se replica desde ID_Curso' readonly />";
+            html += "<small>Sincronizado automáticamente con ID_Curso (columna B).</small>";
+            html += "</div>";
+            continue;
+          }
+
           if ((k === "codigo_ruta" || k === "id_curso") && state.rutasConfig.length > 0 && state.hoja !== "Config_Rutas_Mochila") {
             html += "<div class='field'>";
             html += labelHtml;
@@ -1404,7 +1488,7 @@
               html += "<option value='" + escaparHtml(valorActual) + "' selected>" + escaparHtml(valorActual) + " (actual)</option>";
             }
             html += "</select>";
-            html += "<small>Sincronizado con Config_Rutas_Mochila.</small>";
+            html += "<small>" + (esCursos && k === "id_curso" ? "Al elegirlo, replica automáticamente Codigo_Ruta (col. S)." : "Sincronizado con Config_Rutas_Mochila.") + "</small>";
             html += "</div>";
             continue;
           }
@@ -1463,25 +1547,41 @@
           });
         });
 
-        // Autocompletar Titulo_Oficial y XP_Clase cuando cambia Codigo_Ruta
-        var selectCodRuta = el.camposFormulario.querySelector("[data-col='Codigo_Ruta'], [data-col='codigo_ruta']");
-        if (selectCodRuta) {
-          selectCodRuta.addEventListener("change", function () {
-            var info = buscarRutaPorCodigo(selectCodRuta.value);
-            if (!info) return;
-            var inputTit = el.camposFormulario.querySelector("[data-col='Titulo_Oficial'], [data-col='titulo_oficial']");
-            if (inputTit && !inputTit.value.trim() && info.titulo_oficial) {
-              inputTit.value = info.titulo_oficial;
-            }
-            var inputXp = el.camposFormulario.querySelector("[data-col='XP_Clase'], [data-col='xp_clase']");
-            if (inputXp && !inputXp.value.trim() && info.xp_base_clase) {
-              inputXp.value = info.xp_base_clase;
-            }
+        // Sincronizar ID_Curso -> Codigo_Ruta, Titulo_Oficial y XP_Clase
+        var selectorCurso = el.camposFormulario.querySelector("[data-col='ID_Curso'], [data-col='id_curso']");
+        var campoCodigoRuta = el.camposFormulario.querySelector("[data-col='Codigo_Ruta'], [data-col='codigo_ruta']");
+
+        var sincronizarDesdeCurso = function (valorCurso) {
+          if (esCursos && campoCodigoRuta) {
+            campoCodigoRuta.value = valorCurso;
+          }
+          var info = buscarRutaPorCodigo(valorCurso);
+          if (!info) return;
+          var inputTit = el.camposFormulario.querySelector("[data-col='Titulo_Oficial'], [data-col='titulo_oficial']");
+          if (inputTit && !inputTit.value.trim() && info.titulo_oficial) {
+            inputTit.value = info.titulo_oficial;
+          }
+          var inputXp = el.camposFormulario.querySelector("[data-col='XP_Clase'], [data-col='xp_clase']");
+          if (inputXp && !inputXp.value.trim() && info.xp_base_clase) {
+            inputXp.value = info.xp_base_clase;
+          }
+        };
+
+        if (selectorCurso) {
+          selectorCurso.addEventListener("change", function () {
+            sincronizarDesdeCurso(selectorCurso.value);
+          });
+          selectorCurso.addEventListener("input", function () {
+            sincronizarDesdeCurso(selectorCurso.value);
+          });
+        } else if (campoCodigoRuta && !esCursos) {
+          campoCodigoRuta.addEventListener("change", function () {
+            sincronizarDesdeCurso(campoCodigoRuta.value);
           });
         }
 
         // Recalcular propuestas de orden si es un registro nuevo y cambia Modulo o Tema_Nodo
-        if (!state.registroEditando && state.hoja === "Cursos_Entrenamiento") {
+        if (!state.registroEditando && esCursos) {
           var inputMod = el.camposFormulario.querySelector("[data-col='Modulo'], [data-col='modulo']");
           var inputTema = el.camposFormulario.querySelector("[data-col='Tema_Nodo'], [data-col='tema_nodo']");
           var recalcularOrden = function () {
@@ -1529,7 +1629,7 @@
         el.tituloFormulario.textContent = "Editando fila #" + (regObj.fila_sheet || "?") + " en " + state.hoja;
         el.subtituloFormulario.textContent = "Modifica los campos deseados y guarda los cambios en Google Sheets. Pulsa (?) para ver la ayuda de cualquier campo.";
         el.btnGuardarRegistro.textContent = "Guardar cambios";
-        construirCamposFormulario(regObj);
+        construirCamposFormulario(Object.assign({}, regObj));
         el.tarjetaFormulario.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
@@ -1544,6 +1644,16 @@
             obj[col] = Number(val);
           } else {
             obj[col] = val;
+          }
+        }
+        // Garantizar replicación B -> S en Cursos_Entrenamiento
+        if (state.hoja === "Cursos_Entrenamiento") {
+          var idCursoVal = obj.ID_Curso !== undefined ? String(obj.ID_Curso).trim() : "";
+          var codRutaVal = obj.Codigo_Ruta !== undefined ? String(obj.Codigo_Ruta).trim() : "";
+          if (idCursoVal) {
+            obj.Codigo_Ruta = idCursoVal;
+          } else if (codRutaVal) {
+            obj.ID_Curso = codRutaVal;
           }
         }
         return obj;
@@ -1655,7 +1765,7 @@
           await cargarRutasConfig();
           await cargarRegistros(false);
           setSesionActiva(tokenIngresado);
-          mostrarAlerta("ok", "Sesión editorial iniciada correctamente.");
+          mostrarAlerta("ok", "Sesión iniciada correctamente en MODERATOR.");
         } catch (err) {
           state.token = "";
           mostrarAlerta("err", err.message || "No se pudo autenticar con el token ingresado.");
@@ -1770,11 +1880,11 @@
         }
       });
 
-      // Autologin si ya existe token en sessionStorage
+      // Autologin con clave compartida (con compatibilidad de la clave anterior)
       (async function init() {
         var guardado = "";
         try {
-          guardado = sessionStorage.getItem(STORAGE_KEY_TOKEN) || "";
+          guardado = sessionStorage.getItem(STORAGE_KEY_TOKEN) || sessionStorage.getItem(STORAGE_KEY_LEGACY) || "";
         } catch (e) {}
         if (guardado) {
           el.inputAdminToken.value = guardado;
