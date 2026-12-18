@@ -191,15 +191,52 @@
       gap: 5px;
     }
 
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
     .field label {
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-help {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #94a3b8;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-help:hover {
+      background: var(--brand-dark);
+      color: #ffffff;
+      border-color: var(--brand-dark);
     }
 
     .field small {
       font-size: 0.75rem;
-      color: var(--ink-muted);
+      color: #64748b;
+      font-style: italic;
+      line-height: 1.35;
     }
 
     input[type="text"],
@@ -215,6 +252,12 @@
       font-family: inherit;
       color: var(--ink-main);
       background: #ffffff;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+      font-style: italic;
     }
 
     input:focus,
@@ -355,11 +398,6 @@
       color: var(--warn-ink);
     }
 
-    .pill-pro {
-      background: #ede9fe;
-      color: #5b21b6;
-    }
-
     .row-actions {
       display: flex;
       gap: 6px;
@@ -369,7 +407,7 @@
 
     .editor-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 14px;
     }
 
@@ -440,7 +478,7 @@
     .modal-card {
       background: #ffffff;
       border-radius: var(--radius);
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
       padding: 20px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
@@ -449,6 +487,17 @@
     .modal-card h3 {
       margin: 0 0 8px;
       color: var(--brand-dark);
+    }
+
+    .modal-help-example {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-soft);
+      border-left: 3px solid var(--brand-accent);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: #334155;
+      font-style: italic;
     }
 
     .modal-actions {
@@ -598,9 +647,10 @@
         <div class="card-header">
           <div>
             <h3 class="card-title" id="tituloFormulario">Nuevo registro</h3>
-            <span id="subtituloFormulario" class="muted">Completa los campos según la pestaña activa.</span>
+            <span id="subtituloFormulario" class="muted">Pulsa el signo (?) junto a cualquier campo para ver su guía y ejemplo.</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnAutoProponer" type="button" class="btn btn-secondary btn-sm">Proponer orden/ID automático</button>
             <button id="btnLimpiarFormulario" type="button" class="btn btn-secondary btn-sm">Limpiar / Nuevo</button>
           </div>
         </div>
@@ -642,6 +692,18 @@
     </div>
   </div>
 
+  <!-- MODAL DE AYUDA DE CAMPO (?) -->
+  <div id="modalAyudaCampo" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tituloModalAyuda">
+    <div class="modal-card">
+      <h3 id="tituloModalAyuda">Ayuda del campo</h3>
+      <p id="textoModalAyuda" style="margin: 0; font-size: 0.92rem; color: #1e293b;"></p>
+      <div id="ejemploModalAyuda" class="modal-help-example"></div>
+      <div class="modal-actions">
+        <button id="btnCerrarAyuda" type="button" class="btn btn-dark">Entendido</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -649,13 +711,176 @@
       var WORKER_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
       var STORAGE_KEY_TOKEN = "scriptorium_cms_admin_token_v1";
 
+      var AYUDA_CAMPOS = {
+        id_clase: {
+          desc: "Identificador único de la clase. No debe repetirse en toda la hoja. Se recomienda usar [RUTA]_M[MOD]_[NUM] en saltos de 10.",
+          ejemplo: "M10P_M01_050",
+          placeholder: "Ej. M10P_M01_050"
+        },
+        id_curso: {
+          desc: "Opcional. Código interno heredado del curso si deseas agrupar clases por ID_Curso; en el modelo actual se prefiere Codigo_Ruta.",
+          ejemplo: "m10p",
+          placeholder: "Ej. m10p (opcional)"
+        },
+        modulo: {
+          desc: "Nombre visible del módulo o gran sección dentro del curso. Agrupa temas y clases que comparten el mismo texto exacto.",
+          ejemplo: "Introducción",
+          placeholder: "Ej. Introducción"
+        },
+        orden_modulo: {
+          desc: "Número entero que define la posición del módulo. Usar saltos de 10 (10, 20, 30...) permite insertar módulos intermedios en el futuro.",
+          ejemplo: "10",
+          placeholder: "Ej. 10, 20, 30"
+        },
+        tema_nodo: {
+          desc: "Subsección o nodo temático dentro del módulo. Todas las clases con el mismo Tema_Nodo se mostrarán juntas.",
+          ejemplo: "Bienvenida",
+          placeholder: "Ej. Estado actual de la cuestión"
+        },
+        orden_tema: {
+          desc: "Orden del tema dentro de su módulo. Usa saltos de 10 (10, 20, 30...) respecto a otros temas del mismo módulo.",
+          ejemplo: "30",
+          placeholder: "Ej. 10, 20, 30"
+        },
+        titulo_clase: {
+          desc: "Título principal que verá el alumno en la lista de lecciones y en el encabezado de la clase.",
+          ejemplo: "La orientación de la Iglesia",
+          placeholder: "Ej. Video de Bienvenida"
+        },
+        orden_clase: {
+          desc: "Orden de esta clase dentro de su Tema_Nodo. Usa saltos de 10 (10, 20, 30...).",
+          ejemplo: "10",
+          placeholder: "Ej. 10, 20, 30"
+        },
+        estado: {
+          desc: "Controla si el contenido es visible para los alumnos. 'Activo' lo publica; 'Oculto' o 'Inactivo' lo reserva para edición interna.",
+          ejemplo: "Activo",
+          placeholder: "Activo / Oculto"
+        },
+        plataforma_video: {
+          desc: "Plataforma donde está alojado el video de la clase o perícopa. Dejar vacío si la clase es solo texto o recursos.",
+          ejemplo: "panda (o youtube)",
+          placeholder: "Ej. panda, youtube"
+        },
+        id_embed_video: {
+          desc: "Solo el ID técnico del video (sin la URL completa), tal como lo entrega Panda Video o YouTube.",
+          ejemplo: "fb56466b-4b51-484f-928a-6bde81d39e1a",
+          placeholder: "Ej. UUID de Panda o ID de YouTube"
+        },
+        descripcion_video: {
+          desc: "Breve introducción que aparece debajo o junto al video para orientar al alumno antes o después de verlo.",
+          ejemplo: "Recibe la bienvenida a este curso por parte de Ricardo Braz...",
+          placeholder: "Breve resumen del video..."
+        },
+        contenido_md: {
+          desc: "Texto directo en formato Markdown (opcional si usas ID_Texto_MD). Ideal para instrucciones breves o enlaces rápidos.",
+          ejemplo: "Encuentra en la **Mochila** los recursos y enlaces...",
+          placeholder: "Escribe en Markdown o texto plano..."
+        },
+        id_texto_md: {
+          desc: "ID de un Google Doc o archivo en Google Drive que contiene el texto largo de la clase (sin la URL completa). Puedes validarlo con el botón de Drive.",
+          ejemplo: "1iyGxXOXDZkKj_td_prcCLVltLoVPjI6QvnIZ5SI4Te8",
+          placeholder: "Ej. 1iyGxXOXDZkKj..."
+        },
+        id_recursos: {
+          desc: "IDs de recursos complementarios de la pestaña Recursos_Mochila (separados por coma si son varios).",
+          ejemplo: "REC_001, REC_002",
+          placeholder: "Ej. REC_001, REC_002 (opcional)"
+        },
+        xp_clase: {
+          desc: "Puntos de experiencia (XP) que recibe el alumno al completar esta clase. Se suele autocompletar desde la ruta.",
+          ejemplo: "20",
+          placeholder: "Ej. 10 o 20"
+        },
+        xp_bono_modulo: {
+          desc: "XP extra otorgado al cerrar el módulo (normalmente se rellena solo en la última clase del módulo).",
+          ejemplo: "50",
+          placeholder: "Ej. 50 (opcional)"
+        },
+        xp_bono_cierre: {
+          desc: "XP extra otorgado al completar toda la ruta o programa.",
+          ejemplo: "100",
+          placeholder: "Ej. 100"
+        },
+        hyeronimus_pro: {
+          desc: "Indica si la clase requiere nivel Hyeronimus PRO ('Activo'), si es abierta ('Inactivo') o si hereda la regla general (vacío).",
+          ejemplo: "Activo / Inactivo / vacío",
+          placeholder: "Dejar vacío para heredar"
+        },
+        codigo_ruta: {
+          desc: "Clave corta oficial del programa o ruta (debe coincidir con Config_Rutas_Mochila).",
+          ejemplo: "m10p",
+          placeholder: "Ej. m10p"
+        },
+        titulo_oficial: {
+          desc: "Nombre oficial completo del programa. Se autocompleta al elegir Codigo_Ruta.",
+          ejemplo: "Cómo el católico estudia la Biblia. El Método de los 10 Pasos",
+          placeholder: "Se autocompleta con Codigo_Ruta"
+        },
+        id_pericopa: {
+          desc: "Código único de la perícopa bíblica. Usa abreviatura del libro + capítulo + versículo o secuencia.",
+          ejemplo: "GEN_001_001",
+          placeholder: "Ej. GEN_001_001"
+        },
+        orden_canonico: {
+          desc: "Número entero para ordenar las perícopas según la secuencia bíblica canónica.",
+          ejemplo: "10",
+          placeholder: "Ej. 10, 20, 30"
+        },
+        cita_display: {
+          desc: "Referencia bíblica exacta tal como la verá el usuario.",
+          ejemplo: "Gn 1, 1-31",
+          placeholder: "Ej. Gn 1, 1-31"
+        },
+        id_resumen_md: {
+          desc: "ID de Google Drive del documento con el resumen de la perícopa.",
+          ejemplo: "1abcXYZ...",
+          placeholder: "ID de Google Drive"
+        },
+        id_lectio_md: {
+          desc: "ID de Google Drive del documento con la guía de Lectio Divina.",
+          ejemplo: "1abcXYZ...",
+          placeholder: "ID de Google Drive"
+        },
+        id_ficha_md: {
+          desc: "ID de Google Drive de la ficha exegética/estudio.",
+          ejemplo: "1abcXYZ...",
+          placeholder: "ID de Google Drive"
+        },
+        id_comentario_pdf: {
+          desc: "ID de Google Drive del archivo PDF de comentario patrístico o académico.",
+          ejemplo: "1abcXYZ...",
+          placeholder: "ID de Google Drive (PDF)"
+        },
+        id_accion_md: {
+          desc: "ID de Google Drive del texto de compromiso/acción concreta.",
+          ejemplo: "1abcXYZ...",
+          placeholder: "ID de Google Drive"
+        },
+        id_audio_drive: {
+          desc: "ID de Google Drive del archivo de audio (si se aloja en Drive).",
+          ejemplo: "1abcXYZ...",
+          placeholder: "ID de Google Drive (audio)"
+        },
+        id_recurso: {
+          desc: "Identificador único del recurso en Recursos_Mochila.",
+          ejemplo: "REC_010",
+          placeholder: "Ej. REC_010"
+        },
+        url_destino: {
+          desc: "Enlace completo (https://...) adonde será dirigido el alumno al abrir el recurso.",
+          ejemplo: "https://drive.google.com/...",
+          placeholder: "https://..."
+        }
+      };
+
       var state = {
         token: "",
         hoja: "Cursos_Entrenamiento",
         encabezados: [],
         registros: [],
         rutasConfig: [],
-        registroEditando: null, // null = crear nuevo, o fila_sheet existente
+        registroEditando: null,
         duplicarOrigen: null
       };
 
@@ -685,6 +910,7 @@
         tarjetaFormulario: document.getElementById("tarjetaFormulario"),
         tituloFormulario: document.getElementById("tituloFormulario"),
         subtituloFormulario: document.getElementById("subtituloFormulario"),
+        btnAutoProponer: document.getElementById("btnAutoProponer"),
         btnLimpiarFormulario: document.getElementById("btnLimpiarFormulario"),
         formRegistroCms: document.getElementById("formRegistroCms"),
         camposFormulario: document.getElementById("camposFormulario"),
@@ -698,7 +924,12 @@
         formDuplicarRegistro: document.getElementById("formDuplicarRegistro"),
         inputNuevoIdDuplicar: document.getElementById("inputNuevoIdDuplicar"),
         btnCancelarDuplicar: document.getElementById("btnCancelarDuplicar"),
-        btnConfirmarDuplicar: document.getElementById("btnConfirmarDuplicar")
+        btnConfirmarDuplicar: document.getElementById("btnConfirmarDuplicar"),
+        modalAyudaCampo: document.getElementById("modalAyudaCampo"),
+        tituloModalAyuda: document.getElementById("tituloModalAyuda"),
+        textoModalAyuda: document.getElementById("textoModalAyuda"),
+        ejemploModalAyuda: document.getElementById("ejemploModalAyuda"),
+        btnCerrarAyuda: document.getElementById("btnCerrarAyuda")
       };
 
       function mostrarAlerta(tipo, mensaje) {
@@ -724,6 +955,33 @@
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
           .replace(/[^a-z0-9]+/g, "_");
+      }
+
+      function obtenerAyudaCampo(colName) {
+        var k = normKey(colName);
+        if (AYUDA_CAMPOS[k]) return AYUDA_CAMPOS[k];
+        return {
+          desc: "Columna '" + colName + "' de la hoja " + state.hoja + ". Completa este campo según la estructura editorial habitual del catálogo.",
+          ejemplo: "",
+          placeholder: "Valor para " + colName
+        };
+      }
+
+      function abrirAyudaCampo(colName) {
+        var info = obtenerAyudaCampo(colName);
+        el.tituloModalAyuda.textContent = colName;
+        el.textoModalAyuda.textContent = info.desc;
+        if (info.ejemplo) {
+          el.ejemploModalAyuda.textContent = "Ejemplo: " + info.ejemplo;
+          el.ejemploModalAyuda.classList.remove("hidden");
+        } else {
+          el.ejemploModalAyuda.classList.add("hidden");
+        }
+        el.modalAyudaCampo.classList.add("open");
+      }
+
+      function cerrarAyudaCampo() {
+        el.modalAyudaCampo.classList.remove("open");
       }
 
       function escaparHtml(str) {
@@ -798,6 +1056,105 @@
           }
         }
         return null;
+      }
+
+      function calcularPropuestasAutomaticas(moduloTexto, temaTexto) {
+        var propuestas = {};
+        if (!Array.isArray(state.registros) || state.registros.length === 0) {
+          if (state.hoja === "Cursos_Entrenamiento") {
+            propuestas.Orden_Modulo = 10;
+            propuestas.Orden_Tema = 10;
+            propuestas.Orden_Clase = 10;
+            propuestas.Estado = "Activo";
+          }
+          return propuestas;
+        }
+
+        if (state.hoja === "Cursos_Entrenamiento") {
+          var modNorm = String(moduloTexto || "").trim().toLowerCase();
+          var temaNorm = String(temaTexto || "").trim().toLowerCase();
+
+          var maxOrdenMod = 0;
+          var ordenModCoincidente = null;
+          var maxOrdenTema = 0;
+          var ordenTemaCoincidente = null;
+          var maxOrdenClase = 0;
+          var ultimoId = "";
+          var maxNumId = -1;
+          var prefijoId = "";
+
+          for (var i = 0; i < state.registros.length; i++) {
+            var reg = state.registros[i];
+            var oMod = Number(reg.Orden_Modulo) || 0;
+            var oTema = Number(reg.Orden_Tema) || 0;
+            var oClase = Number(reg.Orden_Clase) || 0;
+            var rMod = String(reg.Modulo || "").trim().toLowerCase();
+            var rTema = String(reg.Tema_Nodo || "").trim().toLowerCase();
+
+            if (oMod > maxOrdenMod) maxOrdenMod = oMod;
+            if (modNorm && rMod === modNorm) {
+              ordenModCoincidente = oMod || ordenModCoincidente;
+              if (oTema > maxOrdenTema) maxOrdenTema = oTema;
+              if (temaNorm && rTema === temaNorm) {
+                ordenTemaCoincidente = oTema || ordenTemaCoincidente;
+                if (oClase > maxOrdenClase) maxOrdenClase = oClase;
+              }
+            }
+
+            var idStr = String(reg.ID_Clase || "").trim();
+            var m = idStr.match(/^(.*_)(\d+)$/);
+            if (m) {
+              var n = parseInt(m[2], 10);
+              if (!isNaN(n) && n > maxNumId) {
+                maxNumId = n;
+                prefijoId = m[1];
+                ultimoId = m[2];
+              }
+            }
+          }
+
+          if (!modNorm) {
+            // Toma el último módulo existente como referencia
+            var ult = state.registros[state.registros.length - 1];
+            propuestas.Orden_Modulo = Number(ult.Orden_Modulo) || maxOrdenMod || 10;
+            propuestas.Orden_Tema = Number(ult.Orden_Tema) || 10;
+            propuestas.Orden_Clase = (Number(ult.Orden_Clase) || 0) + 10;
+            if (ult.Modulo) propuestas.Modulo = ult.Modulo;
+            if (ult.Codigo_Ruta) propuestas.Codigo_Ruta = ult.Codigo_Ruta;
+            if (ult.Titulo_Oficial) propuestas.Titulo_Oficial = ult.Titulo_Oficial;
+          } else {
+            propuestas.Orden_Modulo = ordenModCoincidente !== null ? ordenModCoincidente : (maxOrdenMod + 10);
+            if (!temaNorm) {
+              propuestas.Orden_Tema = maxOrdenTema > 0 ? maxOrdenTema : 10;
+              propuestas.Orden_Clase = 10;
+            } else {
+              propuestas.Orden_Tema = ordenTemaCoincidente !== null ? ordenTemaCoincidente : (maxOrdenTema + 10);
+              propuestas.Orden_Clase = maxOrdenClase > 0 ? (maxOrdenClase + 10) : 10;
+            }
+          }
+
+          if (prefijoId && maxNumId >= 0) {
+            var nextNum = maxNumId + 10;
+            var width = Math.max(ultimoId.length, 3);
+            var padded = String(nextNum);
+            while (padded.length < width) padded = "0" + padded;
+            propuestas.ID_Clase = prefijoId + padded;
+          }
+          propuestas.Estado = "Activo";
+        } else {
+          // Para hojas canónicas u otras con Orden_Canonico
+          var maxCanon = 0;
+          for (var j = 0; j < state.registros.length; j++) {
+            var oc = Number(state.registros[j].Orden_Canonico) || 0;
+            if (oc > maxCanon) maxCanon = oc;
+          }
+          if (maxCanon > 0) {
+            propuestas.Orden_Canonico = maxCanon + 10;
+          }
+          propuestas.Estado = "Activo";
+        }
+
+        return propuestas;
       }
 
       function setSesionActiva(token) {
@@ -920,7 +1277,6 @@
         for (var r = 0; r < state.registros.length; r++) {
           var reg = state.registros[r];
           var filaNum = reg.fila_sheet || (r + 2);
-          var idPrimario = obtenerCampoPorCandidatos(reg, ["ID_Clase", "ID_Pericopa", "ID_Recurso", "Codigo_Ruta"]) || ("fila_" + filaNum);
           var estadoVal = String(obtenerCampoPorCandidatos(reg, ["Estado"]) || "").trim();
           var estadoNorm = estadoVal.toLowerCase();
           var pillClass = estadoNorm === "activo" ? "pill-activo" : "pill-oculto";
@@ -1020,11 +1376,21 @@
           var k = normKey(colName);
           var valorActual = vals[colName] !== undefined && vals[colName] !== null ? vals[colName] : "";
           var inputId = "cms_campo_" + i;
+          var infoAyuda = obtenerAyudaCampo(colName);
+          var labelHtml =
+            "<div class='label-row'>" +
+            "<label for='" + inputId + "'>" + escaparHtml(colName) +
+            "<button type='button' class='btn-help' data-help-col='" + escaparHtml(colName) + "' title='Ver ayuda de " + escaparHtml(colName) + "'>?</button>" +
+            "</label>" +
+            "</div>";
+          var ejemploHtml = infoAyuda.ejemplo
+            ? "<small>Ej.: " + escaparHtml(infoAyuda.ejemplo) + "</small>"
+            : "";
 
           // Selector guiado para Codigo_Ruta si tenemos rutas configuradas
           if ((k === "codigo_ruta" || k === "id_curso") && state.rutasConfig.length > 0 && state.hoja !== "Config_Rutas_Mochila") {
             html += "<div class='field'>";
-            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += labelHtml;
             html += "<select id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>";
             html += "<option value=''>-- Seleccionar programa --</option>";
             var encontrado = false;
@@ -1045,45 +1411,57 @@
 
           if (k === "estado") {
             html += "<div class='field'>";
-            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += labelHtml;
             html += "<select id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>";
             ["", "Activo", "Oculto", "Inactivo"].forEach(function (opt) {
               var sel = String(valorActual).trim().toLowerCase() === opt.toLowerCase() ? " selected" : "";
               html += "<option value='" + escaparHtml(opt) + "'" + sel + ">" + (opt || "-- Vacío --") + "</option>";
             });
             html += "</select>";
+            html += ejemploHtml;
             html += "</div>";
             continue;
           }
 
           if (k === "hyeronimus_pro") {
             html += "<div class='field'>";
-            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
+            html += labelHtml;
             html += "<select id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>";
             ["", "Activo", "Inactivo"].forEach(function (opt) {
               var sel = String(valorActual).trim().toLowerCase() === opt.toLowerCase() ? " selected" : "";
               html += "<option value='" + escaparHtml(opt) + "'" + sel + ">" + (opt || "-- Vacío / Hereda --") + "</option>";
             });
             html += "</select>";
+            html += ejemploHtml;
             html += "</div>";
             continue;
           }
 
           if (esCampoAreaTexto(colName)) {
             html += "<div class='field field-full'>";
-            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
-            html += "<textarea id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>" + escaparHtml(valorActual) + "</textarea>";
+            html += labelHtml;
+            html += "<textarea id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "' placeholder='" + escaparHtml(infoAyuda.placeholder || "") + "'>" + escaparHtml(valorActual) + "</textarea>";
+            html += ejemploHtml;
             html += "</div>";
           } else {
             var tipoInput = esCampoNumerico(colName) ? "number" : "text";
             html += "<div class='field'>";
-            html += "<label for='" + inputId + "'>" + escaparHtml(colName) + "</label>";
-            html += "<input id='" + inputId + "' type='" + tipoInput + "' class='cms-input' data-col='" + escaparHtml(colName) + "' value='" + escaparHtml(valorActual) + "' />";
+            html += labelHtml;
+            html += "<input id='" + inputId + "' type='" + tipoInput + "' class='cms-input' data-col='" + escaparHtml(colName) + "' value='" + escaparHtml(valorActual) + "' placeholder='" + escaparHtml(infoAyuda.placeholder || "") + "' />";
+            html += ejemploHtml;
             html += "</div>";
           }
         }
 
         el.camposFormulario.innerHTML = html;
+
+        // Eventos para botones (?) de ayuda
+        Array.prototype.forEach.call(el.camposFormulario.querySelectorAll(".btn-help"), function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            abrirAyudaCampo(btn.getAttribute("data-help-col"));
+          });
+        });
 
         // Autocompletar Titulo_Oficial y XP_Clase cuando cambia Codigo_Ruta
         var selectCodRuta = el.camposFormulario.querySelector("[data-col='Codigo_Ruta'], [data-col='codigo_ruta']");
@@ -1101,21 +1479,55 @@
             }
           });
         }
+
+        // Recalcular propuestas de orden si es un registro nuevo y cambia Modulo o Tema_Nodo
+        if (!state.registroEditando && state.hoja === "Cursos_Entrenamiento") {
+          var inputMod = el.camposFormulario.querySelector("[data-col='Modulo'], [data-col='modulo']");
+          var inputTema = el.camposFormulario.querySelector("[data-col='Tema_Nodo'], [data-col='tema_nodo']");
+          var recalcularOrden = function () {
+            var mVal = inputMod ? inputMod.value : "";
+            var tVal = inputTema ? inputTema.value : "";
+            var prop = calcularPropuestasAutomaticas(mVal, tVal);
+            var iOMod = el.camposFormulario.querySelector("[data-col='Orden_Modulo']");
+            var iOTema = el.camposFormulario.querySelector("[data-col='Orden_Tema']");
+            var iOClase = el.camposFormulario.querySelector("[data-col='Orden_Clase']");
+            if (iOMod && prop.Orden_Modulo !== undefined) iOMod.value = prop.Orden_Modulo;
+            if (iOTema && prop.Orden_Tema !== undefined) iOTema.value = prop.Orden_Tema;
+            if (iOClase && prop.Orden_Clase !== undefined) iOClase.value = prop.Orden_Clase;
+          };
+          if (inputMod) inputMod.addEventListener("blur", recalcularOrden);
+          if (inputTema) inputTema.addEventListener("blur", recalcularOrden);
+        }
+      }
+
+      function aplicarPropuestasEnFormulario() {
+        var inputMod = el.camposFormulario.querySelector("[data-col='Modulo']");
+        var inputTema = el.camposFormulario.querySelector("[data-col='Tema_Nodo']");
+        var prop = calcularPropuestasAutomaticas(
+          inputMod ? inputMod.value : "",
+          inputTema ? inputTema.value : ""
+        );
+        Object.keys(prop).forEach(function (col) {
+          var campo = el.camposFormulario.querySelector("[data-col='" + col + "']");
+          if (campo) campo.value = prop[col];
+        });
+        mostrarAlerta("info", "Propuestas automáticas de ID y orden aplicadas según los registros existentes.");
       }
 
       function prepararFormularioNuevo() {
         state.registroEditando = null;
         el.tituloFormulario.textContent = "Nuevo registro en " + state.hoja;
-        el.subtituloFormulario.textContent = "Se agregará como una nueva fila en la hoja seleccionada.";
+        el.subtituloFormulario.textContent = "Con propuestas automáticas de orden/ID. Pulsa (?) junto a cada campo si necesitas recordar su uso.";
         el.btnGuardarRegistro.textContent = "Crear registro";
-        construirCamposFormulario({});
+        var valoresSugeridos = calcularPropuestasAutomaticas("", "");
+        construirCamposFormulario(valoresSugeridos);
       }
 
       function cargarRegistroEnFormulario(regObj) {
         if (!regObj) return;
         state.registroEditando = regObj.fila_sheet || null;
         el.tituloFormulario.textContent = "Editando fila #" + (regObj.fila_sheet || "?") + " en " + state.hoja;
-        el.subtituloFormulario.textContent = "Modifica los campos deseados y guarda los cambios en Google Sheets.";
+        el.subtituloFormulario.textContent = "Modifica los campos deseados y guarda los cambios en Google Sheets. Pulsa (?) para ver la ayuda de cualquier campo.";
         el.btnGuardarRegistro.textContent = "Guardar cambios";
         construirCamposFormulario(regObj);
         el.tarjetaFormulario.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1286,6 +1698,7 @@
         el.tarjetaFormulario.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
+      el.btnAutoProponer.addEventListener("click", aplicarPropuestasEnFormulario);
       el.btnLimpiarFormulario.addEventListener("click", prepararFormularioNuevo);
 
       Array.prototype.forEach.call(document.querySelectorAll(".btn-tab-quick"), function (btn) {
@@ -1322,6 +1735,11 @@
 
       el.modalDuplicar.addEventListener("click", function (e) {
         if (e.target === el.modalDuplicar) cerrarModalDuplicar();
+      });
+
+      el.btnCerrarAyuda.addEventListener("click", cerrarAyudaCampo);
+      el.modalAyudaCampo.addEventListener("click", function (e) {
+        if (e.target === el.modalAyudaCampo) cerrarAyudaCampo();
       });
 
       el.formDuplicarRegistro.addEventListener("submit", async function (e) {
