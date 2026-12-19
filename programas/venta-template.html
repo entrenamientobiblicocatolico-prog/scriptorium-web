@@ -36,11 +36,10 @@
       flex-direction: column;
     }
 
-    /* Anti-flash al cargar un ?producto= distinto de hyeronimus_pro */
     body.is-loading-product .hero-pro,
     body.is-loading-product .main-container {
       opacity: 0;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.12s ease;
     }
 
     a { text-decoration: none; color: inherit; }
@@ -634,7 +633,6 @@
     </section>
   </main>
 
-  <!-- Pop-up 1: Pago Internacional (fuera de Perú) -->
   <div id="modal-internacional" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-modal-intl">
     <div class="modal-panel">
       <div class="modal-header">
@@ -650,7 +648,6 @@
     </div>
   </div>
 
-  <!-- Pop-up 2: Alumnos en Perú (Transferencia Bancaria) -->
   <div id="modal-peru" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-modal-peru">
     <div class="modal-panel">
       <div class="modal-header">
@@ -663,9 +660,9 @@
 
       <div id="plans-stack-peru" class="plans-stack"></div>
 
-      <div class="modal-card-option">
+      <div class="modal-card-option" id="peru-card-option-wrap">
         Pago por Tarjeta de Crédito:
-        <button type="button" class="card-link-btn" data-open-modal="modal-tarjeta">
+        <button type="button" id="peru-card-link" class="card-link-btn" data-open-modal="modal-tarjeta">
           Marca aquí
         </button>
       </div>
@@ -674,7 +671,6 @@
     </div>
   </div>
 
-  <!-- Pop-up 3: Pago por Tarjeta de Crédito -->
   <div id="modal-tarjeta" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-modal-card">
     <div class="modal-panel">
       <div class="modal-header">
@@ -698,6 +694,8 @@
 
   <script>
     const URL_WORKER_GUARDIAN = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
+    const CACHE_KEY_CATALOGO = "scriptorium_catalogo_completo_v1";
+    const CACHE_TTL_MS = 5 * 60 * 1000;
 
     const BENEFICIOS_DEFAULT_CAMPUS = [
       {
@@ -794,6 +792,7 @@
 
     function normalizarHex(hex, fallback) {
       var limpio = String(hex || "").trim();
+      if (/^[0-9a-fA-F]{6}$/.test(limpio)) limpio = "#" + limpio;
       if (/^#[0-9a-fA-F]{6}$/.test(limpio)) return limpio;
       if (/^#[0-9a-fA-F]{3}$/.test(limpio)) {
         return "#" + limpio[1] + limpio[1] + limpio[2] + limpio[2] + limpio[3] + limpio[3];
@@ -829,7 +828,9 @@
           prog.colorFondoVenta ||
           prog.color_fondo_venta ||
           prog.colorFondo ||
-          prog.color_fondo
+          prog.color_fondo ||
+          prog.colorTema ||
+          prog.color_tema
         )) ||
         "";
       return normalizarHex(candidato, VENTA_TEMPLATE_CONFIG.primaryColor);
@@ -1058,7 +1059,6 @@
         });
       }
 
-      // Programa de pago único (entrenamiento o ruta)
       var ofertaOk = esOfertaVigente(prog);
       var precioUsdRaw = (ofertaOk && (prog.precioOfertaUsd || prog.precio_oferta_usd)) || prog.precioBaseUsd || prog.precio_base_usd || "";
       var precioPenRaw = (ofertaOk && (prog.precioOfertaPen || prog.precio_oferta_pen)) || prog.precioBasePen || prog.precio_base_pen || "";
@@ -1099,6 +1099,33 @@
       } else {
         btnModal.style.display = "";
         btnModal.textContent = "Elige tu plan";
+      }
+    }
+
+    function configurarEnlaceTarjetaPeru(planes, esPro) {
+      var wrap = document.getElementById("peru-card-option-wrap");
+      if (!wrap) return;
+
+      var existenteLink = document.getElementById("peru-card-direct-link");
+      if (existenteLink) existenteLink.remove();
+
+      var btnModal = document.getElementById("peru-card-link");
+      var linkDirecto = (!esPro && planes && planes[0])
+        ? (urlSegura(planes[0].linkPenTarjeta, false) || urlSegura(planes[0].linkUsd, false))
+        : "";
+
+      if (linkDirecto) {
+        if (btnModal) btnModal.style.display = "none";
+        var a = document.createElement("a");
+        a.id = "peru-card-direct-link";
+        a.href = linkDirecto;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "card-link-btn";
+        a.textContent = "Marca aquí";
+        wrap.appendChild(a);
+      } else if (btnModal) {
+        btnModal.style.display = "";
       }
     }
 
@@ -1199,7 +1226,27 @@
       document.getElementById("subscription-payment-box").style.display = "block";
       var planes = construirPlanes(prog);
       configurarBotonInternacional(planes, esPro);
+      configurarEnlaceTarjetaPeru(planes, esPro);
       renderizarPlanesEnModales(cfg, planes, esPro);
+    }
+
+    function leerCacheCatalogo() {
+      try {
+        var raw = sessionStorage.getItem(CACHE_KEY_CATALOGO);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.programas)) return null;
+        if (Date.now() - Number(parsed.ts || 0) > CACHE_TTL_MS) return null;
+        return parsed.programas;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function guardarCacheCatalogo(programas) {
+      try {
+        sessionStorage.setItem(CACHE_KEY_CATALOGO, JSON.stringify({ ts: Date.now(), programas: programas }));
+      } catch (e) {}
     }
 
     async function cargarDatosVenta() {
@@ -1209,13 +1256,25 @@
         primary: params.get("primary") || "",
         banner: params.get("banner") || ""
       };
-      aplicarPagina(null, overrides);
 
       var paramProd = params.get("producto");
       var codSolicitado = (paramProd || VENTA_TEMPLATE_CONFIG.codigoProductoDefault).trim().toLowerCase();
       var debeEsperarProducto = Boolean(paramProd && codSolicitado !== VENTA_TEMPLATE_CONFIG.codigoProductoDefault);
       var noticeMissing = document.getElementById("notice-missing");
 
+      var cachedProgramas = leerCacheCatalogo();
+      var encontradoCache = cachedProgramas
+        ? cachedProgramas.find(function (p) {
+            return String((p && (p.codigoRuta || p.codigo_ruta)) || "").trim().toLowerCase() === codSolicitado;
+          })
+        : null;
+
+      if (encontradoCache) {
+        aplicarPagina(encontradoCache, overrides);
+        return;
+      }
+
+      aplicarPagina(null, overrides);
       if (debeEsperarProducto) {
         document.body.classList.add("is-loading-product");
       }
@@ -1229,6 +1288,8 @@
         if (!res.ok) return;
         var data = await res.json();
         var programas = (data && Array.isArray(data.programas)) ? data.programas : [];
+        if (programas.length) guardarCacheCatalogo(programas);
+
         var encontrado = programas.find(function (p) {
           return String((p && (p.codigoRuta || p.codigo_ruta)) || "").trim().toLowerCase() === codSolicitado;
         });
