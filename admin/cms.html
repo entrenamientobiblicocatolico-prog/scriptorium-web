@@ -234,14 +234,16 @@
       word-break: break-word;
     }
 
-    .preset-chips {
+    .preset-chips,
+    .cms-xp-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 6px;
     }
 
-    .chip-opt {
+    .chip-opt,
+    .cms-xp-chip {
       appearance: none;
       border: 1px solid #cbd5e1;
       background: var(--bg-soft);
@@ -254,11 +256,13 @@
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .chip-opt:hover {
+    .chip-opt:hover,
+    .cms-xp-chip:hover {
       border-color: var(--brand-dark);
     }
 
-    .chip-opt.active {
+    .chip-opt.active,
+    .cms-xp-chip.is-active {
       background: var(--brand-dark);
       color: #ffffff;
       border-color: var(--brand-dark);
@@ -349,6 +353,11 @@
     th { background: var(--bg-soft); font-weight: 700; color: var(--brand-dark); position: sticky; top: 0; white-space: nowrap; }
     tr:hover td { background: #f9fbfa; }
 
+    th.cms-col-oculta,
+    td.cms-col-oculta {
+      display: none !important;
+    }
+
     .pill {
       display: inline-block;
       padding: 2px 8px;
@@ -361,9 +370,67 @@
     .pill-activo { background: var(--ok-bg); color: var(--ok-ink); }
     .pill-oculto, .pill-inactivo { background: var(--warn-bg); color: var(--warn-ink); }
 
-    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; white-space: nowrap; }
+    .row-actions,
+    .cms-actions-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
     .editor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .field-full { grid-column: 1 / -1; }
+
+    .cms-md-editor-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      grid-column: 1 / -1;
+    }
+
+    .cms-md-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cms-md-btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cms-md-help-btn {
+      margin-left: auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid #967029;
+      background: #fffbeb;
+      color: #7c5819;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cms-md-textarea {
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #94a3b8;
+    }
 
     .preview-box {
       background: var(--bg-soft);
@@ -383,20 +450,26 @@
       background: var(--bg-soft); font-size: 0.84rem; overflow-wrap: anywhere;
     }
 
-    .modal-backdrop {
+    .modal-backdrop,
+    .cms-help-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: #ffffff; border-radius: var(--radius); max-width: 480px; width: 100%;
+    .modal-backdrop.open,
+    .cms-help-backdrop:not([hidden]) { display: flex; }
+
+    .modal-card,
+    .cms-help-modal {
+      background: #ffffff; border-radius: var(--radius); max-width: 560px; width: 100%;
       padding: 20px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
-    .modal-card h3 { margin: 0 0 8px; color: var(--brand-dark); }
-    .modal-help-example {
+    .modal-card h3,
+    .cms-help-modal h3 { margin: 0 0 8px; color: var(--brand-dark); }
+    .modal-help-example,
+    .cms-help-modal pre {
       margin-top: 10px; padding: 10px 12px; background: var(--bg-soft);
       border-left: 3px solid var(--brand-accent); border-radius: 6px;
-      font-size: 0.84rem; color: #334155; font-style: italic; overflow-wrap: anywhere;
+      font-size: 0.84rem; color: #334155; overflow-wrap: anywhere; overflow-x: auto;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
     .hidden { display: none !important; }
@@ -594,6 +667,7 @@
       var WORKER_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
       var STORAGE_KEY_TOKEN = "scriptorium_admin_token_v1";
       var STORAGE_KEY_LEGACY = "scriptorium_cms_admin_token_v1";
+      var AVISO_POST_PAGO_DEFAULT = "Tras aprobarse el pago, recibirás tu enlace personalizado.";
       var LOGO_FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
         "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'>" +
         "<rect width='64' height='64' rx='12' fill='#8b0000'/>" +
@@ -601,6 +675,23 @@
         "<rect x='16' y='24' width='32' height='8' rx='2' fill='#ffffff'/>" +
         "</svg>"
       );
+
+      var COLUMNAS_OCULTAS_TABLA = {
+        fecha_campamento: true,
+        url_video_marco: true,
+        url_mochila_drive: true,
+        url_comunidad_wa: true
+      };
+      var CAMPOS_XP_CHIPS = {
+        xp_base_clase: true,
+        xp_bono_modulo: true,
+        xp_bono_cierre: true
+      };
+      var PRESETS_XP = [25, 50, 75, 100, 200];
+      var CAMPOS_MD_VENTA = {
+        beneficios_venta: true,
+        temario_venta: true
+      };
 
       var logoImg = document.getElementById("logoModerator");
       var faviconLink = document.getElementById("faviconBpc");
@@ -639,6 +730,21 @@
           ejemplo: "https://blogger.googleusercontent.com/.../banner-pro.png",
           placeholder: "https://..."
         },
+        aviso_post_pago: {
+          desc: "Mensaje visible tras aprobarse el pago. Editable por programa, con patrón por defecto.",
+          ejemplo: AVISO_POST_PAGO_DEFAULT,
+          placeholder: AVISO_POST_PAGO_DEFAULT
+        },
+        beneficios_venta: {
+          desc: "Lista de beneficios para la página de ventas. Usa una línea por beneficio con - **Título:** detalle.",
+          ejemplo: "- **Claridad exegética:** Lectura en su contexto histórico.",
+          placeholder: "- **Beneficio:** detalle"
+        },
+        temario_venta: {
+          desc: "Estructura de módulos y clases para la página de ventas. Usa ## Módulo y - Clase debajo.",
+          ejemplo: "## Módulo 1: Fundamentos\n- Clase 1: Introducción",
+          placeholder: "## Módulo 1\n- Clase 1"
+        },
         titulo_oficial: {
           desc: "Nombre oficial completo del programa.",
           ejemplo: "Cómo el católico estudia la Biblia. El Método de los 10 Pasos",
@@ -663,6 +769,10 @@
         oferta_activa: {
           mode: "select",
           options: ["No", "Sí"]
+        },
+        recordatorios_activos: {
+          mode: "select",
+          options: ["SI", "NO"]
         },
         planes_habilitados: {
           mode: "chips",
@@ -871,7 +981,7 @@
             "URL_Venta", "Titulo_Hero_Venta", "Subtitulo_Venta", "Planes_Habilitados",
             "Etiquetas_Planes", "Precios_USD", "Links_Pago_USD", "Precios_PEN",
             "Links_Pago_PEN", "URL_Pago_Peru", "Aviso_Post_Pago",
-            "URL_Caratula", "URL_Banner_Ventas"
+            "URL_Caratula", "URL_Banner_Ventas", "Beneficios_Venta", "Temario_Venta"
           ];
         }
         if (hoja === "Recursos_Mochila") {
@@ -901,6 +1011,9 @@
 
       function calcularPropuestasAutomaticas() {
         var propuestas = {};
+        if (state.hoja === "Config_Rutas_Mochila") {
+          propuestas.Aviso_Post_Pago = AVISO_POST_PAGO_DEFAULT;
+        }
         if (!Array.isArray(state.registros) || state.registros.length === 0) {
           if (state.hoja === "Cursos_Entrenamiento") {
             propuestas.Orden_Modulo = 10;
@@ -988,10 +1101,15 @@
       }
 
       function renderTabla() {
-        var colsVisibles = state.encabezados.slice(0, 8);
-        var thHtml = "<tr><th>Fila</th>";
-        for (var i = 0; i < colsVisibles.length; i++) thHtml += "<th>" + escaparHtml(colsVisibles[i]) + "</th>";
-        thHtml += "<th>Acciones</th></tr>";
+        var colsVisibles = state.encabezados.slice(0, 8).filter(function (colName) {
+          return !COLUMNAS_OCULTAS_TABLA[normKey(colName)];
+        });
+
+        var thHtml = "<tr><th>Fila</th><th>Acciones</th>";
+        for (var i = 0; i < colsVisibles.length; i++) {
+          thHtml += "<th data-col='" + escaparHtml(normKey(colsVisibles[i])) + "'>" + escaparHtml(colsVisibles[i]) + "</th>";
+        }
+        thHtml += "</tr>";
         el.theadRegistros.innerHTML = thHtml;
 
         if (state.registros.length === 0) {
@@ -1006,8 +1124,16 @@
           var estadoVal = String(obtenerCampoPorCandidatos(reg, ["Estado"]) || "").trim();
           var estadoNorm = estadoVal.toLowerCase();
           var pillClass = estadoNorm === "activo" ? "pill-activo" : "pill-oculto";
+          var siguienteEstado = estadoNorm === "activo" ? "Oculto" : "Activo";
 
-          rowsHtml += "<tr><td><strong>#" + escaparHtml(filaNum) + "</strong></td>";
+          rowsHtml += "<tr>";
+          rowsHtml += "<td><strong>#" + escaparHtml(filaNum) + "</strong></td>";
+          rowsHtml += "<td><div class='row-actions cms-actions-inline'>";
+          rowsHtml += "<button type='button' class='btn btn-secondary btn-sm btn-editar-fila' data-index='" + r + "'>Editar</button>";
+          rowsHtml += "<button type='button' class='btn btn-secondary btn-sm btn-duplicar-fila' data-index='" + r + "'>Duplicar</button>";
+          rowsHtml += "<button type='button' class='btn btn-dark btn-sm btn-toggle-estado' data-index='" + r + "' data-next='" + escaparHtml(siguienteEstado) + "'>" + escaparHtml(siguienteEstado) + "</button>";
+          rowsHtml += "</div></td>";
+
           for (var c = 0; c < colsVisibles.length; c++) {
             var colName = colsVisibles[c];
             var texto = reg[colName] === null || reg[colName] === undefined ? "" : String(reg[colName]);
@@ -1018,12 +1144,7 @@
               rowsHtml += "<td>" + escaparHtml(texto) + "</td>";
             }
           }
-          var siguienteEstado = estadoNorm === "activo" ? "Oculto" : "Activo";
-          rowsHtml += "<td><div class='row-actions'>";
-          rowsHtml += "<button type='button' class='btn btn-secondary btn-sm btn-editar-fila' data-index='" + r + "'>Editar</button>";
-          rowsHtml += "<button type='button' class='btn btn-secondary btn-sm btn-duplicar-fila' data-index='" + r + "'>Duplicar</button>";
-          rowsHtml += "<button type='button' class='btn btn-dark btn-sm btn-toggle-estado' data-index='" + r + "' data-next='" + escaparHtml(siguienteEstado) + "'>" + escaparHtml(siguienteEstado) + "</button>";
-          rowsHtml += "</div></td></tr>";
+          rowsHtml += "</tr>";
         }
         el.tbodyRegistros.innerHTML = rowsHtml;
 
@@ -1053,12 +1174,146 @@
 
       function esCampoAreaTexto(colName) {
         var k = normKey(colName);
-        return k === "contenido_md" || k === "descripcion_video" || k === "subtitulo_descripcion" || k === "descripcion";
+        return (
+          k === "contenido_md" ||
+          k === "descripcion_video" ||
+          k === "subtitulo_descripcion" ||
+          k === "descripcion" ||
+          k === "beneficios_venta" ||
+          k === "temario_venta"
+        );
       }
 
       function esCampoImagen(colName) {
         var k = normKey(colName);
         return k === "url_caratula" || k === "url_banner_ventas";
+      }
+
+      function insertarEnTextarea(ta, antes, despues) {
+        var start = typeof ta.selectionStart === "number" ? ta.selectionStart : ta.value.length;
+        var end = typeof ta.selectionEnd === "number" ? ta.selectionEnd : ta.value.length;
+        var sel = ta.value.slice(start, end);
+        var reemplazo = antes + (sel || "texto") + despues;
+        if (typeof ta.setRangeText === "function") {
+          ta.setRangeText(reemplazo, start, end, "end");
+        } else {
+          ta.value = ta.value.slice(0, start) + reemplazo + ta.value.slice(end);
+        }
+        ta.focus();
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        ta.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      function asegurarModalAyudaMd() {
+        if (document.getElementById("cms-md-help-backdrop")) return;
+        var backdrop = document.createElement("div");
+        backdrop.id = "cms-md-help-backdrop";
+        backdrop.className = "cms-help-backdrop";
+        backdrop.hidden = true;
+        backdrop.innerHTML =
+          '<div class="cms-help-modal" role="dialog" aria-modal="true" aria-labelledby="cms-md-help-title">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">' +
+              '<h3 id="cms-md-help-title" style="margin:0;font-size:1.05rem;">Guía rápida Markdown (Beneficios y Temario)</h3>' +
+              '<button type="button" id="cms-md-help-close" class="cms-md-btn">Cerrar</button>' +
+            '</div>' +
+            '<p style="margin:10px 0 6px;font-size:0.9rem;">' +
+              'Para <strong>Beneficios_Venta</strong>, usa una línea por beneficio con <code>- **Título:** detalle</code>. ' +
+              'Para <strong>Temario_Venta</strong>, usa <code>## Módulo</code> para abrir acordeones y <code>- Clase</code> debajo.' +
+            '</p>' +
+            '<pre>- **Claridad exegética:** Lee cada texto en su contexto histórico.\n' +
+            '- **Aplicación directa:** Conexión con la vida cristiana.\n\n' +
+            '## Módulo 1: Fundamentos\n' +
+            '- Clase 1: Introducción al método\n' +
+            '- Clase 2: Lectura canónica</pre>' +
+          '</div>';
+        document.body.appendChild(backdrop);
+
+        function cerrar() { backdrop.hidden = true; }
+        backdrop.addEventListener("click", function (e) {
+          if (e.target === backdrop) cerrar();
+        });
+        backdrop.querySelector("#cms-md-help-close").addEventListener("click", cerrar);
+      }
+
+      function mejorarEditoresMarkdown(root) {
+        asegurarModalAyudaMd();
+        var areas = root.querySelectorAll("textarea.cms-input[data-col]");
+        Array.prototype.forEach.call(areas, function (ta) {
+          var col = normKey(ta.dataset.col);
+          if (!CAMPOS_MD_VENTA[col] || ta.dataset.mdReady === "1") return;
+          ta.dataset.mdReady = "1";
+          ta.classList.add("cms-md-textarea");
+
+          var wrap = document.createElement("div");
+          wrap.className = "cms-md-editor-wrap";
+
+          var bar = document.createElement("div");
+          bar.className = "cms-md-toolbar";
+          bar.innerHTML =
+            '<button type="button" class="cms-md-btn" data-md="bold">**Negrita**</button>' +
+            '<button type="button" class="cms-md-btn" data-md="bullet">- Beneficio/Clase</button>' +
+            '<button type="button" class="cms-md-btn" data-md="mod">## Módulo</button>' +
+            '<button type="button" class="cms-md-help-btn" title="Guía Markdown" aria-label="Guía Markdown">?</button>';
+
+          bar.querySelector('[data-md="bold"]').addEventListener("click", function () {
+            insertarEnTextarea(ta, "**", "**");
+          });
+          bar.querySelector('[data-md="bullet"]').addEventListener("click", function () {
+            insertarEnTextarea(ta, "\n- ", "");
+          });
+          bar.querySelector('[data-md="mod"]').addEventListener("click", function () {
+            insertarEnTextarea(ta, "\n## ", "\n- ");
+          });
+          bar.querySelector(".cms-md-help-btn").addEventListener("click", function () {
+            document.getElementById("cms-md-help-backdrop").hidden = false;
+          });
+
+          ta.parentNode.insertBefore(wrap, ta);
+          wrap.appendChild(bar);
+          wrap.appendChild(ta);
+        });
+      }
+
+      function aplicarChipsXpEnFormulario(root) {
+        var inputs = root.querySelectorAll("input.cms-input[data-col]");
+        Array.prototype.forEach.call(inputs, function (inp) {
+          var col = normKey(inp.dataset.col);
+          if (!CAMPOS_XP_CHIPS[col] || inp.dataset.xpChipsReady === "1") return;
+          inp.dataset.xpChipsReady = "1";
+          inp.type = "number";
+          inp.min = "0";
+          inp.step = "1";
+
+          var wrap = document.createElement("div");
+          wrap.className = "cms-xp-chips";
+
+          function syncActivos() {
+            var actual = String(inp.value || "").trim();
+            Array.prototype.forEach.call(wrap.querySelectorAll(".cms-xp-chip"), function (btn) {
+              btn.classList.toggle("is-active", btn.dataset.val === actual);
+            });
+          }
+
+          PRESETS_XP.forEach(function (val) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "cms-xp-chip";
+            btn.dataset.val = String(val);
+            btn.textContent = String(val);
+            btn.addEventListener("click", function () {
+              inp.value = String(val);
+              inp.dispatchEvent(new Event("input", { bubbles: true }));
+              inp.dispatchEvent(new Event("change", { bubbles: true }));
+              syncActivos();
+            });
+            wrap.appendChild(btn);
+          });
+
+          inp.addEventListener("input", syncActivos);
+          inp.addEventListener("change", syncActivos);
+          inp.insertAdjacentElement("afterend", wrap);
+          syncActivos();
+        });
       }
 
       function construirCamposFormulario(valoresIniciales) {
@@ -1071,6 +1326,9 @@
           if (!colName) continue;
           var k = normKey(colName);
           var valorActual = vals[colName] !== undefined && vals[colName] !== null ? vals[colName] : "";
+          if (k === "aviso_post_pago" && !String(valorActual || "").trim()) {
+            valorActual = AVISO_POST_PAGO_DEFAULT;
+          }
           var inputId = "cms_campo_" + i;
           var infoAyuda = obtenerAyudaCampo(colName);
           var labelHtml =
@@ -1188,6 +1446,9 @@
             }
           });
         });
+
+        aplicarChipsXpEnFormulario(el.camposFormulario);
+        mejorarEditoresMarkdown(el.camposFormulario);
       }
 
       function prepararFormularioNuevo() {
@@ -1318,7 +1579,7 @@
       el.btnGuardarYValidarDrive.addEventListener("click", function () { guardarFormulario(true); });
       el.btnPrevisualizarMd.addEventListener("click", function () {
         var vals = recolectarValoresFormulario();
-        var txt = obtenerCampoPorCandidatos(vals, ["Contenido_MD", "Descripcion_Video", "Subtitulo_Descripcion", "Descripcion"]);
+        var txt = obtenerCampoPorCandidatos(vals, ["Beneficios_Venta", "Temario_Venta", "Contenido_MD", "Descripcion_Video", "Subtitulo_Descripcion", "Descripcion"]);
         el.contenidoPreviewMd.innerHTML = renderMarkdownSeguro(txt);
         el.cajaPreviewMd.classList.remove("hidden");
       });
