@@ -38,7 +38,7 @@
 
     a { text-decoration: none; color: inherit; }
 
-    /* Encabezado igual al de Inicio de Scriptorium, centrado y sin opciones extras */
+    /* Encabezado centrado */
     .navbar {
       background-color: var(--primary);
       color: #ffffff;
@@ -113,7 +113,7 @@
     }
 
     .hero-pro-title {
-      font-family: 'Libra Serif', 'Libre Baskerville', Georgia, serif;
+      font-family: 'Libre Baskerville', Georgia, serif;
       font-size: clamp(1.3rem, 2.4vw, 1.72rem);
       font-weight: 700;
       line-height: 1.35;
@@ -143,6 +143,22 @@
       flex: 1;
     }
 
+    .notice-missing {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #fff8eb;
+      border: 1px solid rgba(150, 112, 41, 0.45);
+      color: #5c4314;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .notice-missing.is-visible {
+      display: block;
+    }
+
     .card-pro {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
@@ -157,7 +173,7 @@
     }
 
     .section-heading {
-      font-family: 'Libra Serif', 'Libre Baskerville', Georgia, serif;
+      font-family: 'Libre Baskerville', Georgia, serif;
       font-size: 1.3rem;
       color: var(--primary);
       margin-bottom: 16px;
@@ -251,7 +267,7 @@
     }
 
     .payment-box h3 {
-      font-family: 'Libra Serif', 'Libre Baskerville', Georgia, serif;
+      font-family: 'Libre Baskerville', Georgia, serif;
       font-size: 1.15rem;
       color: var(--primary);
       margin-bottom: 18px;
@@ -388,7 +404,7 @@
     }
 
     .price-current {
-      font-family: 'Libra Serif', 'Libre Baskerville', Georgia, serif;
+      font-family: 'Libre Baskerville', Georgia, serif;
       font-size: 1.65rem;
       font-weight: 700;
       color: var(--primary);
@@ -458,7 +474,7 @@
     }
 
     .modal-title-group h3 {
-      font-family: 'Libra Serif', 'Libre Baskerville', Georgia, serif;
+      font-family: 'Libre Baskerville', Georgia, serif;
       font-size: 1.15rem;
       color: var(--primary);
       line-height: 1.3;
@@ -619,6 +635,10 @@
   </header>
 
   <main class="main-container">
+    <div id="notice-missing" class="notice-missing" role="status">
+      No encontramos el programa solicitado en el catálogo. Mostramos la información principal de <strong>Hyeronimus PRO</strong>.
+    </div>
+
     <section class="card-pro">
       <h2 id="benefits-heading" class="section-heading">Beneficios de Hyeronimus PRO</h2>
 
@@ -748,9 +768,9 @@
   </div>
 
   <footer>
-    <p id="footer-copy">&copy; 2026 HYERONIMUS</p>
+    <p id="footer-copy">&copy; 2026 SCRIPTORIUM</p>
     <div class="footer-links">
-      <a href="https://www.bibliaparacatolicos.com/p/terminos-y-privacidad.html" target="_blank">Privacidad y Términos</a>
+      <a href="https://www.bibliaparacatolicos.com/p/terminos-y-privacidad.html" target="_blank" rel="noopener noreferrer">Privacidad y Términos</a>
     </div>
   </footer>
 
@@ -785,7 +805,7 @@
       peruBannerUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJWgBbuf4NG4SAYy5zLaBH9m7uzWUWie_03-8CGFKfnW5yEHS1riK_-pTtzLTj_uOaD03ji4B9mMGPjz_VHTmWTg9OT4ANr6ecjPG2sK_ga8Cg1mHs_fkSJcvIYAypRFWxLxGOsbfva4NIOfi9O24nA9hqBlHpFWQvawsUv4WFfoEPPB7mgMdZuu-IjUw/s1600/banner-flag-peru.jpg",
       urlPagoPeruBanco: "https://hyeronimus.bibliaparacatolicos.com/pago-peru",
       avisoPostPago: "Tras aprobarse el pago, recibirás tu enlace personalizado.",
-      footerCopy: "© 2026 HYERONIMUS",
+      footerCopy: "© 2026 SCRIPTORIUM",
       planes: [
         { codigo: "mensual", nombre: "Mensual", precioUsd: "USD 7,97", linkUsd: "https://pay.kiwify.com/dNCc7uL", precioPen: "S/. 28,00", linkPenTarjeta: "https://pay.kiwify.com/dNCc7uL" },
         { codigo: "trimestral", nombre: "Trimestral (10% OFF)", precioUsd: "USD 21,51", linkUsd: "https://pay.kiwify.com/u9ytYfx", precioPen: "S/. 75,00", linkPenTarjeta: "https://pay.kiwify.com/u9ytYfx" },
@@ -794,8 +814,19 @@
       ]
     };
 
+    function urlSegura(valor, allowRelative) {
+      var raw = String(valor || "").trim();
+      if (!raw) return "";
+      try {
+        var u = allowRelative ? new URL(raw, window.location.origin) : new URL(raw);
+        if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+        return "";
+      } catch (e) {
+        return "";
+      }
+    }
+
     (function initModals() {
-      var triggers = document.querySelectorAll("[data-open-modal]");
       var modals = document.querySelectorAll(".modal-backdrop");
 
       function abrirModal(id) {
@@ -854,7 +885,7 @@
     }
 
     /* Parser ligero Markdown (JS vanilla) */
-    function escapeHtmlLite(str) {
+    function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -863,8 +894,14 @@
         .replace(/'/g, "&#39;");
     }
 
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/'/g, "&#39;")
+        .replace(/"/g, "&quot;");
+    }
+
     function formatearInlineMd(texto) {
-      var safe = escapeHtmlLite(texto);
+      var safe = escapeHtml(texto);
       safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       safe = safe.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
       return safe;
@@ -940,25 +977,11 @@
           codigo: cod,
           nombre: etiquetas[idx] || base.nombre || cod,
           precioUsd: usdVal ? (usdVal.toUpperCase().startsWith("USD") ? usdVal : "USD " + usdVal) : (base.precioUsd || ""),
-          linkUsd: linksUsd[idx] || base.linkUsd || "#",
+          linkUsd: urlSegura(linksUsd[idx] || base.linkUsd, false) || "#",
           precioPen: penVal ? (penVal.startsWith("S/.") ? penVal : "S/. " + penVal) : (base.precioPen || ""),
-          linkPenTarjeta: linksPen[idx] || linksUsd[idx] || base.linkPenTarjeta || "#"
+          linkPenTarjeta: urlSegura(linksPen[idx] || linksUsd[idx] || base.linkPenTarjeta, false) || "#"
         };
       });
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return String(str || "")
-        .replace(/'/g, "&#39;")
-        .replace(/"/g, "&quot;");
     }
 
     function renderizarBeneficios(items) {
@@ -1061,8 +1084,8 @@
       var ofertaOk = esOfertaVigente(prog);
       var precioUsd = ofertaOk && prog.precioOfertaUsd ? prog.precioOfertaUsd : prog.precioBaseUsd;
       var precioPen = ofertaOk && prog.precioOfertaPen ? prog.precioOfertaPen : prog.precioBasePen;
-      var linkUsd = ofertaOk && prog.linkPagoOfertaUsd ? prog.linkPagoOfertaUsd : prog.linkPagoBaseUsd;
-      var linkPen = prog.linkPagoBasePen || prog.urlPagoPeruBanco || cfg.urlPagoPeruBanco;
+      var linkUsd = urlSegura(ofertaOk && prog.linkPagoOfertaUsd ? prog.linkPagoOfertaUsd : prog.linkPagoBaseUsd, false);
+      var linkPen = urlSegura(prog.linkPagoBasePen || prog.urlPagoPeruBanco || cfg.urlPagoPeruBanco, true);
 
       var badgeEl = document.getElementById("single-offer-badge");
       var oldEl = document.getElementById("single-price-old");
@@ -1106,12 +1129,13 @@
     }
 
     function renderizarPlanesEnModales(cfg, planes) {
-      var bancoUrl = cfg.urlPagoPeruBanco || "pago-peru.html";
+      var bancoUrl = urlSegura(cfg.urlPagoPeruBanco || "pago-peru.html", true) || "pago-peru.html";
 
       document.getElementById("plans-stack-intl").innerHTML = planes.map(function (p) {
+        var safeHref = urlSegura(p.linkUsd, false) || "#";
         return '<div class="plan-row">' +
           '<span class="plan-label">' + escapeHtml(p.nombre) + "</span>" +
-          '<a href="' + escapeAttr(p.linkUsd) + '" target="_blank" rel="noopener noreferrer" class="plan-pay-btn">' + escapeHtml(p.precioUsd) + "</a>" +
+          '<a href="' + escapeAttr(safeHref) + '" target="_blank" rel="noopener noreferrer" class="plan-pay-btn">' + escapeHtml(p.precioUsd) + "</a>" +
           "</div>";
       }).join("");
 
@@ -1124,9 +1148,10 @@
       }).join("");
 
       document.getElementById("plans-stack-card").innerHTML = planes.map(function (p) {
+        var safeHref = urlSegura(p.linkPenTarjeta, false) || "#";
         return '<div class="plan-row">' +
           '<span class="plan-label">' + escapeHtml(p.nombre) + "</span>" +
-          '<a href="' + escapeAttr(p.linkPenTarjeta) + '" target="_blank" rel="noopener noreferrer" class="plan-pay-btn">' + escapeHtml(p.precioPen) + "</a>" +
+          '<a href="' + escapeAttr(safeHref) + '" target="_blank" rel="noopener noreferrer" class="plan-pay-btn">' + escapeHtml(p.precioPen) + "</a>" +
           "</div>";
       }).join("");
 
@@ -1138,9 +1163,12 @@
 
     function aplicarPagina(prog, overrides) {
       overrides = overrides || {};
+      var bannerCandidate = overrides.banner || (prog && (prog.urlBannerVentas || prog.urlBannerVenta || prog.urlBanner || prog.urlCaratula)) || VENTA_TEMPLATE_CONFIG.heroBannerUrl;
+      var safeBanner = urlSegura(bannerCandidate, true) || VENTA_TEMPLATE_CONFIG.heroBannerUrl;
+
       var cfg = Object.assign({}, VENTA_TEMPLATE_CONFIG, {
         pageTitle: (prog && prog.tituloOficial) ? (prog.tituloOficial + " | Campus Scriptorium") : VENTA_TEMPLATE_CONFIG.pageTitle,
-        heroBannerUrl: overrides.banner || (prog && (prog.urlBannerVentas || prog.urlBannerVenta || prog.urlBanner || prog.urlCaratula)) || VENTA_TEMPLATE_CONFIG.heroBannerUrl,
+        heroBannerUrl: safeBanner,
         heroBannerAlt: (prog && prog.tituloOficial) || VENTA_TEMPLATE_CONFIG.heroBannerAlt,
         heroTitle: (prog && (prog.tituloHeroVenta || prog.tituloOficial)) || VENTA_TEMPLATE_CONFIG.heroTitle,
         heroSubtitle: (prog && prog.subtituloVenta) || VENTA_TEMPLATE_CONFIG.heroSubtitle,
@@ -1195,7 +1223,10 @@
       };
       aplicarPagina(null, overrides);
 
-      var codSolicitado = (params.get("producto") || VENTA_TEMPLATE_CONFIG.codigoProductoDefault).trim().toLowerCase();
+      var paramProd = params.get("producto");
+      var codSolicitado = (paramProd || VENTA_TEMPLATE_CONFIG.codigoProductoDefault).trim().toLowerCase();
+      var noticeMissing = document.getElementById("notice-missing");
+
       try {
         var res = await fetch(URL_WORKER_GUARDIAN + "?accion=catalogo_completo", { method: "GET" });
         if (!res.ok) return;
@@ -1205,7 +1236,10 @@
           return String(p.codigoRuta || "").trim().toLowerCase() === codSolicitado;
         });
         if (encontrado) {
+          if (noticeMissing) noticeMissing.classList.remove("is-visible");
           aplicarPagina(encontrado, overrides);
+        } else if (paramProd && codSolicitado !== VENTA_TEMPLATE_CONFIG.codigoProductoDefault) {
+          if (noticeMissing) noticeMissing.classList.add("is-visible");
         }
       } catch (e) {}
     }
