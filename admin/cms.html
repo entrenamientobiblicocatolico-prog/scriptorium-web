@@ -234,6 +234,36 @@
       word-break: break-word;
     }
 
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip-opt {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: var(--bg-soft);
+      color: var(--ink-main);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip-opt:hover {
+      border-color: var(--brand-dark);
+    }
+
+    .chip-opt.active {
+      background: var(--brand-dark);
+      color: #ffffff;
+      border-color: var(--brand-dark);
+    }
+
     input[type="text"],
     input[type="password"],
     input[type="number"],
@@ -620,6 +650,49 @@
           placeholder: "Activo / Oculto"
         }
       };
+
+      var OPCIONES_CAMPO = {
+        estado: {
+          mode: "select",
+          options: ["Activo", "Oculto", "Inactivo"]
+        },
+        tipo_cobro: {
+          mode: "select",
+          options: ["unico", "suscripcion", "mensual", "mixto"]
+        },
+        oferta_activa: {
+          mode: "select",
+          options: ["No", "Sí"]
+        },
+        planes_habilitados: {
+          mode: "chips",
+          separator: ", ",
+          options: ["unico", "mensual", "trimestral", "semestral", "anual"]
+        },
+        etiquetas_planes: {
+          mode: "chips",
+          separator: ", ",
+          options: [
+            "Acceso unico",
+            "Mensual",
+            "Trimestral (10% OFF)",
+            "Semestral (15% OFF)",
+            "Anual (20% OFF)"
+          ]
+        },
+        precios_usd: {
+          mode: "chips",
+          separator: ", ",
+          options: ["7,97", "21,51", "40,64", "76,51", "119,97"]
+        }
+      };
+
+      function parsearListaChips(val) {
+        return String(val || "")
+          .split(/\s*,\s*(?![^()]*\))/)
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean);
+      }
 
       var state = {
         token: "",
@@ -1023,6 +1096,38 @@
             continue;
           }
 
+          var cfgOpt = OPCIONES_CAMPO[k];
+          if (cfgOpt && cfgOpt.mode === "select") {
+            var optsHtml = "<option value=''>-- Seleccionar --</option>";
+            var found = false;
+            cfgOpt.options.forEach(function (opt) {
+              var isSel = String(valorActual).trim().toLowerCase() === String(opt).toLowerCase();
+              if (isSel) found = true;
+              optsHtml += "<option value='" + escaparHtml(opt) + "'" + (isSel ? " selected" : "") + ">" + escaparHtml(opt) + "</option>";
+            });
+            if (valorActual && !found) {
+              optsHtml += "<option value='" + escaparHtml(valorActual) + "' selected>" + escaparHtml(valorActual) + " (actual)</option>";
+            }
+            html += "<div class='field'>" + labelHtml +
+              "<select id='" + inputId + "' class='cms-input' data-col='" + escaparHtml(colName) + "'>" + optsHtml + "</select>" +
+              ejemploHtml + "</div>";
+            continue;
+          }
+
+          if (cfgOpt && cfgOpt.mode === "chips") {
+            var actuales = parsearListaChips(valorActual);
+            var chipsHtml = cfgOpt.options.map(function (opt) {
+              var active = actuales.some(function (a) { return a.toLowerCase() === opt.toLowerCase(); });
+              return "<button type='button' class='chip-opt" + (active ? " active" : "") + "' data-target='" + inputId + "' data-sep='" + escaparHtml(cfgOpt.separator) + "' data-val='" + escaparHtml(opt) + "'>" + escaparHtml(opt) + "</button>";
+            }).join("");
+
+            html += "<div class='field'>" + labelHtml +
+              "<input id='" + inputId + "' type='text' class='cms-input' data-col='" + escaparHtml(colName) + "' value='" + escaparHtml(valorActual) + "' placeholder='" + escaparHtml(infoAyuda.placeholder || "") + "' />" +
+              "<div class='preset-chips'>" + chipsHtml + "</div>" +
+              ejemploHtml + "</div>";
+            continue;
+          }
+
           if (esCampoImagen(colName)) {
             var showCls = valorActual ? " show" : "";
             html += "<div class='field'>" + labelHtml +
@@ -1047,6 +1152,26 @@
 
         Array.prototype.forEach.call(el.camposFormulario.querySelectorAll(".btn-help"), function (btn) {
           btn.addEventListener("click", function (e) { e.preventDefault(); abrirAyudaCampo(btn.getAttribute("data-help-col")); });
+        });
+
+        Array.prototype.forEach.call(el.camposFormulario.querySelectorAll(".chip-opt"), function (chip) {
+          chip.addEventListener("click", function () {
+            var inp = document.getElementById(chip.getAttribute("data-target"));
+            if (!inp) return;
+            var sep = chip.getAttribute("data-sep") || ", ";
+            var val = chip.getAttribute("data-val");
+            var lista = parsearListaChips(inp.value);
+            var idx = lista.findIndex(function (x) { return x.toLowerCase() === val.toLowerCase(); });
+            if (idx >= 0) {
+              lista.splice(idx, 1);
+              chip.classList.remove("active");
+            } else {
+              lista.push(val);
+              chip.classList.add("active");
+            }
+            inp.value = lista.join(sep);
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+          });
         });
 
         Array.prototype.forEach.call(el.camposFormulario.querySelectorAll(".cms-img-input"), function (inp) {
