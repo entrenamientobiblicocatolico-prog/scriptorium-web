@@ -36,6 +36,13 @@
       flex-direction: column;
     }
 
+    /* Anti-flash al cargar un ?producto= distinto de hyeronimus_pro */
+    body.is-loading-product .hero-pro,
+    body.is-loading-product .main-container {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
     a { text-decoration: none; color: inherit; }
 
     .navbar {
@@ -813,6 +820,21 @@
       root.setProperty("--border-subtle", oscurecerHex(bg, 0.89));
     }
 
+    function leerColorFondoPrograma(prog, overrides) {
+      overrides = overrides || {};
+      var candidato =
+        overrides.primary ||
+        overrides.bg ||
+        (prog && (
+          prog.colorFondoVenta ||
+          prog.color_fondo_venta ||
+          prog.colorFondo ||
+          prog.color_fondo
+        )) ||
+        "";
+      return normalizarHex(candidato, VENTA_TEMPLATE_CONFIG.primaryColor);
+    }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -858,12 +880,12 @@
 
     function esRutaBiblica(prog) {
       var tipo = String((prog && (prog.tipoRuta || prog.tipo_ruta)) || "").toLowerCase();
-      var cod = String((prog && prog.codigoRuta) || "").toLowerCase();
+      var cod = String((prog && (prog.codigoRuta || prog.codigo_ruta)) || "").toLowerCase();
       return tipo.indexOf("ruta") !== -1 || cod.indexOf("ruta") !== -1;
     }
 
     function obtenerTituloBeneficios(prog) {
-      var cod = String((prog && prog.codigoRuta) || "").trim().toLowerCase();
+      var cod = String((prog && (prog.codigoRuta || prog.codigo_ruta)) || "").trim().toLowerCase();
       if (!prog || cod === "hyeronimus_pro") {
         return "Beneficios de Hyeronimus PRO";
       }
@@ -969,11 +991,11 @@
 
     function esOfertaVigente(prog) {
       if (!prog) return false;
-      var flag = String(prog.ofertaActiva || "").trim().toUpperCase();
+      var flag = String(prog.ofertaActiva || prog.oferta_activa || "").trim().toUpperCase();
       var activa = ["SI", "SÍ", "TRUE", "1", "ACTIVA", "ACTIVO"].indexOf(flag) !== -1;
       if (!activa) return false;
 
-      var hasta = String(prog.ofertaHastaIso || "").trim();
+      var hasta = String(prog.ofertaHastaIso || prog.oferta_hasta_iso || "").trim();
       if (!hasta) return true;
       var fechaLimite = Date.parse(hasta);
       if (isNaN(fechaLimite)) return true;
@@ -988,17 +1010,36 @@
       return (prefijo === "PEN" ? "S/. " : "USD ") + limpio;
     }
 
+    function resolverLinkKiwifyUnico(prog) {
+      if (!prog) return "";
+      var ofertaOk = esOfertaVigente(prog);
+      var raw =
+        (ofertaOk && (prog.linkPagoOfertaUsd || prog.link_pago_oferta_usd)) ||
+        prog.linkPagoBaseUsd ||
+        prog.link_pago_base_usd ||
+        prog.linksPagoUsd ||
+        prog.links_pago_usd ||
+        prog.linkPagoBasePen ||
+        prog.link_pago_base_pen ||
+        prog.linksPagoPen ||
+        prog.links_pago_pen ||
+        "";
+      var primero = String(raw).split("|")[0].trim();
+      return urlSegura(primero, false);
+    }
+
     function construirPlanes(prog) {
-      var cod = String((prog && prog.codigoRuta) || "").trim().toLowerCase();
+      var cod = String((prog && (prog.codigoRuta || prog.codigo_ruta)) || "").trim().toLowerCase();
       var esPro = !prog || cod === "hyeronimus_pro";
 
       if (esPro) {
-        var cods = String((prog && prog.planesHabilitados) || "").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
-        var etiquetas = splitPipe(prog && prog.etiquetasPlanes);
-        var preciosUsd = splitPipe(prog && prog.preciosUsd);
-        var linksUsd = splitPipe(prog && prog.linksPagoUsd);
-        var preciosPen = splitPipe(prog && prog.preciosPen);
-        var linksPen = splitPipe(prog && prog.linksPagoPenTarjeta);
+        var cods = String((prog && (prog.planesHabilitados || prog.planes_habilitados)) || "")
+          .split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean);
+        var etiquetas = splitPipe(prog && (prog.etiquetasPlanes || prog.etiquetas_planes));
+        var preciosUsd = splitPipe(prog && (prog.preciosUsd || prog.precios_usd));
+        var linksUsd = splitPipe(prog && (prog.linksPagoUsd || prog.links_pago_usd));
+        var preciosPen = splitPipe(prog && (prog.preciosPen || prog.precios_pen));
+        var linksPen = splitPipe(prog && (prog.linksPagoPenTarjeta || prog.links_pago_pen || prog.linksPagoUsd || prog.links_pago_usd));
 
         if (!cods.length) return VENTA_TEMPLATE_CONFIG.planes;
 
@@ -1019,21 +1060,46 @@
 
       // Programa de pago único (entrenamiento o ruta)
       var ofertaOk = esOfertaVigente(prog);
-      var precioUsdRaw = (ofertaOk && prog.precioOfertaUsd) ? prog.precioOfertaUsd : prog.precioBaseUsd;
-      var precioPenRaw = (ofertaOk && prog.precioOfertaPen) ? prog.precioOfertaPen : prog.precioBasePen;
-      var linkUsd = urlSegura((ofertaOk && prog.linkPagoOfertaUsd) ? prog.linkPagoOfertaUsd : prog.linkPagoBaseUsd, false) || "#";
-      var linkPen = urlSegura(prog.linkPagoBasePen || prog.linksPagoPenTarjeta || linkUsd, false) || "#";
+      var precioUsdRaw = (ofertaOk && (prog.precioOfertaUsd || prog.precio_oferta_usd)) || prog.precioBaseUsd || prog.precio_base_usd || "";
+      var precioPenRaw = (ofertaOk && (prog.precioOfertaPen || prog.precio_oferta_pen)) || prog.precioBasePen || prog.precio_base_pen || "";
+      var linkKiwify = resolverLinkKiwifyUnico(prog) || "#";
       var etiquetaBtn = esRutaBiblica(prog) ? "Quiero recorrer esta Ruta" : "Quiero este Entrenamiento";
 
       return [{
         codigo: "pago_unico",
-        nombre: prog.tituloOficial || "Acceso único",
+        nombre: prog.tituloOficial || prog.titulo_oficial || "Acceso único",
         labelBtnUsd: precioUsdRaw ? (etiquetaBtn + " · " + formatearMoneda(precioUsdRaw, "USD")) : etiquetaBtn,
         labelBtnPen: precioPenRaw ? (etiquetaBtn + " · " + formatearMoneda(precioPenRaw, "PEN")) : etiquetaBtn,
-        linkUsd: linkUsd,
+        linkUsd: linkKiwify,
         linkPenBanco: "",
-        linkPenTarjeta: linkPen
+        linkPenTarjeta: linkKiwify
       }];
+    }
+
+    function configurarBotonInternacional(planes, esPro) {
+      var wrap = document.getElementById("btn-open-intl").parentNode;
+      var linkDirecto = (!esPro && planes && planes[0] && planes[0].linkUsd && planes[0].linkUsd !== "#")
+        ? urlSegura(planes[0].linkUsd, false)
+        : "";
+
+      var existenteLink = document.getElementById("btn-direct-intl");
+      if (existenteLink) existenteLink.remove();
+
+      var btnModal = document.getElementById("btn-open-intl");
+      if (linkDirecto) {
+        btnModal.style.display = "none";
+        var a = document.createElement("a");
+        a.id = "btn-direct-intl";
+        a.href = linkDirecto;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "btn-choose-plan";
+        a.textContent = (planes[0] && planes[0].labelBtnUsd) ? planes[0].labelBtnUsd : "Quiero este Entrenamiento";
+        wrap.appendChild(a);
+      } else {
+        btnModal.style.display = "";
+        btnModal.textContent = "Elige tu plan";
+      }
     }
 
     function renderizarPlanesEnModales(cfg, planes, esPro) {
@@ -1058,7 +1124,7 @@
       }).join("");
 
       document.getElementById("plans-stack-card").innerHTML = planes.map(function (p) {
-        var safeHref = urlSegura(p.linkPenTarjeta, false) || "#";
+        var safeHref = urlSegura(p.linkPenTarjeta || p.linkUsd, false) || "#";
         var textoBtn = esPro ? p.precioPen : (p.labelBtnPen || "Quiero este Entrenamiento");
         return '<div class="plan-row">' +
           '<span class="plan-label">' + escapeHtml(p.nombre) + "</span>" +
@@ -1074,12 +1140,12 @@
 
     function aplicarPagina(prog, overrides) {
       overrides = overrides || {};
-      var cod = String((prog && prog.codigoRuta) || "").trim().toLowerCase();
+      var cod = String((prog && (prog.codigoRuta || prog.codigo_ruta)) || "").trim().toLowerCase();
       var esPro = !prog || cod === "hyeronimus_pro";
 
       var bannerCandidate = overrides.banner || (prog && (prog.urlBannerVentas || prog.urlBannerVenta || prog.urlBanner || prog.urlCaratula)) || VENTA_TEMPLATE_CONFIG.heroBannerUrl;
       var safeBanner = urlSegura(bannerCandidate, true) || VENTA_TEMPLATE_CONFIG.heroBannerUrl;
-      var primaryColor = overrides.primary || (prog && (prog.colorFondoVenta || prog.colorFondo)) || VENTA_TEMPLATE_CONFIG.primaryColor;
+      var primaryColor = leerColorFondoPrograma(prog, overrides);
 
       var cfg = Object.assign({}, VENTA_TEMPLATE_CONFIG, {
         pageTitle: (prog && prog.tituloOficial) ? (prog.tituloOficial + " | Campus Scriptorium") : VENTA_TEMPLATE_CONFIG.pageTitle,
@@ -1131,7 +1197,9 @@
       document.getElementById("footer-copy").textContent = cfg.footerCopy;
 
       document.getElementById("subscription-payment-box").style.display = "block";
-      renderizarPlanesEnModales(cfg, construirPlanes(prog), esPro);
+      var planes = construirPlanes(prog);
+      configurarBotonInternacional(planes, esPro);
+      renderizarPlanesEnModales(cfg, planes, esPro);
     }
 
     async function cargarDatosVenta() {
@@ -1145,7 +1213,16 @@
 
       var paramProd = params.get("producto");
       var codSolicitado = (paramProd || VENTA_TEMPLATE_CONFIG.codigoProductoDefault).trim().toLowerCase();
+      var debeEsperarProducto = Boolean(paramProd && codSolicitado !== VENTA_TEMPLATE_CONFIG.codigoProductoDefault);
       var noticeMissing = document.getElementById("notice-missing");
+
+      if (debeEsperarProducto) {
+        document.body.classList.add("is-loading-product");
+      }
+
+      var timerSeguridad = setTimeout(function () {
+        document.body.classList.remove("is-loading-product");
+      }, 2500);
 
       try {
         var res = await fetch(URL_WORKER_GUARDIAN + "?accion=catalogo_completo", { method: "GET" });
@@ -1153,7 +1230,7 @@
         var data = await res.json();
         var programas = (data && Array.isArray(data.programas)) ? data.programas : [];
         var encontrado = programas.find(function (p) {
-          return String(p.codigoRuta || "").trim().toLowerCase() === codSolicitado;
+          return String((p && (p.codigoRuta || p.codigo_ruta)) || "").trim().toLowerCase() === codSolicitado;
         });
         if (encontrado) {
           if (noticeMissing) noticeMissing.classList.remove("is-visible");
@@ -1161,7 +1238,11 @@
         } else if (paramProd && codSolicitado !== VENTA_TEMPLATE_CONFIG.codigoProductoDefault) {
           if (noticeMissing) noticeMissing.classList.add("is-visible");
         }
-      } catch (e) {}
+      } catch (e) {
+      } finally {
+        clearTimeout(timerSeguridad);
+        document.body.classList.remove("is-loading-product");
+      }
     }
 
     cargarDatosVenta();
