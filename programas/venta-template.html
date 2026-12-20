@@ -695,7 +695,7 @@
   <script>
     const URL_WORKER_GUARDIAN = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
     const CACHE_KEY_CATALOGO = "scriptorium_catalogo_completo_v1";
-    const CACHE_TTL_MS = 5 * 60 * 1000;
+    const CACHE_TTL_MS = 30 * 1000;
 
     const BENEFICIOS_DEFAULT_CAMPUS = [
       {
@@ -1283,12 +1283,18 @@
         document.body.classList.remove("is-loading-product");
       }, 2500);
 
-      try {
-        var res = await fetch(URL_WORKER_GUARDIAN + "?accion=catalogo_completo", { method: "GET" });
-        if (!res.ok) return;
-        var data = await res.json();
-        var programas = (data && Array.isArray(data.programas)) ? data.programas : [];
-        if (programas.length) guardarCacheCatalogo(programas);
+try {
+  var res = await fetch(URL_WORKER_GUARDIAN + "?accion=catalogo_completo", {
+    method: "GET",
+    cache: "no-store"
+  });
+  if (!res.ok) return;
+  var data = await res.json();
+  var programas = (data && Array.isArray(data.programas)) ? data.programas : [];
+  if (programas.length) guardarCacheCatalogo(programas);
+} catch (err) {
+  // No interrumpe la renderización si el Worker tarda o falla en segundo plano
+}
 
         var encontrado = programas.find(function (p) {
           return String((p && (p.codigoRuta || p.codigo_ruta)) || "").trim().toLowerCase() === codSolicitado;
