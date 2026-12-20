@@ -1263,11 +1263,10 @@
       var noticeMissing = document.getElementById("notice-missing");
 
       var cachedProgramas = leerCacheCatalogo();
-      var encontradoCache = cachedProgramas
-        ? cachedProgramas.find(function (p) {
-            return String((p && (p.codigoRuta || p.codigo_ruta)) || "").trim().toLowerCase() === codSolicitado;
-          })
-        : null;
+      var programas = Array.isArray(cachedProgramas) ? cachedProgramas : [];
+      var encontradoCache = programas.find(function (p) {
+        return String((p && (p.codigoRuta || p.codigo_ruta)) || "").trim().toLowerCase() === codSolicitado;
+      });
 
       if (encontradoCache) {
         aplicarPagina(encontradoCache, overrides);
@@ -1283,7 +1282,8 @@
         document.body.classList.remove("is-loading-product");
       }, 2500);
 
-try {
+      try {
+        try {
           var res = await fetch(URL_WORKER_GUARDIAN + "?accion=catalogo_completo", {
             method: "GET",
             cache: "no-store"
