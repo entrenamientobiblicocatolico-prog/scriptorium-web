@@ -1284,17 +1284,21 @@
       }, 2500);
 
 try {
-  var res = await fetch(URL_WORKER_GUARDIAN + "?accion=catalogo_completo", {
-    method: "GET",
-    cache: "no-store"
-  });
-  if (!res.ok) return;
-  var data = await res.json();
-  var programas = (data && Array.isArray(data.programas)) ? data.programas : [];
-  if (programas.length) guardarCacheCatalogo(programas);
-} catch (err) {
-  // No interrumpe la renderización si el Worker tarda o falla en segundo plano
-}
+          var res = await fetch(URL_WORKER_GUARDIAN + "?accion=catalogo_completo", {
+            method: "GET",
+            cache: "no-store"
+          });
+          if (res.ok) {
+            var data = await res.json();
+            var programasFresh = (data && Array.isArray(data.programas)) ? data.programas : [];
+            if (programasFresh.length) {
+              programas = programasFresh;
+              guardarCacheCatalogo(programasFresh);
+            }
+          }
+        } catch (err) {
+          // No interrumpe la renderización si el Worker tarda o falla en segundo plano
+        }
 
         var encontrado = programas.find(function (p) {
           return String((p && (p.codigoRuta || p.codigo_ruta)) || "").trim().toLowerCase() === codSolicitado;
