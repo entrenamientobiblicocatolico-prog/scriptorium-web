@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo · Scriptorium</title>
+  <style>
+    :root {
+      --bg-dark: #050b07;
+      --surface: #0b1610;
+      --surface-elevated: #112218;
+      --gold: #c9a24d;
+      --gold-bright: #e5c373;
+      --text-main: #f3efe6;
+      --text-muted: #b7b0a0;
+      --border-subtle: rgba(201, 162, 77, 0.28);
+      --ok: #58b87d;
+      --locked: #8f9691;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 32px 20px 64px;
+    }
+
+    .catalogo-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .catalogo-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .catalogo-header h1 {
+      font-size: 1.8rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.02em;
+    }
+
+    .catalogo-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .pro-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+
+    .pro-banner.visible { display: flex; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-elevated);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .caratula {
+      width: 100%;
+      aspect-ratio: 236 / 304;
+      object-fit: cover;
+      background: var(--surface-elevated);
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--gold);
+    }
+
+    .badge.activa {
+      color: var(--ok);
+      border-color: rgba(88, 184, 125, 0.45);
+    }
+
+    .badge.bloqueada {
+      color: var(--locked);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .card-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .price-line {
+      font-size: 0.9rem;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #08100b;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-outline[aria-disabled="true"] {
+      opacity: 0.6;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 24px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="catalogo-shell">
+    <header class="catalogo-header">
+      <div>
+        <h1>Catálogo de Scriptorium</h1>
+        <p>Entrenamientos y rutas de estudio vinculados a tu cuenta y a la futura cartografía.</p>
+      </div>
+      <div id="sesion-estado" class="catalogo-header-meta"></div>
+    </header>
+
+    <section id="hyeronimus-pro-box" class="pro-banner" aria-live="polite">
+      <div>
+        <strong>Hyeronimus PRO activo en tu cuenta</strong>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">
+          El pase PRO habilita la herramienta bíblica; no desbloquea entrenamientos ni rutas no compradas.
+        </p>
+      </div>
+      <a class="btn btn-gold" href="https://hyeronimus.bibliaparacatolicos.com" target="_blank" rel="noopener noreferrer">
+        Abrir Hyeronimus PRO
+      </a>
+    </section>
+
+    <nav class="tabs-bar" role="tablist" aria-label="Categorías del catálogo">
+      <button type="button" class="tab-btn active" data-tab="entrenamientos">Entrenamientos</button>
+      <button type="button" class="tab-btn" data-tab="rutas">Rutas de estudio</button>
+    </nav>
+
+    <section id="catalogo-grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    (function () {
+      const WORKER_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
+      const STORAGE_KEY = "scriptorium_alumno_sesion_v5";
+      const DEFAULT_CARATULA =
+        "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
+
+      let pestanaActiva = "entrenamientos";
+      let itemsCatalogo = [];
+
+      function urlSegura(valor) {
+        const raw = String(valor || "").trim();
+        if (!raw) return "";
+        try {
+          const parsed = new URL(raw, window.location.origin);
+          if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+            return parsed.href;
+          }
+        } catch (e) {}
+        return "";
+      }
+
+      function escaparHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function leerSesion() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function obtenerCodigosActivos(sesion) {
+        if (!sesion || !sesion.autenticado) return new Set();
+        const lista = Array.isArray(sesion.cursosComprados) ? sesion.cursosComprados : [];
+        return new Set(
+          lista.map((c) => String(c || "").trim().toLowerCase()).filter(Boolean)
+        );
+      }
+
+      function esOfertaVigente(comercial) {
+        if (!comercial) return false;
+        const flag = String(comercial.ofertaActiva || "").trim().toLowerCase();
+        const activa = ["si", "sí", "true", "1"].includes(flag);
+        if (!activa) return false;
+        if (!comercial.ofertaHastaIso) return true;
+        const vence = Date.parse(comercial.ofertaHastaIso);
+        return Number.isNaN(vence) ? true : Date.now() <= vence;
+      }
+
+      function formatearPrecio(item) {
+        const c = item.comercial || {};
+        const enOferta = esOfertaVigente(c);
+        const usd = enOferta ? (c.precioOfertaUsd || c.precioBaseUsd) : c.precioBaseUsd;
+        const pen = enOferta ? (c.precioOfertaPen || c.precioBasePen) : c.precioBasePen;
+        const partes = [];
+        if (usd) partes.push(`USD ${usd}`);
+        if (pen) partes.push(`S/ ${pen}`);
+        if (!partes.length) return "";
+        return enOferta ? `Oferta: ${partes.join(" · ")}` : partes.join(" · ");
+      }
+
+      function normalizarPestana(item) {
+        const explicit = String(item.pestanaCatalogo || "").toLowerCase();
+        if (explicit === "entrenamientos" || explicit === "rutas") return explicit;
+        const tipo = String(item.tipoRuta || "").toUpperCase();
+        return tipo === "ENTRENAMIENTO" ? "entrenamientos" : "rutas";
+      }
+
+      function renderizar() {
+        const sesion = leerSesion();
+        const activos = obtenerCodigosActivos(sesion);
+        const tienePro = activos.has("todos") || activos.has("hyeronimus_pro");
+
+        const proBox = document.getElementById("hyeronimus-pro-box");
+        if (proBox) proBox.classList.toggle("visible", tienePro);
+
+        const estadoEl = document.getElementById("sesion-estado");
+        if (estadoEl) {
+          estadoEl.textContent =
+            sesion && sesion.autenticado
+              ? `Sesión: ${sesion.nombre || sesion.email || "Alumno"}`
+              : "Modo vitrina (sin sesión)";
+        }
+
+        const filtrados = itemsCatalogo.filter((item) => {
+          const codigo = String(item.codigoRuta || "").trim().toLowerCase();
+          if (!codigo || codigo === "hyeronimus_pro") return false;
+          return normalizarPestana(item) === pestanaActiva;
+        });
+
+        const grid = document.getElementById("catalogo-grid");
+        if (!grid) return;
+
+        if (!filtrados.length) {
+          grid.innerHTML = `<div class="empty-state">No hay programas disponibles en esta sección por el momento.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtrados
+          .map((item) => {
+            const codigo = String(item.codigoRuta || "").trim().toLowerCase();
+            const habilitado = activos.has("todos") || activos.has(codigo);
+            const caratula = urlSegura(item.visual && item.visual.urlCaratula) || DEFAULT_CARATULA;
+            const urlVenta =
+              urlSegura(item.comercial && item.comercial.urlVenta) ||
+              `venta-template.html?producto=${encodeURIComponent(codigo)}`;
+            const destinoCurso = `index.html?vista=learning-path&ruta=${encodeURIComponent(codigo)}`;
+            const precioTxt = formatearPrecio(item);
+
+            // Hueco reservado para el botón "Ver en el Mapa" (Parte 2 del plan)
+            const hook = item.mapaHook || {};
+            const urlMapa = urlSegura(hook.urlFoco) || `mapa.html?foco=${encodeURIComponent(codigo)}`;
+            const mapaBoton = hook.habilitado
+              ? `<a class="btn btn-outline" href="${escaparHtml(urlMapa)}">Ver en el Mapa</a>`
+              : `<span class="btn btn-outline" aria-disabled="true">Ver en el Mapa · Próximamente</span>`;
+
+            return `
+              <article class="card" data-codigo="${escaparHtml(codigo)}">
+                <img class="caratula" src="${escaparHtml(caratula)}" alt="${escaparHtml(item.tituloOficial || codigo)}" loading="lazy" />
+                <div class="card-body">
+                  <span class="badge ${habilitado ? "activa" : "bloqueada"}">
+                    ${habilitado ? "Habilitado" : "Bloqueado"}
+                  </span>
+                  <h2 class="card-title">${escaparHtml(item.tituloOficial || codigo)}</h2>
+                  <p class="card-sub">${escaparHtml(item.subtituloDescripcion || "")}</p>
+                  ${precioTxt ? `<div class="price-line">${escaparHtml(precioTxt)}</div>` : ""}
+                  <div class="actions">
+                    ${
+                      habilitado
+                        ? `<a class="btn btn-gold" href="${escaparHtml(destinoCurso)}">Entrar al curso</a>`
+                        : `<a class="btn btn-gold" href="${escaparHtml(urlVenta)}">Conocer más / Inscribirme</a>`
+                    }
+                    ${mapaBoton}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      async function cargarCatalogo() {
+        const grid = document.getElementById("catalogo-grid");
+        if (grid) grid.innerHTML = `<div class="empty-state">Cargando catálogo...</div>`;
+        try {
+          const resp = await fetch(`${WORKER_URL}?accion=catalogo_completo`);
+          const data = await resp.json();
+          const lista = Array.isArray(data.catalogo)
+            ? data.catalogo
+            : Array.isArray(data.programas)
+              ? data.programas
+              : [];
+          itemsCatalogo = lista;
+          renderizar();
+        } catch (err) {
+          if (grid) {
+            grid.innerHTML = `<div class="empty-state">No se pudo cargar el catálogo en este momento.</div>`;
+          }
+        }
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pestanaActiva = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
+          renderizar();
+        });
+      });
+
+      cargarCatalogo();
+    })();
+  </script>
+</body>
+</html>
