@@ -3,259 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo · Scriptorium</title>
+  <title>Catálogo — SCRIPTORIUM</title>
   <style>
     :root {
-      --bg-dark: #050b07;
-      --surface: #0b1610;
-      --surface-elevated: #112218;
-      --gold: #c9a24d;
-      --gold-bright: #e5c373;
-      --text-main: #f3efe6;
-      --text-muted: #b7b0a0;
-      --border-subtle: rgba(201, 162, 77, 0.28);
-      --ok: #58b87d;
-      --locked: #8f9691;
+      --bg-base: #050b07;
+      --bg-surface: #0b1610;
+      --bg-card: #112219;
+      --bg-deep: #001e0e;
+      --text-main: #f4f1ea;
+      --text-muted: #b8c2bb;
+      --gold: #967029;
+      --gold-bright: #cfa449;
+      --border-subtle: rgba(150, 112, 41, 0.35);
+      --border-strong: rgba(207, 164, 73, 0.72);
+      --ok: #7be0a6;
+      --font-ui: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
     body {
-      background: var(--bg-dark);
+      margin: 0;
+      background: var(--bg-base);
       color: var(--text-main);
-      font-family: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: var(--font-ui);
       line-height: 1.5;
-      padding-bottom: 64px;
     }
 
-    /* Encabezado idéntico al ecosistema Scriptorium */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(5, 11, 7, 0.96);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(8px);
-    }
-
-    .header-inner {
-      max-width: 1160px;
+    .cat-wrap {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 28px 20px 64px;
+    }
+
+    .cat-head {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-main);
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: radial-gradient(circle at 35% 30%, #e5c373, #7a5819 70%, #1b1407);
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--text-main);
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-    }
-
-    .nav-link:hover {
-      color: var(--gold-bright);
-    }
-
-    .account-wrap {
-      position: relative;
-    }
-
-    .account-btn {
-      background: var(--surface);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .account-dropdown {
-      display: none;
-      position: absolute;
-      right: 0;
-      top: calc(100% + 8px);
-      min-width: 220px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-      z-index: 60;
-    }
-
-    .account-dropdown.open {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .account-meta {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 4px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      word-break: break-word;
-    }
-
-    .dropdown-item {
-      background: transparent;
-      color: var(--text-main);
-      border: none;
-      border-radius: 7px;
-      padding: 9px 10px;
-      text-align: left;
-      text-decoration: none;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .dropdown-item:hover {
-      background: rgba(201, 162, 77, 0.14);
-      color: var(--gold-bright);
-    }
-
-    .catalogo-shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 20px 0;
-    }
-
-    .catalogo-header {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
-      margin-bottom: 24px;
+      flex-wrap: wrap;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
     }
 
-    .catalogo-header h1 {
-      font-size: 1.8rem;
+    .cat-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--gold-bright);
-      letter-spacing: 0.02em;
+      font-weight: 700;
     }
 
-    .catalogo-header p {
+    .cat-head h1 {
+      margin: 4px 0 6px;
+      font-size: 26px;
+    }
+
+    .cat-head p {
+      margin: 0;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 14px;
     }
 
-    .pro-banner {
-      display: none;
-      align-items: center;
+    .cat-toolbar {
+      display: flex;
       justify-content: space-between;
-      gap: 16px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      padding: 14px 18px;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 22px;
     }
 
-    .pro-banner.visible { display: flex; }
-
-    .tabs-bar {
+    .cat-filters {
       display: flex;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .tab-btn {
-      background: var(--surface);
-      color: var(--text-main);
+    .cat-chip {
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
     }
 
-    .tab-btn.active {
-      background: var(--surface-elevated);
-      border-color: var(--gold-bright);
+    .cat-chip.active {
+      background: var(--bg-deep);
+      border-color: var(--border-strong);
       color: var(--gold-bright);
     }
 
-    .grid {
+    .cat-search {
+      min-width: 240px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 13px;
+    }
+
+    .cat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 20px;
     }
 
-    .card {
-      background: var(--surface);
+    .cat-card {
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
-    .caratula {
+    .cat-cover {
       width: 100%;
       aspect-ratio: 236 / 304;
-      object-fit: cover;
-      background: var(--surface-elevated);
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
     }
 
-    .card-body {
+    .cat-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cat-body {
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -263,565 +147,329 @@
       flex: 1;
     }
 
-    .badge {
-      align-self: flex-start;
-      font-size: 0.75rem;
-      font-weight: 700;
+    .cat-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      color: var(--gold);
+      letter-spacing: 0.08em;
+      font-weight: 700;
     }
 
-    .badge.activa {
-      color: var(--ok);
-      border-color: rgba(88, 184, 125, 0.45);
+    .cat-type { color: var(--gold-bright); }
+    .cat-badge-ok { color: var(--ok); }
+    .cat-badge-open { color: var(--text-muted); }
+
+    .cat-title {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
     }
 
-    .badge.bloqueada {
-      color: var(--locked);
-    }
-
-    .card-title {
-      font-size: 1.1rem;
-      color: var(--text-main);
-    }
-
-    .card-sub {
-      font-size: 0.9rem;
+    .cat-desc {
+      margin: 0;
+      font-size: 13px;
       color: var(--text-muted);
       flex: 1;
     }
 
-    .price-line {
-      font-size: 0.9rem;
+    .cat-price {
+      font-size: 12.5px;
       color: var(--gold-bright);
       font-weight: 600;
     }
 
-    .actions {
+    .cat-actions {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
-    .btn {
+    .cat-btn {
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
     }
 
-    .btn-gold {
-      background: var(--gold);
+    .cat-btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
       color: #08100b;
     }
 
-    .btn-outline {
+    .cat-btn-outline {
       background: transparent;
-      color: var(--text-muted);
+      color: var(--text-main);
       border-color: var(--border-subtle);
     }
 
-    .btn-outline[aria-disabled="true"] {
-      opacity: 0.6;
-      cursor: not-allowed;
-      pointer-events: none;
+    .cat-btn-outline:hover {
+      border-color: var(--border-strong);
+      background: rgba(17, 34, 25, 0.75);
     }
 
-    .empty-state {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 24px;
-      color: var(--text-muted);
-    }
-
-    /* Modal de login real contra guardian-bpc */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-card h2 {
-      font-size: 1.25rem;
-      color: var(--gold-bright);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .field input {
-      background: var(--bg-dark);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+    .cat-empty {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
       border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-    }
-
-    .modal-msg {
-      font-size: 0.86rem;
-      color: #f0b46b;
-      min-height: 18px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .modal-actions .btn {
-      flex: 1;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 13.5px;
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand-link" href="../index.html#inicio">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-text">
-          <span class="brand-title">SCRIPTORIUM</span>
-          <span class="brand-sub">BIBLIA PARA CATÓLICOS</span>
-        </span>
-      </a>
-
-      <nav class="nav-menu" aria-label="Navegación principal">
-        <a class="nav-link" href="../index.html#inicio">Inicio</a>
-        <a class="nav-link" href="../index.html#tablero">Tablero</a>
-        <a class="nav-link" href="../index.html#mochila">Mochila</a>
-
-        <div class="account-wrap">
-          <button type="button" id="account-btn" class="account-btn" aria-expanded="false" aria-haspopup="true">
-            Mi cuenta ▾
-          </button>
-          <div id="account-dropdown" class="account-dropdown" role="menu">
-            <div id="account-meta" class="account-meta">Sin sesión iniciada</div>
-            <button type="button" id="btn-abrir-login" class="dropdown-item" role="menuitem">Iniciar sesión</button>
-            <a class="dropdown-item" href="../index.html#mi-cuenta" role="menuitem">Administrar cuenta</a>
-            <button type="button" id="btn-cerrar-sesion" class="dropdown-item" role="menuitem" style="display:none;">
-              Cerrar sesión
-            </button>
-          </div>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <main class="catalogo-shell">
-    <header class="catalogo-header">
+  <main class="cat-wrap">
+    <header class="cat-head">
       <div>
-        <h1>Catálogo de Scriptorium</h1>
-        <p>Entrenamientos y rutas de estudio vinculados a tu cuenta y a la futura cartografía.</p>
+        <div class="cat-kicker">Scriptorium · Vitrina Conectada</div>
+        <h1>Catálogo de Programas</h1>
+        <p>Entrenamientos y rutas bíblicas sincronizados con El Guardián y listos para el Mapa.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="cat-btn cat-btn-outline" onclick="abrirMapaGeneral()">Ver Mapa interactivo</button>
+        <button type="button" class="cat-btn cat-btn-gold" onclick="cargarCatalogo(true)">Actualizar</button>
       </div>
     </header>
 
-    <section id="hyeronimus-pro-box" class="pro-banner" aria-live="polite">
-      <div>
-        <strong>Hyeronimus PRO activo en tu cuenta</strong>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          El pase PRO habilita la herramienta bíblica; no desbloquea entrenamientos ni rutas no compradas.
-        </p>
+    <div class="cat-toolbar">
+      <div class="cat-filters" id="cat-filtros">
+        <button type="button" class="cat-chip active" data-tipo="todos" onclick="setFiltroTipo('todos')">Todos</button>
+        <button type="button" class="cat-chip" data-tipo="ENTRENAMIENTO" onclick="setFiltroTipo('ENTRENAMIENTO')">Entrenamientos</button>
+        <button type="button" class="cat-chip" data-tipo="RUTA" onclick="setFiltroTipo('RUTA')">Rutas de estudio</button>
       </div>
-      <a class="btn btn-gold" href="https://hyeronimus.bibliaparacatolicos.com" target="_blank" rel="noopener noreferrer">
-        Abrir Hyeronimus PRO
-      </a>
+      <input
+        type="search"
+        id="cat-buscador"
+        class="cat-search"
+        placeholder="Buscar por título, etapa o código..."
+        oninput="renderCatalogo()"
+      />
+    </div>
+
+    <section id="cat-grid" class="cat-grid" aria-live="polite">
+      <div class="cat-empty">Cargando catálogo desde El Guardián...</div>
     </section>
-
-    <nav class="tabs-bar" role="tablist" aria-label="Categorías del catálogo">
-      <button type="button" class="tab-btn active" data-tab="entrenamientos">Entrenamientos</button>
-      <button type="button" class="tab-btn" data-tab="rutas">Rutas de estudio</button>
-    </nav>
-
-    <section id="catalogo-grid" class="grid" aria-live="polite"></section>
   </main>
 
-  <div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-title">
-    <form id="login-form" class="modal-card">
-      <h2 id="login-title">Iniciar sesión en Scriptorium</h2>
-      <label class="field">
-        Correo electrónico
-        <input type="email" id="login-email" required autocomplete="email" placeholder="alumno@ejemplo.com" />
-      </label>
-      <label class="field">
-        PIN de 4 dígitos
-        <input type="password" id="login-pin" required inputmode="numeric" maxlength="6" placeholder="1234" />
-      </label>
-      <div id="login-msg" class="modal-msg" aria-live="polite"></div>
-      <div class="modal-actions">
-        <button type="button" id="login-cancel" class="btn btn-outline">Cancelar</button>
-        <button type="submit" id="login-submit" class="btn btn-gold">Entrar</button>
-      </div>
-    </form>
-  </div>
-
   <script>
-    (function () {
-      const WORKER_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
-      const STORAGE_KEYS = [
-        "scriptorium_alumno_sesion_v5",
-        "scriptorium_sesion_alumno",
-        "scriptorium_sesion"
-      ];
-      const PRIMARY_STORAGE_KEY = STORAGE_KEYS[0];
-      const DEFAULT_CARATULA =
-        "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
-      const CURSO_DESTINO_MODO = "hash-ruta";
+    const GUARDIAN_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
+    const SESION_KEY = "scriptorium_alumno_sesion_v5";
+    const CARATULA_FALLBACK =
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
 
-      let pestanaActiva = "entrenamientos";
-      let itemsCatalogo = [];
+    // Puente listo para conectar el Catálogo con la vista/página del Mapa sin tocar la Mochila
+    window.scriptoriumMapaBridge = window.scriptoriumMapaBridge || {
+      urlMapaBase: "mapa.html",
+      onAbrirMapa: null
+    };
 
-      function urlSegura(valor) {
-        const raw = String(valor || "").trim();
-        if (!raw) return "";
-        try {
-          const parsed = new URL(raw, window.location.href);
-          if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-            return parsed.href;
-          }
-        } catch (e) {}
-        return "";
+    const stateCatalogo = {
+      filtroTipo: "todos",
+      programas: [],
+      cargando: true,
+      error: ""
+    };
+
+    function leerSesionLocal() {
+      try {
+        const raw = localStorage.getItem(SESION_KEY);
+        if (!raw) return { autenticado: false, cursos: [] };
+        const parsed = JSON.parse(raw);
+        const cursos = Array.isArray(parsed.cursosComprados)
+          ? parsed.cursosComprados.map((c) => String(c || "").trim().toLowerCase())
+          : [];
+        return {
+          autenticado: Boolean(parsed.autenticado && parsed.correo && parsed.pin),
+          cursos
+        };
+      } catch (e) {
+        return { autenticado: false, cursos: [] };
       }
+    }
 
-      function escaparHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+    function esProgramaHabilitado(codigoRuta, sesion) {
+      if (!sesion.autenticado) return false;
+      if (sesion.cursos.includes("todos")) return true;
+      const cod = String(codigoRuta || "").trim().toLowerCase();
+      if (!cod || cod === "hyeronimus_pro") return false;
+      return sesion.cursos.includes(cod);
+    }
+
+    function normalizarTipo(tipoRaw) {
+      const t = String(tipoRaw || "").trim().toUpperCase();
+      return t === "ENTRENAMIENTO" ? "ENTRENAMIENTO" : "RUTA";
+    }
+
+    function resolverPrecioVisible(prog) {
+      const ofertaActiva = String(prog.ofertaActiva || "").trim().toUpperCase();
+      if (ofertaActiva === "SI" || ofertaActiva === "TRUE" || ofertaActiva === "1") {
+        if (prog.precioOfertaUsd) return `Oferta: ${prog.precioOfertaUsd}`;
       }
+      if (prog.precioBaseUsd) return `Desde ${prog.precioBaseUsd}`;
+      if (prog.preciosUsd) return String(prog.preciosUsd).split(",")[0].trim();
+      return "";
+    }
 
-      function leerSesion() {
-        for (const key of STORAGE_KEYS) {
-          try {
-            const raw = localStorage.getItem(key);
-            if (!raw) continue;
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === "object" && (parsed.autenticado || parsed.email || parsed.cursosComprados)) {
-              return {
-                autenticado: parsed.autenticado !== false,
-                email: String(parsed.email || "").trim(),
-                nombre: String(parsed.nombre || "").trim(),
-                cursosComprados: Array.isArray(parsed.cursosComprados)
-                  ? parsed.cursosComprados
-                  : Array.isArray(parsed.cursos_comprados)
-                    ? parsed.cursos_comprados
-                    : []
-              };
-            }
-          } catch (e) {}
+    function resolverUrlVenta(prog) {
+      if (prog.urlVenta) return prog.urlVenta;
+      return `venta-template.html?producto=${encodeURIComponent(prog.codigoRuta || "")}`;
+    }
+
+    function abrirMapaConFoco(codigoRuta, tipoRuta) {
+      const payload = {
+        codigoRuta: String(codigoRuta || ""),
+        tipoRuta: String(tipoRuta || "")
+      };
+      window.dispatchEvent(new CustomEvent("scriptorium:abrir-mapa", { detail: payload }));
+      if (typeof window.scriptoriumMapaBridge.onAbrirMapa === "function") {
+        window.scriptoriumMapaBridge.onAbrirMapa(payload);
+        return;
+      }
+      const sep = window.scriptoriumMapaBridge.urlMapaBase.includes("?") ? "&" : "?";
+      const query = payload.codigoRuta ? `${sep}foco=${encodeURIComponent(payload.codigoRuta)}` : "";
+      window.location.href = `${window.scriptoriumMapaBridge.urlMapaBase}${query}`;
+    }
+
+    function abrirMapaGeneral() {
+      abrirMapaConFoco("", "");
+    }
+
+    function setFiltroTipo(tipo) {
+      stateCatalogo.filtroTipo = tipo;
+      document.querySelectorAll("#cat-filtros .cat-chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.tipo === tipo);
+      });
+      renderCatalogo();
+    }
+
+    async function cargarCatalogo(forzar = false) {
+      stateCatalogo.cargando = true;
+      stateCatalogo.error = "";
+      renderCatalogo();
+
+      try {
+        const url = `${GUARDIAN_URL}?accion=catalogo_completo${forzar ? `&_=${Date.now()}` : ""}`;
+        const resp = await fetch(url, { method: "GET" });
+        const data = await resp.json();
+        if (!resp.ok || !data || !data.ok) {
+          throw new Error((data && data.mensaje) || "No se pudo leer el catálogo.");
         }
-        return null;
+        stateCatalogo.programas = Array.isArray(data.programas) ? data.programas : [];
+      } catch (err) {
+        stateCatalogo.error = err.message || "Error de conexión con El Guardián.";
+      } finally {
+        stateCatalogo.cargando = false;
+        renderCatalogo();
+      }
+    }
+
+    function renderCatalogo() {
+      const grid = document.getElementById("cat-grid");
+      if (!grid) return;
+
+      if (stateCatalogo.cargando) {
+        grid.innerHTML = `<div class="cat-empty">Cargando catálogo desde El Guardián...</div>`;
+        return;
       }
 
-      function guardarSesion(sesion) {
-        try {
-          localStorage.setItem(PRIMARY_STORAGE_KEY, JSON.stringify(sesion));
-        } catch (e) {}
+      if (stateCatalogo.error) {
+        grid.innerHTML = `<div class="cat-empty">${escapeHtml(stateCatalogo.error)}</div>`;
+        return;
       }
 
-      function limpiarSesion() {
-        for (const key of STORAGE_KEYS) {
-          try {
-            localStorage.removeItem(key);
-          } catch (e) {}
+      const q = String((document.getElementById("cat-buscador") || {}).value || "")
+        .trim()
+        .toLowerCase();
+
+      const sesion = leerSesionLocal();
+
+      const filtrados = stateCatalogo.programas.filter((prog) => {
+        const tipoNorm = normalizarTipo(prog.tipoRuta);
+        if (stateCatalogo.filtroTipo !== "todos" && tipoNorm !== stateCatalogo.filtroTipo) {
+          return false;
         }
+        if (!q) return true;
+        const texto = [
+          prog.codigoRuta,
+          prog.tituloOficial,
+          prog.etapaRuta,
+          prog.subtituloDescripcion
+        ]
+          .join(" ")
+          .toLowerCase();
+        return texto.includes(q);
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<div class="cat-empty">No hay programas que coincidan con el filtro seleccionado.</div>`;
+        return;
       }
 
-      function obtenerCodigosActivos(sesion) {
-        if (!sesion || !sesion.autenticado) return new Set();
-        const lista = Array.isArray(sesion.cursosComprados) ? sesion.cursosComprados : [];
-        return new Set(
-          lista.map((c) => String(c || "").trim().toLowerCase()).filter(Boolean)
-        );
-      }
+      grid.innerHTML = filtrados
+        .map((prog) => {
+          const cod = String(prog.codigoRuta || "");
+          const tipoNorm = normalizarTipo(prog.tipoRuta);
+          const habilitado = esProgramaHabilitado(cod, sesion);
+          const precio = resolverPrecioVisible(prog);
+          const cover = prog.urlCaratula || CARATULA_FALLBACK;
+          const urlVenta = resolverUrlVenta(prog);
 
-      function construirUrlCurso(codigo) {
-        const cod = encodeURIComponent(codigo);
-        return CURSO_DESTINO_MODO === "hash-ruta" ? `../index.html#curso=${cod}` : "../index.html";
-      }
+          const ctaPrincipal = habilitado
+            ? `<button type="button" class="cat-btn cat-btn-gold" onclick="abrirMapaConFoco('${escapeAttr(cod)}', '${escapeAttr(tipoNorm)}')">Entrar al recorrido</button>`
+            : `<a class="cat-btn cat-btn-gold" href="${escapeAttr(urlVenta)}" target="_blank" rel="noopener noreferrer">Conocer más / Inscribirme</a>`;
 
-      function guardarIntencionCurso(codigo) {
-        try {
-          sessionStorage.setItem("scriptorium_curso_pendiente", String(codigo || "").trim().toLowerCase());
-        } catch (e) {}
-      }
-
-      function esOfertaVigente(comercial) {
-        if (!comercial) return false;
-        const flag = String(comercial.ofertaActiva || "").trim().toLowerCase();
-        if (!["si", "sí", "true", "1"].includes(flag)) return false;
-        if (!comercial.ofertaHastaIso) return true;
-        const vence = Date.parse(comercial.ofertaHastaIso);
-        return Number.isNaN(vence) ? true : Date.now() <= vence;
-      }
-
-      function formatearPrecio(item) {
-        const c = item.comercial || {};
-        const enOferta = esOfertaVigente(c);
-        const usd = enOferta ? (c.precioOfertaUsd || c.precioBaseUsd) : c.precioBaseUsd;
-        const pen = enOferta ? (c.precioOfertaPen || c.precioBasePen) : c.precioBasePen;
-        const partes = [];
-        if (usd) partes.push(`USD ${usd}`);
-        if (pen) partes.push(`S/ ${pen}`);
-        if (!partes.length) return "";
-        return enOferta ? `Oferta: ${partes.join(" · ")}` : partes.join(" · ");
-      }
-
-      function normalizarPestana(item) {
-        const explicit = String(item.pestanaCatalogo || "").toLowerCase();
-        if (explicit === "entrenamientos" || explicit === "rutas") return explicit;
-        const tipo = String(item.tipoRuta || "").toUpperCase();
-        return tipo === "ENTRENAMIENTO" ? "entrenamientos" : "rutas";
-      }
-
-      function actualizarMenuCuenta(sesion) {
-        const btn = document.getElementById("account-btn");
-        const meta = document.getElementById("account-meta");
-        const btnLogin = document.getElementById("btn-abrir-login");
-        const btnLogout = document.getElementById("btn-cerrar-sesion");
-        const activa = Boolean(sesion && sesion.autenticado);
-
-        if (btn) {
-          btn.textContent = activa ? `${sesion.nombre || "Mi cuenta"} ▾` : "Mi cuenta ▾";
-        }
-        if (meta) {
-          meta.textContent = activa
-            ? `${sesion.nombre || "Alumno"} · ${sesion.email || ""}`
-            : "Sin sesión iniciada";
-        }
-        if (btnLogin) btnLogin.style.display = activa ? "none" : "block";
-        if (btnLogout) btnLogout.style.display = activa ? "block" : "none";
-      }
-
-      function renderizar() {
-        const sesion = leerSesion();
-        actualizarMenuCuenta(sesion);
-
-        const activos = obtenerCodigosActivos(sesion);
-        const tienePro = activos.has("todos") || activos.has("hyeronimus_pro");
-
-        const proBox = document.getElementById("hyeronimus-pro-box");
-        if (proBox) proBox.classList.toggle("visible", tienePro);
-
-        const filtrados = itemsCatalogo.filter((item) => {
-          const codigo = String(item.codigoRuta || "").trim().toLowerCase();
-          if (!codigo || codigo === "hyeronimus_pro") return false;
-          return normalizarPestana(item) === pestanaActiva;
-        });
-
-        const grid = document.getElementById("catalogo-grid");
-        if (!grid) return;
-
-        if (!filtrados.length) {
-          grid.innerHTML = `<div class="empty-state">No hay programas disponibles en esta sección por el momento.</div>`;
-          return;
-        }
-
-        grid.innerHTML = filtrados
-          .map((item) => {
-            const codigo = String(item.codigoRuta || "").trim().toLowerCase();
-            const habilitado = activos.has("todos") || activos.has(codigo);
-            const caratula = urlSegura(item.visual && item.visual.urlCaratula) || DEFAULT_CARATULA;
-            const urlVenta =
-              urlSegura(item.comercial && item.comercial.urlVenta) ||
-              `venta-template.html?producto=${encodeURIComponent(codigo)}`;
-            const destinoCurso = construirUrlCurso(codigo);
-            const precioTxt = formatearPrecio(item);
-
-            const hook = item.mapaHook || {};
-            const urlMapa = urlSegura(hook.urlFoco) || `../mapa.html?foco=${encodeURIComponent(codigo)}`;
-            const mapaBoton = hook.habilitado
-              ? `<a class="btn btn-outline" href="${escaparHtml(urlMapa)}">Ver en el Mapa</a>`
-              : `<span class="btn btn-outline" aria-disabled="true">Ver en el Mapa · Próximamente</span>`;
-
-            return `
-              <article class="card" data-codigo="${escaparHtml(codigo)}">
-                <img class="caratula" src="${escaparHtml(caratula)}" alt="${escaparHtml(item.tituloOficial || codigo)}" loading="lazy" />
-                <div class="card-body">
-                  <span class="badge ${habilitado ? "activa" : "bloqueada"}">
-                    ${habilitado ? "Habilitado" : "Bloqueado"}
-                  </span>
-                  <h2 class="card-title">${escaparHtml(item.tituloOficial || codigo)}</h2>
-                  <p class="card-sub">${escaparHtml(item.subtituloDescripcion || "")}</p>
-                  ${precioTxt ? `<div class="price-line">${escaparHtml(precioTxt)}</div>` : ""}
-                  <div class="actions">
-                    ${
-                      habilitado
-                        ? `<a class="btn btn-gold" data-abrir-curso="${escaparHtml(codigo)}" href="${escaparHtml(destinoCurso)}">Entrar al curso</a>`
-                        : `<a class="btn btn-gold" href="${escaparHtml(urlVenta)}">Conocer más / Inscribirme</a>`
-                    }
-                    ${mapaBoton}
-                  </div>
+          return `
+            <article class="cat-card">
+              <div class="cat-cover">
+                <img src="${escapeAttr(cover)}" alt="${escapeHtml(prog.tituloOficial || cod)}" loading="lazy" />
+              </div>
+              <div class="cat-body">
+                <div class="cat-meta-row">
+                  <span class="cat-type">${escapeHtml(tipoNorm === "ENTRENAMIENTO" ? "Entrenamiento" : "Ruta bíblica")}</span>
+                  <span class="${habilitado ? "cat-badge-ok" : "cat-badge-open"}">${habilitado ? "Habilitado" : "Disponible"}</span>
                 </div>
-              </article>
-            `;
-          })
-          .join("");
+                <h2 class="cat-title">${escapeHtml(prog.tituloOficial || cod)}</h2>
+                <p class="cat-desc">${escapeHtml(prog.subtituloDescripcion || "")}</p>
+                ${precio ? `<div class="cat-price">${escapeHtml(precio)}</div>` : ""}
+                <div class="cat-actions">
+                  ${ctaPrincipal}
+                  <button type="button" class="cat-btn cat-btn-outline" onclick="abrirMapaConFoco('${escapeAttr(cod)}', '${escapeAttr(tipoNorm)}')">
+                    Ver en el Mapa
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
 
-        grid.querySelectorAll("[data-abrir-curso]").forEach((link) => {
-          link.addEventListener("click", () => {
-            guardarIntencionCurso(link.getAttribute("data-abrir-curso"));
-          });
-        });
-      }
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-      async function cargarCatalogo() {
-        const grid = document.getElementById("catalogo-grid");
-        if (grid) grid.innerHTML = `<div class="empty-state">Cargando catálogo...</div>`;
-        try {
-          const resp = await fetch(`${WORKER_URL}?accion=catalogo_completo`);
-          const data = await resp.json();
-          const lista = Array.isArray(data.catalogo)
-            ? data.catalogo
-            : Array.isArray(data.programas)
-              ? data.programas
-              : [];
-          itemsCatalogo = lista;
-          renderizar();
-        } catch (err) {
-          if (grid) {
-            grid.innerHTML = `<div class="empty-state">No se pudo cargar el catálogo en este momento.</div>`;
-          }
-        }
-      }
+    function escapeAttr(str) {
+      return String(str || "")
+        .replace(/'/g, "&#39;")
+        .replace(/"/g, "&quot;");
+    }
 
-      async function iniciarSesionReal(email, pin) {
-        const msg = document.getElementById("login-msg");
-        const submit = document.getElementById("login-submit");
-        if (msg) msg.textContent = "Validando credenciales...";
-        if (submit) submit.disabled = true;
-
-        try {
-          const resp = await fetch(WORKER_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ accion: "login_alumno", email, pin })
-          });
-          const data = await resp.json();
-          const alumno = data.alumno || data;
-
-          if (!data.ok && !data.autorizado) {
-            if (msg) msg.textContent = data.mensaje || "Correo o PIN no válidos.";
-            return;
-          }
-
-          const cursosRaw = Array.isArray(alumno.cursos_comprados)
-            ? alumno.cursos_comprados
-            : String(alumno.cursos_comprados || alumno.cursos || "")
-                .split(",")
-                .map((s) => s.trim())
-                .filter(Boolean);
-
-          guardarSesion({
-            autenticado: true,
-            email: String(alumno.email || email).trim(),
-            nombre: String(alumno.nombre || "").trim(),
-            cursosComprados: cursosRaw
-          });
-
-          cerrarModalLogin();
-          renderizar();
-        } catch (err) {
-          if (msg) msg.textContent = "Error de conexión al validar la sesión.";
-        } finally {
-          if (submit) submit.disabled = false;
-        }
-      }
-
-      function abrirModalLogin() {
-        const modal = document.getElementById("login-modal");
-        const msg = document.getElementById("login-msg");
-        if (msg) msg.textContent = "";
-        if (modal) modal.classList.add("open");
-      }
-
-      function cerrarModalLogin() {
-        const modal = document.getElementById("login-modal");
-        if (modal) modal.classList.remove("open");
-      }
-
-      const accountBtn = document.getElementById("account-btn");
-      const accountDropdown = document.getElementById("account-dropdown");
-
-      if (accountBtn && accountDropdown) {
-        accountBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const abierta = accountDropdown.classList.toggle("open");
-          accountBtn.setAttribute("aria-expanded", String(abierta));
-        });
-
-        document.addEventListener("click", () => {
-          accountDropdown.classList.remove("open");
-          accountBtn.setAttribute("aria-expanded", "false");
-        });
-      }
-
-      document.getElementById("btn-abrir-login").addEventListener("click", abrirModalLogin);
-      document.getElementById("login-cancel").addEventListener("click", cerrarModalLogin);
-
-      document.getElementById("btn-cerrar-sesion").addEventListener("click", () => {
-        limpiarSesion();
-        renderizar();
-      });
-
-      document.getElementById("login-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const email = document.getElementById("login-email").value.trim();
-        const pin = document.getElementById("login-pin").value.trim();
-        iniciarSesionReal(email, pin);
-      });
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          pestanaActiva = btn.dataset.tab;
-          document.querySelectorAll(".tab-btn").forEach((b) => {
-            b.classList.toggle("active", b === btn);
-          });
-          renderizar();
-        });
-      });
-
-      cargarCatalogo();
-    })();
+    cargarCatalogo(false);
   </script>
 </body>
 </html>
