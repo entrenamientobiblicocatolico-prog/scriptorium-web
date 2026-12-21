@@ -33,6 +33,37 @@
       margin: 0 auto;
     }
 
+    .topbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      color: var(--text-main);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-weight: 600;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+
     .catalogo-header {
       display: flex;
       flex-wrap: wrap;
@@ -210,12 +241,20 @@
 </head>
 <body>
   <main class="catalogo-shell">
+    <div class="topbar-nav">
+      <div class="topbar-links">
+        <a class="nav-pill" href="../index.html#inicio">Inicio</a>
+        <a class="nav-pill" href="../index.html#tablero">Tablero</a>
+        <a class="nav-pill" href="../index.html#mi-cuenta">Mi cuenta</a>
+      </div>
+      <div id="sesion-estado" class="catalogo-header-meta"></div>
+    </div>
+
     <header class="catalogo-header">
       <div>
         <h1>Catálogo de Scriptorium</h1>
         <p>Entrenamientos y rutas de estudio vinculados a tu cuenta y a la futura cartografía.</p>
       </div>
-      <div id="sesion-estado" class="catalogo-header-meta"></div>
     </header>
 
     <section id="hyeronimus-pro-box" class="pro-banner" aria-live="polite">
@@ -245,6 +284,9 @@
       const DEFAULT_CARATULA =
         "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
 
+      // Ajustable si tu index.html usa otro hash o parámetro para abrir un curso
+      const CURSO_DESTINO_MODO = "hash-ruta"; // "hash-ruta" | "raiz"
+
       let pestanaActiva = "entrenamientos";
       let itemsCatalogo = [];
 
@@ -252,7 +294,7 @@
         const raw = String(valor || "").trim();
         if (!raw) return "";
         try {
-          const parsed = new URL(raw, window.location.origin);
+          const parsed = new URL(raw, window.location.href);
           if (parsed.protocol === "https:" || parsed.protocol === "http:") {
             return parsed.href;
           }
@@ -285,6 +327,20 @@
         return new Set(
           lista.map((c) => String(c || "").trim().toLowerCase()).filter(Boolean)
         );
+      }
+
+      function construirUrlCurso(codigo) {
+        const cod = encodeURIComponent(codigo);
+        if (CURSO_DESTINO_MODO === "hash-ruta") {
+          return `../index.html#curso=${cod}`;
+        }
+        return "../index.html";
+      }
+
+      function guardarIntencionCurso(codigo) {
+        try {
+          sessionStorage.setItem("scriptorium_curso_pendiente", String(codigo || "").trim().toLowerCase());
+        } catch (e) {}
       }
 
       function esOfertaVigente(comercial) {
@@ -354,12 +410,11 @@
             const urlVenta =
               urlSegura(item.comercial && item.comercial.urlVenta) ||
               `venta-template.html?producto=${encodeURIComponent(codigo)}`;
-            const destinoCurso = `index.html?vista=learning-path&ruta=${encodeURIComponent(codigo)}`;
+            const destinoCurso = construirUrlCurso(codigo);
             const precioTxt = formatearPrecio(item);
 
-            // Hueco reservado para el botón "Ver en el Mapa" (Parte 2 del plan)
             const hook = item.mapaHook || {};
-            const urlMapa = urlSegura(hook.urlFoco) || `mapa.html?foco=${encodeURIComponent(codigo)}`;
+            const urlMapa = urlSegura(hook.urlFoco) || `../mapa.html?foco=${encodeURIComponent(codigo)}`;
             const mapaBoton = hook.habilitado
               ? `<a class="btn btn-outline" href="${escaparHtml(urlMapa)}">Ver en el Mapa</a>`
               : `<span class="btn btn-outline" aria-disabled="true">Ver en el Mapa · Próximamente</span>`;
@@ -377,7 +432,7 @@
                   <div class="actions">
                     ${
                       habilitado
-                        ? `<a class="btn btn-gold" href="${escaparHtml(destinoCurso)}">Entrar al curso</a>`
+                        ? `<a class="btn btn-gold" data-abrir-curso="${escaparHtml(codigo)}" href="${escaparHtml(destinoCurso)}">Entrar al curso</a>`
                         : `<a class="btn btn-gold" href="${escaparHtml(urlVenta)}">Conocer más / Inscribirme</a>`
                     }
                     ${mapaBoton}
@@ -387,6 +442,12 @@
             `;
           })
           .join("");
+
+        grid.querySelectorAll("[data-abrir-curso]").forEach((link) => {
+          link.addEventListener("click", () => {
+            guardarIntencionCurso(link.getAttribute("data-abrir-curso"));
+          });
+        });
       }
 
       async function cargarCatalogo() {
