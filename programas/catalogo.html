@@ -25,43 +25,151 @@
       color: var(--text-main);
       font-family: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
       line-height: 1.5;
-      padding: 32px 20px 64px;
+      padding-bottom: 64px;
+    }
+
+    /* Encabezado idéntico al ecosistema Scriptorium */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 11, 7, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #e5c373, #7a5819 70%, #1b1407);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-bright);
+    }
+
+    .account-wrap {
+      position: relative;
+    }
+
+    .account-btn {
+      background: var(--surface);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .account-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 220px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+    }
+
+    .account-dropdown.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .account-meta {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .dropdown-item {
+      background: transparent;
+      color: var(--text-main);
+      border: none;
+      border-radius: 7px;
+      padding: 9px 10px;
+      text-align: left;
+      text-decoration: none;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: rgba(201, 162, 77, 0.14);
+      color: var(--gold-bright);
     }
 
     .catalogo-shell {
       max-width: 1120px;
       margin: 0 auto;
-    }
-
-    .topbar-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-    }
-
-    .topbar-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .nav-pill {
-      color: var(--text-main);
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-weight: 600;
-    }
-
-    .nav-pill:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
+      padding: 32px 20px 0;
     }
 
     .catalogo-header {
@@ -237,19 +345,108 @@
       padding: 24px;
       color: var(--text-muted);
     }
+
+    /* Modal de login real contra guardian-bpc */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-card h2 {
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .field input {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    .modal-msg {
+      font-size: 0.86rem;
+      color: #f0b46b;
+      min-height: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+    }
   </style>
 </head>
 <body>
-  <main class="catalogo-shell">
-    <div class="topbar-nav">
-      <div class="topbar-links">
-        <a class="nav-pill" href="../index.html#inicio">Inicio</a>
-        <a class="nav-pill" href="../index.html#tablero">Tablero</a>
-        <a class="nav-pill" href="../index.html#mi-cuenta">Mi cuenta</a>
-      </div>
-      <div id="sesion-estado" class="catalogo-header-meta"></div>
-    </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html#inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">SCRIPTORIUM</span>
+          <span class="brand-sub">BIBLIA PARA CATÓLICOS</span>
+        </span>
+      </a>
 
+      <nav class="nav-menu" aria-label="Navegación principal">
+        <a class="nav-link" href="../index.html#inicio">Inicio</a>
+        <a class="nav-link" href="../index.html#tablero">Tablero</a>
+        <a class="nav-link" href="../index.html#mochila">Mochila</a>
+
+        <div class="account-wrap">
+          <button type="button" id="account-btn" class="account-btn" aria-expanded="false" aria-haspopup="true">
+            Mi cuenta ▾
+          </button>
+          <div id="account-dropdown" class="account-dropdown" role="menu">
+            <div id="account-meta" class="account-meta">Sin sesión iniciada</div>
+            <button type="button" id="btn-abrir-login" class="dropdown-item" role="menuitem">Iniciar sesión</button>
+            <a class="dropdown-item" href="../index.html#mi-cuenta" role="menuitem">Administrar cuenta</a>
+            <button type="button" id="btn-cerrar-sesion" class="dropdown-item" role="menuitem" style="display:none;">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="catalogo-shell">
     <header class="catalogo-header">
       <div>
         <h1>Catálogo de Scriptorium</h1>
@@ -277,15 +474,37 @@
     <section id="catalogo-grid" class="grid" aria-live="polite"></section>
   </main>
 
+  <div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form id="login-form" class="modal-card">
+      <h2 id="login-title">Iniciar sesión en Scriptorium</h2>
+      <label class="field">
+        Correo electrónico
+        <input type="email" id="login-email" required autocomplete="email" placeholder="alumno@ejemplo.com" />
+      </label>
+      <label class="field">
+        PIN de 4 dígitos
+        <input type="password" id="login-pin" required inputmode="numeric" maxlength="6" placeholder="1234" />
+      </label>
+      <div id="login-msg" class="modal-msg" aria-live="polite"></div>
+      <div class="modal-actions">
+        <button type="button" id="login-cancel" class="btn btn-outline">Cancelar</button>
+        <button type="submit" id="login-submit" class="btn btn-gold">Entrar</button>
+      </div>
+    </form>
+  </div>
+
   <script>
     (function () {
       const WORKER_URL = "https://guardian-bpc.entrenamientobiblicocatolico.workers.dev/";
-      const STORAGE_KEY = "scriptorium_alumno_sesion_v5";
+      const STORAGE_KEYS = [
+        "scriptorium_alumno_sesion_v5",
+        "scriptorium_sesion_alumno",
+        "scriptorium_sesion"
+      ];
+      const PRIMARY_STORAGE_KEY = STORAGE_KEYS[0];
       const DEFAULT_CARATULA =
         "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZxLXPIX4Zg6OoKwm-RJEntEfUaZxx5GiIYOMH12AmwXncOTItvoTPiQn7viZDJ_m5lX8WGcSx6s4IHV007qCG_xfJgRrcB8uBOUMV4bUJvOTCentKmP4xssptsKbyeQac88EAuMjKyIj1f7viA4BkVD7u1SmiQaST2QX0pdAuW7c_YaXsO8lbiYk07oE/s1600/150%20Salmos%20-%20Thumbs%20YT%20(1080%20x%20720%20px)%20(236%20x%20304%20px).png";
-
-      // Ajustable si tu index.html usa otro hash o parámetro para abrir un curso
-      const CURSO_DESTINO_MODO = "hash-ruta"; // "hash-ruta" | "raiz"
+      const CURSO_DESTINO_MODO = "hash-ruta";
 
       let pestanaActiva = "entrenamientos";
       let itemsCatalogo = [];
@@ -311,13 +530,39 @@
       }
 
       function leerSesion() {
+        for (const key of STORAGE_KEYS) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object" && (parsed.autenticado || parsed.email || parsed.cursosComprados)) {
+              return {
+                autenticado: parsed.autenticado !== false,
+                email: String(parsed.email || "").trim(),
+                nombre: String(parsed.nombre || "").trim(),
+                cursosComprados: Array.isArray(parsed.cursosComprados)
+                  ? parsed.cursosComprados
+                  : Array.isArray(parsed.cursos_comprados)
+                    ? parsed.cursos_comprados
+                    : []
+              };
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      function guardarSesion(sesion) {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          return parsed && typeof parsed === "object" ? parsed : null;
-        } catch (e) {
-          return null;
+          localStorage.setItem(PRIMARY_STORAGE_KEY, JSON.stringify(sesion));
+        } catch (e) {}
+      }
+
+      function limpiarSesion() {
+        for (const key of STORAGE_KEYS) {
+          try {
+            localStorage.removeItem(key);
+          } catch (e) {}
         }
       }
 
@@ -331,10 +576,7 @@
 
       function construirUrlCurso(codigo) {
         const cod = encodeURIComponent(codigo);
-        if (CURSO_DESTINO_MODO === "hash-ruta") {
-          return `../index.html#curso=${cod}`;
-        }
-        return "../index.html";
+        return CURSO_DESTINO_MODO === "hash-ruta" ? `../index.html#curso=${cod}` : "../index.html";
       }
 
       function guardarIntencionCurso(codigo) {
@@ -346,8 +588,7 @@
       function esOfertaVigente(comercial) {
         if (!comercial) return false;
         const flag = String(comercial.ofertaActiva || "").trim().toLowerCase();
-        const activa = ["si", "sí", "true", "1"].includes(flag);
-        if (!activa) return false;
+        if (!["si", "sí", "true", "1"].includes(flag)) return false;
         if (!comercial.ofertaHastaIso) return true;
         const vence = Date.parse(comercial.ofertaHastaIso);
         return Number.isNaN(vence) ? true : Date.now() <= vence;
@@ -372,21 +613,34 @@
         return tipo === "ENTRENAMIENTO" ? "entrenamientos" : "rutas";
       }
 
+      function actualizarMenuCuenta(sesion) {
+        const btn = document.getElementById("account-btn");
+        const meta = document.getElementById("account-meta");
+        const btnLogin = document.getElementById("btn-abrir-login");
+        const btnLogout = document.getElementById("btn-cerrar-sesion");
+        const activa = Boolean(sesion && sesion.autenticado);
+
+        if (btn) {
+          btn.textContent = activa ? `${sesion.nombre || "Mi cuenta"} ▾` : "Mi cuenta ▾";
+        }
+        if (meta) {
+          meta.textContent = activa
+            ? `${sesion.nombre || "Alumno"} · ${sesion.email || ""}`
+            : "Sin sesión iniciada";
+        }
+        if (btnLogin) btnLogin.style.display = activa ? "none" : "block";
+        if (btnLogout) btnLogout.style.display = activa ? "block" : "none";
+      }
+
       function renderizar() {
         const sesion = leerSesion();
+        actualizarMenuCuenta(sesion);
+
         const activos = obtenerCodigosActivos(sesion);
         const tienePro = activos.has("todos") || activos.has("hyeronimus_pro");
 
         const proBox = document.getElementById("hyeronimus-pro-box");
         if (proBox) proBox.classList.toggle("visible", tienePro);
-
-        const estadoEl = document.getElementById("sesion-estado");
-        if (estadoEl) {
-          estadoEl.textContent =
-            sesion && sesion.autenticado
-              ? `Sesión: ${sesion.nombre || sesion.email || "Alumno"}`
-              : "Modo vitrina (sin sesión)";
-        }
 
         const filtrados = itemsCatalogo.filter((item) => {
           const codigo = String(item.codigoRuta || "").trim().toLowerCase();
@@ -469,6 +723,92 @@
           }
         }
       }
+
+      async function iniciarSesionReal(email, pin) {
+        const msg = document.getElementById("login-msg");
+        const submit = document.getElementById("login-submit");
+        if (msg) msg.textContent = "Validando credenciales...";
+        if (submit) submit.disabled = true;
+
+        try {
+          const resp = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ accion: "login_alumno", email, pin })
+          });
+          const data = await resp.json();
+          const alumno = data.alumno || data;
+
+          if (!data.ok && !data.autorizado) {
+            if (msg) msg.textContent = data.mensaje || "Correo o PIN no válidos.";
+            return;
+          }
+
+          const cursosRaw = Array.isArray(alumno.cursos_comprados)
+            ? alumno.cursos_comprados
+            : String(alumno.cursos_comprados || alumno.cursos || "")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+          guardarSesion({
+            autenticado: true,
+            email: String(alumno.email || email).trim(),
+            nombre: String(alumno.nombre || "").trim(),
+            cursosComprados: cursosRaw
+          });
+
+          cerrarModalLogin();
+          renderizar();
+        } catch (err) {
+          if (msg) msg.textContent = "Error de conexión al validar la sesión.";
+        } finally {
+          if (submit) submit.disabled = false;
+        }
+      }
+
+      function abrirModalLogin() {
+        const modal = document.getElementById("login-modal");
+        const msg = document.getElementById("login-msg");
+        if (msg) msg.textContent = "";
+        if (modal) modal.classList.add("open");
+      }
+
+      function cerrarModalLogin() {
+        const modal = document.getElementById("login-modal");
+        if (modal) modal.classList.remove("open");
+      }
+
+      const accountBtn = document.getElementById("account-btn");
+      const accountDropdown = document.getElementById("account-dropdown");
+
+      if (accountBtn && accountDropdown) {
+        accountBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const abierta = accountDropdown.classList.toggle("open");
+          accountBtn.setAttribute("aria-expanded", String(abierta));
+        });
+
+        document.addEventListener("click", () => {
+          accountDropdown.classList.remove("open");
+          accountBtn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      document.getElementById("btn-abrir-login").addEventListener("click", abrirModalLogin);
+      document.getElementById("login-cancel").addEventListener("click", cerrarModalLogin);
+
+      document.getElementById("btn-cerrar-sesion").addEventListener("click", () => {
+        limpiarSesion();
+        renderizar();
+      });
+
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const pin = document.getElementById("login-pin").value.trim();
+        iniciarSesionReal(email, pin);
+      });
 
       document.querySelectorAll(".tab-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
